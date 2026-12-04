@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOLD MASTERY · Mentoría Privada de Trading en Oro (XAU/USD) por Juanfe</title>
+  <meta name="description" content="Domina la liquidez y toma de liquidez en el Oro (XAU/USD) durante la sesión de Nueva York. Mentoría privada GOLD MASTERY por Juanfe (Limitless Gold). Pago único de $1,477 USD." />
+
+  <!-- Tipografías Editoriales: Cormorant Garamond (Serif) + Plus Jakarta Sans (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración de Paleta Cálida, Empresarial y Editorial -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FAF7F2',   // Marfil cálido para tarjetas claras
+              100: '#F4EFE6',  // Fondo principal arena claro
+              200: '#E8DFD1',  // Fondo secundario arena medio
+              300: '#D6C8B4',  // Bordes y divisores sutiles
+            },
+            espresso: {
+              800: '#26201A',  // Carbón cálido medio
+              900: '#1C1713',  // Carbón espresso profundo (secciones oscuras)
+              950: '#14100D',  // Barra superior ultra oscura
+            },
+            bronze: {
+              500: '#A66E38',  // Terracota / Bronce cálido llamativo
+              600: '#8C5828',  // Bronce empresarial hover
+              700: '#70441D',  // Bronce profundo
+            },
+            gold: {
+              400: '#D4A857',  // Dorado cálido para acentos en fondo oscuro
+              500: '#B8893A',  // Dorado envejecido
+            },
+            ink: {
+              900: '#1F1A16',  // Texto principal oscuro cálido
+              600: '#5A5046',  // Texto secundario
+              500: '#786B5E',  // Texto terciario / metadata
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 20px 50px -15px rgba(28, 23, 19, 0.08)',
+            'card-dark': '0 24px 60px -15px rgba(0, 0, 0, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F4EFE6;
+      color: #1F1A16;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Animación suave para acordeón de preguntas frecuentes */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease;
+    }
+    .faq-item.open .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-icon {
+      transition: transform 0.25s ease;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="selection:bg-bronze-500 selection:text-cream-50">
+
+  <!-- =====================================================================
+       CONFIGURACIÓN CENTRALIZADA (FÁCIL DE EDITAR)
+       Cambia aquí tus enlaces reales de Whop, Instagram y video principal.
+  ====================================================================== -->
+  <script>
+    const MENTORIA_CONFIG = {
+      whopCheckoutUrl: "https://whop.com/",   // <-- Pega aquí tu link directo de pago en Whop ($1,477 USD)
+      whopReviewsUrl: "https://whop.com/",    // <-- Pega aquí tu link de reseñas en Whop
+      instagramUrl: "https://instagram.com/", // <-- Pega aquí tu enlace de Instagram
+      heroVideoUrl: "",                       // <-- Pega aquí tu enlace de YouTube, Vimeo o archivo .mp4
+      mentorPhotoUrl: "https://placehold.co/640x800/E8DFD1/26201A?text=Juanfe+%C2%B7+Limitless+Gold" // <-- URL de tu foto
+    };
+  </script>
+
+  <!-- Barra Superior de Calificación -->
+  <div class="bg-espresso-950 text-cream-100 text-xs py-2.5 px-4 border-b border-espresso-800">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center tracking-wide">
+        <div class="flex items-center gap-1.5">
+          <span class="text-gold-400 tracking-tighter text-sm" aria-hidden="true">★★★★★</span>
+          <span class="font-medium text-cream-50">4.9 de 5 en Whop</span>
+        </div>
+        <span class="hidden sm:inline text-cream-300/40">•</span>
+        <span class="text-cream-200/90">Más de 300 traders en Limitless Gold · Ecosistema Gold Assistant</span>
+      </div>
+      <a href="#inscripcion" class="hidden sm:inline-block text-[11px] font-semibold text-gold-400 hover:underline">
+        Acceso inmediato · Pago único $1,477 USD →
+      </a>
+    </div>
+  </div>
+
+  <!-- Navegación Principal -->
+  <header class="sticky top-0 z-40 bg-cream-100/95 backdrop-blur-md border-b border-cream-300/70">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
+      <a href="#" class="group block">
+        <span class="block text-base sm:text-lg font-bold tracking-[0.16em] text-ink-900 uppercase">
+          GOLD MASTERY
+        </span>
+        <span class="block text-[10px] sm:text-[11px] tracking-[0.2em] text-ink-500 uppercase mt-0.5">
+          LIQUIDEZ · PSICOLOGÍA · EJECUCIÓN EN XAU/USD
+        </span>
+      </a>
+
+      <div class="flex items-center gap-6">
+        <nav class="hidden md:flex items-center gap-6 text-xs font-medium uppercase tracking-widest text-ink-600">
+          <a href="#contenido" class="hover:text-bronze-600 transition-colors">Contenido</a>
+          <a href="#mentor" class="hover:text-bronze-600 transition-colors">Mentor</a>
+          <a href="#resenas" class="hover:text-bronze-600 transition-colors">Reseñas Whop</a>
+          <a href="#faq" class="hover:text-bronze-600 transition-colors">Preguntas</a>
+        </nav>
+        <a href="#inscripcion"
+           class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-bronze-500 hover:bg-bronze-600 text-cream-50 text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-sm hover:shadow">
+          Entrar a la Mentoría
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       1. SECCIÓN HERO EDITORIAL + REPRODUCTOR DE VIDEO
+  ====================================================================== -->
+  <section class="pt-12 pb-20 sm:pt-16 sm:pb-28 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+      
+      <!-- Columna Izquierda -->
+      <div class="lg:col-span-6 pt-2">
+        <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-bronze-600 mb-5">
+          GOLD MASTERY · MENTORÍA PRIVADA DE ORO (XAU/USD)
+        </p>
+
+        <h1 class="font-editorial text-5xl sm:text-6xl lg:text-[64px] font-medium leading-[1.04] text-ink-900 tracking-tight mb-7">
+          Aprende a detectar la liquidez que la mayoría <em class="italic text-bronze-600 font-normal">pasa por alto.</em>
+        </h1>
+
+        <div class="space-y-4 text-base sm:text-[17px] leading-relaxed text-ink-600 mb-9 max-w-xl">
+          <p>
+            Cada vez que pierdes un trade, hay alguien al otro lado del mercado que está ganando porque vio algo que tú no viste.
+          </p>
+          <p>
+            En <strong class="font-semibold text-ink-900">Gold Mastery</strong> te enseño exactamente qué es: las zonas donde espero reacciones, los puntos de entrada que ejecuto y la psicología que aplico para mantenerme disciplinado y consistente en el mercado.
+          </p>
+          <p>
+            Y, además, tendrás <strong class="font-semibold text-ink-900">12 meses de acceso a mi canal de señales</strong>, para que puedas ver cómo analizo, tomo decisiones y opero el oro día a día.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 mb-8">
+          <a href="#inscripcion"
+             class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-bronze-500 hover:bg-bronze-600 text-cream-50 font-semibold text-sm sm:text-base tracking-wide shadow-md hover:shadow-lg transition-all">
+            Unirme a GOLD MASTERY · $1,477 USD
+          </a>
+          <a href="#contenido"
+             class="text-sm font-semibold text-ink-900 underline decoration-bronze-500/60 underline-offset-4 hover:text-bronze-600 transition-colors py-2">
+            Ver qué incluye por dentro
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6 text-xs sm:text-[13px] text-ink-600 pt-2">
+          <div class="flex items-center gap-2">
+            <span class="text-bronze-600 font-bold">✓</span>
+            <span>Acceso de por vida a toda la formación</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-bronze-600 font-bold">✓</span>
+            <span>12 meses incluidos en sala en vivo Limitless Gold</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-bronze-600 font-bold">✓</span>
+            <span>Pago único de $1,477 USD (sin mensualidades)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-bronze-600 font-bold">✓</span>
+            <span>Acceso inmediato y verificado vía Whop</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Tarjeta Oscura con Reproductor de Video -->
+      <div class="lg:col-span-6">
+        <div class="bg-espresso-900 text-cream-100 rounded-2xl p-5 sm:p-7 shadow-card-dark border border-espresso-800">
+          <div class="flex items-center justify-between text-[11px] font-semibold tracking-[0.18em] uppercase text-gold-400 mb-4">
+            <span>SIN EDITAR · DIRECTO DE LA MENTORÍA</span>
+            <span>4 MIN</span>
+          </div>
+
+          <!-- Contenedor de Video -->
+          <div class="relative rounded-xl overflow-hidden bg-espresso-950 border border-espresso-800 aspect-video">
+            <video id="heroVideoPlayer"
+                   class="w-full h-full object-cover"
+                   controls
+                   preload="metadata"
+                   poster="https://placehold.co/960x540/1C1713/D4A857?text=XAU%2FUSD+%C2%B7+Desglose+de+Liquidez+en+Vivo">
+              <source src="" type="video/mp4" />
+              Tu navegador no soporta la reproducción de video HTML5.
+            </video>
+            <iframe id="heroIframePlayer" class="hidden w-full h-full" src="" title="Desglose de operativa en Oro" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-[13px] leading-relaxed text-cream-200/90 mt-4">
+            <p>
+              Este es un análisis real que compartí con toda la comunidad el <strong class="text-cream-50 font-medium">13/10/2026 a las 8:35 a. m.</strong>
+            </p>
+            <p>
+              Aquí puedes ver cómo identifico y marco la zona, espero la confirmación del precio y, una vez que tengo el escenario claro, tomo la decisión de compartir la señal.
+            </p>
+            <p>
+              Dentro de Gold Mastery tendrás acceso a análisis reales como este, donde podrás ver cómo leo el mercado y cómo tomo mis decisiones después de cada jornada operativa.
+            </p>
+          </div>
+          <p class="text-[11px] text-cream-300/50 mt-3">
+            Ejemplo real de operativa educativa. No todas las operaciones resultan ganadoras.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. SECCIÓN "EL OTRO LADO DE TU OPERATIVA"
+  ====================================================================== -->
+  <section class="bg-cream-200/75 border-y border-cream-300/60 py-20 sm:py-28 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-bronze-600 mb-4">
+        EL OTRO LADO DE TU OPERATIVA
+      </p>
+
+      <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] font-medium leading-[1.08] text-ink-900 max-w-3xl mb-6">
+        Cada vez que pierdes una operación, alguien al otro lado la gana. <em class="italic text-bronze-600 font-normal">La diferencia está en lo que sabe leer.</em>
+      </h2>
+
+      <p class="text-base sm:text-[17px] leading-relaxed text-ink-600 max-w-2xl mb-12">
+        No tuvieron más suerte. Estaban viendo el mismo gráfico, pero él vio algo que tú no viste. Si has estado del lado perdedor más veces de las que te gustaría admitir, seguramente sabes exactamente cómo se siente.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-cream-50 rounded-2xl p-8 border border-cream-300/70 shadow-editorial">
+          <span class="font-editorial text-3xl text-bronze-600 block mb-4">01</span>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-ink-900">
+            Entras justo cuando la vela ya hizo el impulso fuerte, y segundos después ves cómo el precio se gira directo hacia tu Stop Loss.
+          </p>
+        </div>
+
+        <div class="bg-cream-50 rounded-2xl p-8 border border-cream-300/70 shadow-editorial">
+          <span class="font-editorial text-3xl text-bronze-600 block mb-4">02</span>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-ink-900">
+            Has probado decenas de indicadores o copiado alertas sin entender el porqué detrás del movimiento. Al operar solo, sigues perdiéndote las mejores entradas.
+          </p>
+        </div>
+
+        <div class="bg-cream-50 rounded-2xl p-8 border border-cream-300/70 shadow-editorial">
+          <span class="font-editorial text-3xl text-bronze-600 block mb-4">03</span>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-ink-900">
+            Conoces tus reglas de gestión de riesgo, pero después de una operación en rojo la ansiedad te gana y terminas sobreoperando para recuperar.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-base sm:text-[17px] leading-relaxed text-ink-600 max-w-3xl">
+        El trader que estuvo del lado ganador no usaba un indicador secreto. Estaba viendo el mismo gráfico y supo 
+        <strong class="text-ink-900 font-semibold">dónde iba a reaccionar</strong>. 
+        GOLD MASTERY te entrena para ver ese detalle con claridad: primero en la teoría estructurada y luego en más de 30 operaciones reales compartidas y ganadas.
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. SECCIÓN "UNA MENTORÍA · CINCO PILARES"
+  ====================================================================== -->
+  <section id="contenido" class="py-20 sm:py-28 px-5 sm:px-8">
+    <div class="max-w-5xl mx-auto">
+      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-bronze-600 mb-4">
+        UNA MENTORÍA · CINCO PILARES
+      </p>
+
+      <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-medium leading-[1.08] text-ink-900 max-w-3xl mb-5">
+        La estrategia. La evidencia. La psicología. <em class="italic text-bronze-600 font-normal">La sala en vivo.</em>
+      </h2>
+
+      <p class="text-base sm:text-[17px] leading-relaxed text-ink-600 max-w-xl mb-14">
+        Cada parte responde a una pregunta diferente: qué buscar, cómo se ve en operaciones reales, cómo mantener la disciplina, cómo aplicar la estrategia en el mercado actual y cómo mantenerte responsable y comprometido con tu proceso cada día.
+      </p>
+
+      <div class="border-t border-cream-300">
+        <!-- Pilar 01 -->
+        <div class="py-9 border-b border-cream-300 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+          <div class="md:col-span-2">
+            <span class="font-editorial italic text-3xl sm:text-4xl text-bronze-600">01</span>
+          </div>
+          <div class="md:col-span-10">
+            <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-ink-500 mb-1.5">
+              SERIE DE VIDEOS DE ESTRATEGIA ORIGINAL
+            </p>
+            <h3 class="text-xl sm:text-2xl font-bold text-ink-900 mb-2.5">
+              Aprende a identificar lo que busco antes de ejecutar una operación.
+            </h3>
+            <p class="text-sm sm:text-base leading-relaxed text-ink-600">
+              Conoce cómo identifico las zonas de rechazo y liquidez en el oro (XAU/USD), qué confirmaciones espero antes de entrar y cómo adapto mi operativa a los diferentes escenarios del mercado. Esta es la base de toda mi metodología.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pilar 02 -->
+        <div class="py-9 border-b border-cream-300 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+          <div class="md:col-span-2">
+            <span class="font-editorial italic text-3xl sm:text-4xl text-bronze-600">02</span>
+          </div>
+          <div class="md:col-span-10">
+            <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-ink-500 mb-1.5">
+              +30 VIDEOS DE ENTRADAS DETALLADAS · GRABADOS EN VIVO
+            </p>
+            <h3 class="text-xl sm:text-2xl font-bold text-ink-900 mb-2.5">
+              Observa cómo llevo mi estrategia al mercado.
+            </h3>
+            <p class="text-sm sm:text-base leading-relaxed text-ink-600">
+              Accede a más de 30 operaciones explicadas, en su mayoría grabadas en vivo. Desde la identificación de la zona hasta la confirmación y ejecución de cada entrada, entenderás qué analizo y por qué tomo cada decisión.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pilar 03 -->
+        <div class="py-9 border-b border-cream-300 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+          <div class="md:col-span-2">
+            <span class="font-editorial italic text-3xl sm:text-4xl text-bronze-600">03</span>
+          </div>
+          <div class="md:col-span-10">
+            <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-ink-500 mb-1.5">
+              MANUAL DE PSICOLOGÍA Y GESTIÓN DE RIESGO
+            </p>
+            <h3 class="text-xl sm:text-2xl font-bold text-ink-900 mb-2.5">
+              Desarrolla la mentalidad que exige operar con disciplina.
+            </h3>
+            <p class="text-sm sm:text-base leading-relaxed text-ink-600">
+              Aprende a gestionar las emociones, controlar la impulsividad, evitar las entradas por venganza y tomar decisiones con mayor claridad. Porque una buena estrategia también necesita una mentalidad preparada para ejecutarla.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pilar 04 -->
+        <div class="py-9 border-b border-cream-300 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+          <div class="md:col-span-2">
+            <span class="font-editorial italic text-3xl sm:text-4xl text-bronze-600">04</span>
+          </div>
+          <div class="md:col-span-10">
+            <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-ink-500 mb-1.5">
+              12 MESES EN LA SALA EN VIVO DE LIMITLESS GOLD · INCLUIDO
+            </p>
+            <h3 class="text-xl sm:text-2xl font-bold text-ink-900 mb-2.5">
+              Vive el mercado conmigo durante un año completo.
+            </h3>
+            <p class="text-sm sm:text-base leading-relaxed text-ink-600">
+              Forma parte de nuestra comunidad privada, recibe señales de XAU/USD, accede a análisis del mercado en tiempo real y consulta el contenido exclusivo donde comparto el desarrollo de mis operaciones y decisiones de trading.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pilar 05 -->
+        <div class="py-9 border-b border-cream-300 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+          <div class="md:col-span-2">
+            <span class="font-editorial italic text-3xl sm:text-4xl text-bronze-600">05</span>
+          </div>
+          <div class="md:col-span-10">
+            <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-ink-500 mb-1.5">
+              BITÁCORA INTERACTIVA Y ECOSISTEMA GOLD ASSISTANT
+            </p>
+            <h3 class="text-xl sm:text-2xl font-bold text-ink-900 mb-2.5">
+              Mide tu progreso, audita cada entrada y mantén el enfoque diario.
+            </h3>
+            <p class="text-sm sm:text-base leading-relaxed text-ink-600">
+              Registra tus sesiones de Nueva York con estructura profesional para detectar patrones en tu operativa, corregir errores repetitivos y consolidar tu consistencia con el respaldo de nuestras herramientas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. SECCIÓN OSCURA DE COMPARATIVA "HAZ LOS NÚMEROS"
+  ====================================================================== -->
+  <section class="bg-espresso-900 text-cream-100 py-20 sm:py-28 px-5 sm:px-8">
+    <div class="max-w-5xl mx-auto">
+      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-gold-400 mb-4">
+        HAZ LOS NÚMEROS
+      </p>
+
+      <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-medium leading-[1.08] text-cream-50 max-w-3xl mb-14">
+        Gold Mastery cuesta casi lo mismo que un año de señales, <em class="italic text-gold-400 font-normal">pero la formación y el conocimiento se quedan contigo para toda la vida.</em>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
+        <!-- Columna Izquierda -->
+        <div class="rounded-2xl border border-cream-300/15 bg-espresso-950/50 p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-semibold tracking-[0.18em] uppercase text-cream-300/60 mb-3">
+              SOLO GRUPOS DE SEÑALES TRADICIONALES
+            </p>
+            <p class="font-editorial text-4xl sm:text-5xl text-cream-100 mb-1">
+              $1,248 USD
+            </p>
+            <p class="text-xs text-cream-300/60 mb-8">
+              12 meses a $104 USD/mes
+            </p>
+
+            <ul class="space-y-4 text-sm text-cream-200/80">
+              <li class="flex items-start gap-3">
+                <span class="text-gold-400 font-bold mt-0.5">✓</span>
+                <span>12 meses de señales en vivo</span>
+              </li>
+              <li class="flex items-start gap-3 text-cream-300/50">
+                <span class="font-bold mt-0.5">✕</span>
+                <span>Sin clases de estrategia</span>
+              </li>
+              <li class="flex items-start gap-3 text-cream-300/50">
+                <span class="font-bold mt-0.5">✕</span>
+                <span>Sin biblioteca de videos de entradas en vivo</span>
+              </li>
+              <li class="flex items-start gap-3 text-cream-300/50">
+                <span class="font-bold mt-0.5">✕</span>
+                <span>Sin e-book de psicología del trading</span>
+              </li>
+              <li class="flex items-start gap-3 text-cream-300/50">
+                <span class="font-bold mt-0.5">✕</span>
+                <span>Cuando cancelas, no te queda nada.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Columna Derecha -->
+        <div class="rounded-2xl bg-cream-50 text-ink-900 p-8 sm:p-10 border-2 border-gold-400 shadow-card-dark flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-bold tracking-[0.18em] uppercase text-bronze-600 mb-3">
+              GOLD MASTERY · MENTORÍA PRIVADA
+            </p>
+            <div class="flex items-baseline gap-3 mb-1">
+              <span class="font-editorial text-5xl sm:text-6xl font-semibold text-bronze-600">$1,477</span>
+              <span class="text-sm font-semibold uppercase tracking-wider text-ink-600">USD · Pago único</span>
+            </div>
+            <p class="text-xs text-ink-500 mb-8">
+              Una sola inversión. Sin suscripciones ni cobros ocultos.
+            </p>
+
+            <ul class="space-y-4 text-sm text-ink-900">
+              <li class="flex items-start gap-3">
+                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
+                <span>12 meses de señales en vivo</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
+                <span>Serie original de videos sobre la estrategia</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
+                <span>Más de 30 videos detallados de entradas compartidas y ganadoras.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
+                <span>E-book de psicología del trading</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
+                <span>Guía de trading para principiantes</span>
+              </li>
+              <li class="flex items-start gap-3 font-semibold text-ink-900 pt-1">
+                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
+                <span><strong>La educación será tuya de por vida.</strong></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-xs text-cream-300/60 mt-6">
+        Comparación basada en el canal de señales actual ($104 USD/mes).
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. SECCIÓN DEL MENTOR "APRENDE DIRECTAMENTE DE JUANFE"
+  ====================================================================== -->
+  <section id="mentor" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-cream-300/70">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
+      
+      <!-- Fotografía del Mentor -->
+      <div class="md:col-span-5">
+        <div class="relative rounded-2xl overflow-hidden bg-cream-200 border border-cream-300 shadow-editorial aspect-[4/5]">
+          <img id="mentorPhotoImg" src="https://placehold.co/640x800/E8DFD1/26201A?text=Juanfe+%C2%B7+Limitless+Gold" alt="Juanfe - Mentor de GOLD MASTERY" class="w-full h-full object-cover" />
+        </div>
+      </div>
+
+      <!-- Biografía y Métricas -->
+      <div class="md:col-span-7">
+        <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-bronze-600 mb-3">
+          APRENDE DIRECTAMENTE DE
+        </p>
+
+        <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-ink-900 mb-6">
+          Juanfe <span class="text-2xl sm:text-3xl text-ink-500 font-normal">· Limitless Gold</span>
+        </h2>
+
+        <div class="space-y-4 text-sm sm:text-base leading-relaxed text-ink-600 mb-9">
+          <p>
+            Llevo más de <strong class="text-ink-900 font-semibold">10 años en el mundo del trading y las inversiones</strong>, especializado en un solo mercado: el oro (XAU/USD). Enfocarme en un solo instrumento me ha permitido desarrollar una lectura más profunda del mercado e identificar detalles que muchos traders pasan por alto.
+          </p>
+          <p>
+            <strong class="text-ink-900 font-semibold">Gold Mastery</strong> reúne todo lo que me hubiera gustado aprender desde el principio: no solo dónde entrar al mercado, sino por qué hacerlo, cómo gestionar cada operación y cómo desarrollar la mentalidad necesaria para ejecutar una estrategia con disciplina y confianza.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-cream-300">
+          <div>
+            <span class="font-editorial text-3xl sm:text-4xl font-semibold text-bronze-600 block">10+</span>
+            <span class="text-xs text-ink-500 mt-1 block">años operando oro</span>
+          </div>
+          <div>
+            <span class="font-editorial text-3xl sm:text-4xl font-semibold text-bronze-600 block">300+</span>
+            <span class="text-xs text-ink-500 mt-1 block">traders en comunidad</span>
+          </div>
+          <div>
+            <span class="font-editorial text-3xl sm:text-4xl font-semibold text-bronze-600 block">4.9★</span>
+            <span class="text-xs text-ink-500 mt-1 block">reseñas en Whop</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. SECCIÓN DE RESEÑAS VERIFICADAS DE WHOP (CARRUSEL INTERACTIVO)
+  ====================================================================== -->
+  <section id="resenas" class="bg-cream-200/70 py-20 sm:py-28 px-5 sm:px-8 border-b border-cream-300/70">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-bronze-600 mb-3">
+            DE LA COMUNIDAD LIMITLESS GOLD
+          </p>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-ink-900 mb-3">
+            Calificado con 4.9 de 5 por nuestros traders en Whop.
+          </h2>
+          <a href="https://whop.com/" data-whop-reviews-link="true" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-ink-900 underline decoration-bronze-500 underline-offset-4 hover:text-bronze-600 transition-colors">
+            Ver todas las reseñas verificadas y resultados de miembros en Whop →
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
+        <!-- Tarjeta Izquierda (Oscura) -->
+        <article class="bg-espresso-900 text-cream-100 rounded-2xl p-8 sm:p-10 shadow-card-dark flex flex-col justify-between min-h-[340px]">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-7">
+              <span id="rev1Role" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-gold-400">
+                MIEMBRO DE GOLD MASTERY
+              </span>
+              <span id="rev1Stars" class="text-gold-400 text-sm tracking-tight">★★★★★</span>
+            </div>
+            <blockquote id="rev1Quote" class="font-editorial text-2xl sm:text-[27px] leading-[1.35] text-cream-50 mb-8">
+              “Entré a la mentoría hace unos meses cuando me costaba identificar dónde estaba la liquidez real en el oro. Los videos de entradas en vivo cambiaron por completo mi forma de analizar la sesión de Nueva York y respetar mi Stop Loss.”
+            </blockquote>
+          </div>
+          <div class="pt-5 border-t border-cream-300/15 flex items-center justify-between text-xs text-cream-300/75">
+            <span id="rev1Author">Mateo R. · Reseña verificada en Whop · Nov 2025</span>
+          </div>
+        </article>
+
+        <!-- Tarjeta Derecha (Crema + Controles) -->
+        <article class="bg-cream-50 text-ink-900 rounded-2xl p-8 sm:p-10 border border-cream-300/80 shadow-editorial flex flex-col justify-between min-h-[340px]">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-7">
+              <span id="rev2Role" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-bronze-600">
+                MIEMBRO DE LIMITLESS GOLD
+              </span>
+              <span id="rev2Stars" class="text-bronze-500 text-sm tracking-tight">★★★★★</span>
+            </div>
+            <blockquote id="rev2Quote" class="font-editorial text-2xl sm:text-[27px] leading-[1.35] text-ink-900 mb-8">
+              “Sus explicaciones son directas y sin relleno, pero lo que más valoro es la claridad con la que enseña la psicología y la paciencia para esperar la toma de liquidez antes de ejecutar.”
+            </blockquote>
+          </div>
+
+          <div>
+            <div class="text-xs text-ink-500 mb-5">
+              <span id="rev2Author">Carlos A. del Valle · Reseña verificada en Whop · Oct 2025</span>
+            </div>
+
+            <div class="pt-4 border-t border-cream-300 flex items-center justify-between">
+              <div id="reviewDots" class="flex items-center gap-2"></div>
+
+              <div class="flex items-center gap-3">
+                <span id="reviewCounter" class="text-xs font-medium text-ink-500 mr-1">1 / 5</span>
+                <button type="button" onclick="cambiarResena(-1)" aria-label="Reseña anterior" class="w-9 h-9 rounded-full border border-cream-300 hover:border-ink-900 flex items-center justify-center text-ink-900 transition-colors">
+                  ‹
+                </button>
+                <button type="button" onclick="cambiarResena(1)" aria-label="Siguiente reseña" class="w-9 h-9 rounded-full bg-espresso-900 hover:bg-bronze-600 text-cream-50 flex items-center justify-center transition-colors">
+                  ›
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. SECCIÓN "¿ES PARA TI?"
+  ====================================================================== -->
+  <section class="py-20 sm:py-28 px-5 sm:px-8">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-ink-900 mb-12">
+        Diseñado para el trader que está listo <em class="italic text-bronze-600 font-normal">para ver más allá.</em>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <div class="bg-cream-50 rounded-2xl p-8 sm:p-10 border border-cream-300/80">
+          <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-bronze-600 mb-6">
+            GOLD MASTERY ES PARA TI SI...
+          </p>
+          <ul class="space-y-4 text-sm sm:text-[15px] leading-relaxed text-ink-600">
+            <li>• Operas por tu cuenta pero aún no tienes una estrategia en Oro que funcione con consistencia.</li>
+            <li>• Quieres entender la lógica detrás de cada toma de liquidez, no solo copiar entradas a ciegas.</li>
+            <li>• Aprendes mejor viendo una metodología aplicada paso a paso en operativas reales en vivo.</li>
+            <li>• La duda al entrar, el sobreoperar o romper tus reglas te están costando más dinero que tus propios análisis.</li>
+            <li>• Estás dispuesto a estudiar el proceso para tomar decisiones con criterio propio.</li>
+          </ul>
+        </div>
+
+        <div class="bg-cream-50 rounded-2xl p-8 sm:p-10 border border-cream-300/80">
+          <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-bronze-600 mb-6">
+            LO QUE VAS A LOGRAR DENTRO
+          </p>
+          <ul class="space-y-4 text-sm sm:text-[15px] leading-relaxed text-ink-600">
+            <li>• Un mapa claro de qué zonas de liquidez observar en XAU/USD antes de abrir una sola operación.</li>
+            <li>• La seguridad de ejecutar una entrada porque comprendes el escenario, no porque alguien la publicó.</li>
+            <li>• Una forma de operar más tranquila y disciplinada, basada en reglas fijas y no en emociones del momento.</li>
+            <li>• Un año completo acompañado en nuestra sala en vivo Limitless Gold mientras dominas cada lección.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. TARJETA CENTRAL DE OFERTA ÚNICA ($1,477 USD)
+  ====================================================================== -->
+  <section id="inscripcion" class="bg-espresso-900 py-20 sm:py-28 px-5 sm:px-8">
+    <div class="max-w-xl mx-auto">
+      
+      <div class="bg-cream-50 text-ink-900 rounded-2xl p-8 sm:p-12 shadow-card-dark border-t-4 border-gold-400">
+        <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-bronze-600 mb-3">
+          GOLD MASTERY · ACCESO COMPLETO
+        </p>
+
+        <div class="flex flex-wrap items-baseline gap-3 mb-2">
+          <span class="font-editorial text-5xl sm:text-6xl font-semibold text-bronze-600">$1,477</span>
+          <span class="text-sm font-medium text-ink-600">USD · pago único</span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-ink-500 mb-8">
+          Un solo pago. Acceso de por vida a toda la formación y 12 meses de sala en vivo.
+        </p>
+
+        <div class="divide-y divide-cream-300 border-t border-b border-cream-300 text-sm mb-8">
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-ink-900">Serie completa de estrategia en XAU/USD</span>
+            <span class="text-xs font-semibold text-bronze-600 shrink-0">De por vida</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-ink-900">+30 videos de entradas grabadas en vivo</span>
+            <span class="text-xs font-semibold text-bronze-600 shrink-0">De por vida</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-ink-900">Manual de psicología y gestión de riesgo</span>
+            <span class="text-xs font-semibold text-ink-600 shrink-0">Tuyo para siempre</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-ink-900">Guía fundamental de liquidez en Nueva York</span>
+            <span class="text-xs font-semibold text-ink-600 shrink-0">Tuyo para siempre</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-ink-900">Bitácora interactiva y Gold Assistant</span>
+            <span class="text-xs font-semibold text-ink-600 shrink-0">Tuyo para siempre</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-ink-900">Sala en vivo Limitless Gold</span>
+            <span class="text-xs font-semibold text-ink-600 shrink-0">12 meses incluidos</span>
+          </div>
+        </div>
+
+        <a data-whop-link="true" href="https://whop.com/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-6 py-4 rounded-xl bg-bronze-500 hover:bg-bronze-600 text-cream-50 font-semibold text-base tracking-wide shadow-md hover:shadow-lg transition-all">
+          Unirme a GOLD MASTERY · $1,477 USD
+        </a>
+
+        <p class="text-center text-xs text-ink-500 mt-4">
+          Pago seguro verificado en Whop · Acceso inmediato tras confirmar
+        </p>
+
+        <p class="text-center text-xs text-ink-600 mt-3">
+          ¿Tienes alguna pregunta antes de entrar? 
+          <a href="https://instagram.com/" data-ig-link="true" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-ink-900 hover:text-bronze-600">
+            Escríbeme por Instagram
+          </a>
+        </p>
+      </div>
+
+      <!-- Caja inferior para miembros actuales de Limitless Gold -->
+      <div class="mt-6 rounded-xl border border-cream-300/20 bg-espresso-950/60 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold text-cream-50">¿Ya eres miembro de Limitless Gold?</p>
+          <p class="text-xs text-cream-300/75 mt-0.5">
+            Escríbeme directo por Instagram para consultar tu actualización preferencial a GOLD MASTERY.
+          </p>
+        </div>
+        <a href="https://instagram.com/" data-ig-link="true" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-gold-400/50 hover:bg-gold-400/10 text-gold-400 text-xs font-semibold transition-colors">
+          Consultar Upgrade
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       9. PREGUNTAS FRECUENTES
+  ====================================================================== -->
+  <section id="faq" class="py-20 sm:py-28 px-5 sm:px-8">
+    <div class="max-w-3xl mx-auto">
+      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-bronze-600 mb-3">
+        ANTES DE UNIRTE
+      </p>
+      <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-ink-900 mb-12">
+        Respuestas directas.
+      </h2>
+
+      <div class="border-t border-cream-300 divide-y divide-cream-300">
+        <div class="faq-item open py-6">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
+            <span class="text-base sm:text-lg font-semibold text-ink-900">
+              ¿En qué se diferencia GOLD MASTERY de estar únicamente en una sala de proyecciones?
+            </span>
+            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
+                Una proyección te muestra dónde entro al mercado, pero GOLD MASTERY te enseña el porqué completo: las lecciones de liquidez en XAU/USD, 
+                los más de 30 videos de entradas grabadas en vivo y el manual de psicología te capacitan para identificar las oportunidades por ti mismo. 
+                Además, recibes 12 meses de acceso a la sala en vivo Limitless Gold y la formación permanece contigo de por vida.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item py-6">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
+            <span class="text-base sm:text-lg font-semibold text-ink-900">
+              ¿Qué mercado y sesión horaria operamos?
+            </span>
+            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
+                Nos especializamos exclusivamente en el <strong>Oro (XAU/USD)</strong> durante la <strong>sesión de Nueva York</strong>, que es cuando se concentra el mayor volumen institucional y las tomas de liquidez más limpias del día.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item py-6">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
+            <span class="text-base sm:text-lg font-semibold text-ink-900">
+              ¿Necesito experiencia previa en trading para aprovechar la mentoría?
+            </span>
+            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
+                La mentoría está estructurada desde los fundamentos de lectura de estructura y liquidez hasta la ejecución avanzada en vivo. Tanto si llevas meses intentando ser rentable como si buscas pulir tu precisión en XAU/USD, podrás seguir el paso a paso sin confusión.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item py-6">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
+            <span class="text-base sm:text-lg font-semibold text-ink-900">
+              ¿Tengo que pagar mensualidades después de los $1,477 USD?
+            </span>
+            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
+                No. El valor de <strong>$1,477 USD es un pago único</strong>. Incluye acceso de por vida a todo el contenido educativo, la biblioteca de entradas en vivo, los manuales y la bitácora, además de 12 meses completos en nuestra sala en vivo Limitless Gold.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item py-6">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
+            <span class="text-base sm:text-lg font-semibold text-ink-900">
+              ¿Qué ocurre cuando terminan mis 12 meses de sala en vivo?
+            </span>
+            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
+                Todo el material formativo de GOLD MASTERY, las actualizaciones de la estrategia, los +30 videos de entradas en vivo y tu bitácora siguen siendo tuyos de por vida. El objetivo es que en ese año desarrolles total autonomía para operar por tu cuenta.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item py-6">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
+            <span class="text-base sm:text-lg font-semibold text-ink-900">
+              ¿Entrar a la mentoría garantiza operaciones ganadoras?
+            </span>
+            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
+                En el trading profesional ningún sistema gana el 100% de las veces. Lo que te entrego es una metodología probada con ventaja estadística, Stop Loss fijo y gestión de riesgo asimétrica para que tus operaciones ganadoras superen con creces tus pérdidas controladas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item py-6">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
+            <span class="text-base sm:text-lg font-semibold text-ink-900">
+              ¿Dónde realizo el pago y cómo recibo mi acceso?
+            </span>
+            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
+                Todo el proceso se realiza directamente a través de nuestra página oficial verificada en <strong>Whop</strong>. Apenas completas tu pago único de $1,477 USD, recibes acceso instantáneo a todos los módulos, videos y canales de la comunidad.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       10. CIERRE EDITORIAL FINAL Y PIE DE PÁGINA LEGAL
+  ====================================================================== -->
+  <section class="bg-cream-200/80 border-t border-cream-300 py-20 sm:py-24 px-5 sm:px-8 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-medium leading-[1.1] text-ink-900 mb-6">
+        Dentro de un año puedes seguir adivinando tus entradas, <em class="italic text-bronze-600 font-normal">o saber exactamente qué estás buscando.</em>
+      </h2>
+
+      <p class="text-base sm:text-[17px] leading-relaxed text-ink-600 max-w-xl mx-auto mb-9">
+        Tanto si ya operas por tu cuenta como si buscas una metodología sólida en el Oro, GOLD MASTERY te entrega el proceso completo: 
+        la estrategia de liquidez, +30 desgloses reales, psicología de ejecución y un año en nuestra sala en vivo.
+      </p>
+
+      <a href="#inscripcion" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-bronze-500 hover:bg-bronze-600 text-cream-50 font-semibold text-base tracking-wide shadow-md hover:shadow-lg transition-all">
+        Unirme a GOLD MASTERY · $1,477 USD
+      </a>
+    </div>
+  </section>
+
+  <footer class="bg-cream-100 border-t border-cream-300 py-12 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-cream-300/70">
+        <div>
+          <span class="block text-sm font-bold tracking-[0.16em] text-ink-900 uppercase">GOLD MASTERY</span>
+          <span class="block text-[11px] tracking-[0.16em] text-ink-500 uppercase mt-0.5">LIMITLESS GOLD · GOLD ASSISTANT · POR JUANFE</span>
+        </div>
+        <div class="flex items-center gap-6 text-xs font-medium text-ink-900">
+          <a href="https://whop.com/" data-whop-reviews-link="true" target="_blank" rel="noopener noreferrer" class="underline hover:text-bronze-600 transition-colors">
+            Ver en Whop
+          </a>
+          <a href="https://instagram.com/" data-ig-link="true" target="_blank" rel="noopener noreferrer" class="underline hover:text-bronze-600 transition-colors">
+            Instagram
+          </a>
+        </div>
+      </div>
+
+      <p class="text-[11px] leading-relaxed text-ink-500 mt-6 max-w-4xl">
+        Contenido estrictamente educativo e informativo sobre mercados financieros; nada de lo expuesto aquí constituye asesoría financiera ni recomendación personalizada de inversión. 
+        Operar Oro (XAU/USD) y otros instrumentos apalancados conlleva un riesgo sustancial y puede resultar en la pérdida de capital. 
+        Los resultados pasados, ejemplos de operativas y testimonios individuales de alumnos en Whop no garantizan rendimientos futuros. 
+        El acceso al programa y los términos de compra se gestionan a través de nuestra oferta oficial en Whop.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       LÓGICA JAVASCRIPT (CARRUSEL DE RESEÑAS, FAQ, VIDEO Y ENLACES)
+  ====================================================================== -->
+  <script>
+    const whopReviews = [
+      {
+        role: "MIEMBRO DE GOLD MASTERY",
+        stars: 5,
+        quote: "“Entré a la mentoría hace unos meses cuando me costaba identificar dónde estaba la liquidez real en el oro. Los videos de entradas en vivo cambiaron por completo mi forma de analizar la sesión de Nueva York y respetar mi Stop Loss.”",
+        author: "Mateo R. · Reseña verificada en Whop · Nov 2025"
+      },
+      {
+        role: "MIEMBRO DE LIMITLESS GOLD",
+        stars: 5,
+        quote: "“Sus explicaciones son directas y sin relleno, pero lo que más valoro es la claridad con la que enseña la psicología y la paciencia para esperar la toma de liquidez antes de ejecutar.”",
+        author: "Carlos A. del Valle · Reseña verificada en Whop · Oct 2025"
+      },
+      {
+        role: "MIEMBRO DE GOLD MASTERY",
+        stars: 5,
+        quote: "“Dejé de saltar de estrategia en estrategia. Enfocarme únicamente en XAU/USD durante Nueva York con la bitácora de Juanfe me dio la estructura que llevaba dos años buscando.”",
+        author: "Sebastián G. · Reseña verificada en Whop · Dic 2025"
+      },
+      {
+        role: "MIEMBRO DE LIMITLESS GOLD",
+        stars: 5,
+        quote: "“El acompañamiento en la sala en vivo vale oro. Ver en tiempo real cómo marca la liquidez antes de que ocurra el movimiento te quita el miedo a entrar.”",
+        author: "Valeria M. · Reseña verificada en Whop · Ene 2026"
+      },
+      {
+        role: "MIEMBRO DE GOLD MASTERY",
+        stars: 5,
+        quote: "“La mejor inversión en mi carrera como trader. Entender el Stop Loss fijo y no moverlo por emoción hizo que mis semanas empezaran a cerrar consistentemente en positivo.”",
+        author: "Diego F. · Reseña verificada en Whop · Feb 2026"
+      }
+    ];
+
+    let currentReviewIndex = 0;
+
+    function formatearEstrellas(num) {
+      const count = Math.max(1, Math.min(5, Number(num) || 5));
+      return "★".repeat(count) + "☆".repeat(5 - count);
+    }
+
+    function renderReviews() {
+      const first = whopReviews[currentReviewIndex % whopReviews.length];
+      const second = whopReviews[(currentReviewIndex + 1) % whopReviews.length];
+
+      document.getElementById('rev1Role').textContent = first.role;
+      document.getElementById('rev1Stars').textContent = formatearEstrellas(first.stars);
+      document.getElementById('rev1Quote').textContent = first.quote;
+      document.getElementById('rev1Author').textContent = first.author;
+
+      document.getElementById('rev2Role').textContent = second.role;
+      document.getElementById('rev2Stars').textContent = formatearEstrellas(second.stars);
+      document.getElementById('rev2Quote').textContent = second.quote;
+      document.getElementById('rev2Author').textContent = second.author;
+
+      document.getElementById('reviewCounter').textContent = `${currentReviewIndex + 1} / ${whopReviews.length}`;
+
+      const dotsContainer = document.getElementById('reviewDots');
+      dotsContainer.innerHTML = '';
+      whopReviews.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.ariaLabel = `Ir a reseña ${idx + 1}`;
+        dot.className = `w-2 h-2 rounded-full transition-all ${idx === currentReviewIndex ? 'bg-espresso-900 w-5' : 'bg-cream-300 hover:bg-bronze-500'}`;
+        dot.onclick = () => {
+          currentReviewIndex = idx;
+          renderReviews();
+        };
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function cambiarResena(step) {
+      currentReviewIndex = (currentReviewIndex + step + whopReviews.length) % whopReviews.length;
+      renderReviews();
+    }
+
+    function toggleFaq(button) {
+      const item = button.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+
+    function inicializarConfig() {
+      document.querySelectorAll('[data-whop-link="true"]').forEach(a => a.href = MENTORIA_CONFIG.whopCheckoutUrl);
+      document.querySelectorAll('[data-whop-reviews-link="true"]').forEach(a => a.href = MENTORIA_CONFIG.whopReviewsUrl);
+      document.querySelectorAll('[data-ig-link="true"]').forEach(a => a.href = MENTORIA_CONFIG.instagramUrl);
+
+      if (MENTORIA_CONFIG.mentorPhotoUrl) {
+        document.getElementById('mentorPhotoImg').src = MENTORIA_CONFIG.mentorPhotoUrl;
+      }
+
+      if (MENTORIA_CONFIG.heroVideoUrl) {
+        const url = MENTORIA_CONFIG.heroVideoUrl.trim();
+        const videoEl = document.getElementById('heroVideoPlayer');
+        const iframeEl = document.getElementById('heroIframePlayer');
+        const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+
+        if (ytMatch) {
+          videoEl.classList.add('hidden');
+          iframeEl.src = `https://www.youtube.com/embed/${ytMatch[1]}`;
+          iframeEl.classList.remove('hidden');
+        } else if (vimeoMatch) {
+          videoEl.classList.add('hidden');
+          iframeEl.src = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+          iframeEl.classList.remove('hidden');
+        } else {
+          videoEl.querySelector('source').src = url;
+          videoEl.load();
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      inicializarConfig();
+      renderReviews();
+    });
+  </script>
+</body>
+</html>
