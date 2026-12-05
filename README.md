@@ -1,6 +1,6 @@
 # GOLD MASTERY · Landing page
 
-Página de venta de **GOLD MASTERY**, la mentoría privada de trading en oro (XAU/USD) de Juanfe (Limitless Gold). El acceso se vende con un pago único de $1,477 USD a través de Whop.
+Página de venta de **GOLD MASTERY**, la mentoría privada de trading en oro (XAU/USD) de Juan Felipe (Limitless Gold). El acceso se vende con un pago único de $1,477 USD a través de Whop.
 
 ## Qué hay en este repositorio
 
@@ -32,7 +32,7 @@ const MENTORIA_CONFIG = {
   whopReviewsUrl: "https://whop.com/",    // Enlace a las reseñas en Whop
   instagramUrl: "https://instagram.com/", // Instagram
   heroVideoUrl: "",                       // YouTube, Vimeo o archivo .mp4
-  mentorPhotoUrl: ""                      // Foto de Juanfe (vertical, 4:5)
+  mentorPhotoUrl: ""                      // Foto de Juan Felipe (vertical, 4:5)
 };
 ```
 
@@ -53,7 +53,7 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 
 1. Hero con el vídeo de ejemplo
 2. El otro lado de tu operativa
-3. Una mentoría, cinco pilares (`#contenido`)
+3. Una mentoría, cuatro pilares (`#contenido`)
 4. Haz los números (comparativa de precio)
 5. El mentor (`#mentor`)
 6. Reseñas de Whop (`#resenas`)
@@ -65,7 +65,7 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 ## Pendiente
 
 - [x] Poner el enlace de pago de Whop.
-- [ ] Poner Instagram, el vídeo y la foto de Juanfe.
+- [ ] Poner Instagram, el vídeo y la foto de Juan Felipe.
 - [x] Sustituir las reseñas de ejemplo por reseñas reales de Whop.
 - [x] Unificar lo que incluye la oferta en todas las secciones.
 - [ ] Preparar para producción: favicon, vista previa para redes, analítica y páginas legales.
