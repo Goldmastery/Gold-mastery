@@ -72,4 +72,4 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 - [x] Sustituir las reseñas de ejemplo por reseñas reales de Whop.
 - [x] Unificar lo que incluye la oferta en todas las secciones.
 - [ ] Preparar para producción: favicon, vista previa para redes, analítica y páginas legales.
-- [ ] Publicar en GitHub Pages con el dominio definitivo.
+- [x] Publicar en GitHub Pages con el dominio definitivo: **limitlessgoldmastery.com** (archivo `CNAME`; DNS en Namecheap con 4 registros A a GitHub y `www` como CNAME a `goldmastery.github.io`).
