@@ -7,6 +7,9 @@ Página de venta de **GOLD MASTERY**, la mentoría privada de trading en oro (XA
 | Archivo | Qué es |
 | --- | --- |
 | `index.html` | La página completa: HTML, estilos (Tailwind) y JavaScript en un solo archivo. |
+| `data/reviews.json` | Reseñas reales de Whop que muestra la página. Se actualiza solo cada día. |
+| `scripts/fetch-reviews.mjs` | Script que descarga las reseñas de Whop. |
+| `.github/workflows/reviews.yml` | Tarea diaria de GitHub que ejecuta el script y guarda los cambios. |
 | `README.md` | Este documento. |
 
 No hace falta instalar nada: basta con abrir `index.html` en el navegador para verla.
@@ -34,7 +37,14 @@ const MENTORIA_CONFIG = {
 
 Al cargar la página, estos valores se aplican solos a todos los botones y enlaces marcados con `data-whop-link`, `data-whop-reviews-link` y `data-ig-link`.
 
-Las reseñas del carrusel están en la lista `whopReviews`, al final de `index.html`.
+## Reseñas de Whop
+
+Las reseñas, la nota media y el número de reseñas salen de las reseñas reales de la comunidad Limitless Gold en Whop ([producto](https://whop.com/limitlessgold/products/cghlimitless/)). Se presentan como reseñas de miembros de Limitless Gold, no de la mentoría.
+
+- Cada día a las 6:00 (hora de Colombia), la tarea **Actualizar reseñas de Whop** descarga las reseñas y, si cambiaron, actualiza `data/reviews.json`.
+- Se puede lanzar a mano en GitHub: pestaña **Actions** → *Actualizar reseñas de Whop* → **Run workflow**.
+- Si Whop pide clave, se crea una API key en Whop y se guarda en GitHub como secreto `WHOP_API_KEY` (Settings → Secrets and variables → Actions). La clave nunca llega al navegador.
+- Si el archivo no se puede cargar (por ejemplo, al abrir `index.html` sin servidor), la página muestra unas reseñas de respaldo que están en `index.html`.
 
 ## Secciones de la página
 
@@ -51,8 +61,8 @@ Las reseñas del carrusel están en la lista `whopReviews`, al final de `index.h
 
 ## Pendiente
 
-- [ ] Poner los enlaces reales de Whop e Instagram, el vídeo y la foto de Juanfe.
-- [ ] Sustituir las reseñas de ejemplo por reseñas reales.
+- [ ] Poner el enlace de pago de Whop, Instagram, el vídeo y la foto de Juanfe.
+- [x] Sustituir las reseñas de ejemplo por reseñas reales de Whop.
 - [ ] Unificar lo que incluye la oferta en todas las secciones.
 - [ ] Preparar para producción: Tailwind compilado, favicon, vista previa para redes, analítica y páginas legales.
 - [ ] Publicar en GitHub Pages con el dominio definitivo.

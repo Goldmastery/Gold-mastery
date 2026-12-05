@@ -100,7 +100,7 @@
   <script>
     const MENTORIA_CONFIG = {
       whopCheckoutUrl: "https://whop.com/",   // <-- Pega aquí tu link directo de pago en Whop ($1,477 USD)
-      whopReviewsUrl: "https://whop.com/",    // <-- Pega aquí tu link de reseñas en Whop
+      whopReviewsUrl: "https://whop.com/limitlessgold/products/cghlimitless/", // Reseñas de la comunidad Limitless Gold en Whop
       instagramUrl: "https://instagram.com/", // <-- Pega aquí tu enlace de Instagram
       heroVideoUrl: "",                       // <-- Pega aquí tu enlace de YouTube, Vimeo o archivo .mp4
       mentorPhotoUrl: "https://placehold.co/640x800/E8DFD1/26201A?text=Juanfe+%C2%B7+Limitless+Gold" // <-- URL de tu foto
@@ -113,7 +113,7 @@
       <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center tracking-wide">
         <div class="flex items-center gap-1.5">
           <span class="text-gold-400 tracking-tighter text-sm" aria-hidden="true">★★★★★</span>
-          <span class="font-medium text-cream-50">4.9 de 5 en Whop</span>
+          <span class="font-medium text-cream-50"><span data-whop-rating>5.0</span> de 5 · <span data-whop-count>52</span> reseñas en Whop</span>
         </div>
         <span class="hidden sm:inline text-cream-300/40">•</span>
         <span class="text-cream-200/90">Más de 300 traders en Limitless Gold · Ecosistema Gold Assistant</span>
@@ -554,7 +554,7 @@
             <span class="text-xs text-ink-500 mt-1 block">traders en comunidad</span>
           </div>
           <div>
-            <span class="font-editorial text-3xl sm:text-4xl font-semibold text-bronze-600 block">4.9★</span>
+            <span class="font-editorial text-3xl sm:text-4xl font-semibold text-bronze-600 block"><span data-whop-rating>5.0</span>★</span>
             <span class="text-xs text-ink-500 mt-1 block">reseñas en Whop</span>
           </div>
         </div>
@@ -574,10 +574,10 @@
             DE LA COMUNIDAD LIMITLESS GOLD
           </p>
           <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-ink-900 mb-3">
-            Calificado con 4.9 de 5 por nuestros traders en Whop.
+            Calificado con <span data-whop-rating>5.0</span> de 5 por los miembros de Limitless Gold en Whop.
           </h2>
           <a href="https://whop.com/" data-whop-reviews-link="true" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-ink-900 underline decoration-bronze-500 underline-offset-4 hover:text-bronze-600 transition-colors">
-            Ver todas las reseñas verificadas y resultados de miembros en Whop →
+            Ver las <span data-whop-count>52</span> reseñas de la comunidad en Whop →
           </a>
         </div>
       </div>
@@ -588,16 +588,16 @@
           <div>
             <div class="flex items-center justify-between gap-4 mb-7">
               <span id="rev1Role" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-gold-400">
-                MIEMBRO DE GOLD MASTERY
+                MIEMBRO DE LIMITLESS GOLD
               </span>
               <span id="rev1Stars" class="text-gold-400 text-sm tracking-tight">★★★★★</span>
             </div>
             <blockquote id="rev1Quote" class="font-editorial text-2xl sm:text-[27px] leading-[1.35] text-cream-50 mb-8">
-              “Entré a la mentoría hace unos meses cuando me costaba identificar dónde estaba la liquidez real en el oro. Los videos de entradas en vivo cambiaron por completo mi forma de analizar la sesión de Nueva York y respetar mi Stop Loss.”
+              “Hermosa comunidad, un seguimiento increible”
             </blockquote>
           </div>
           <div class="pt-5 border-t border-cream-300/15 flex items-center justify-between text-xs text-cream-300/75">
-            <span id="rev1Author">Mateo R. · Reseña verificada en Whop · Nov 2025</span>
+            <span id="rev1Author">Joel Gabriel · Reseña en Whop</span>
           </div>
         </article>
 
@@ -611,20 +611,20 @@
               <span id="rev2Stars" class="text-bronze-500 text-sm tracking-tight">★★★★★</span>
             </div>
             <blockquote id="rev2Quote" class="font-editorial text-2xl sm:text-[27px] leading-[1.35] text-ink-900 mb-8">
-              “Sus explicaciones son directas y sin relleno, pero lo que más valoro es la claridad con la que enseña la psicología y la paciencia para esperar la toma de liquidez antes de ejecutar.”
+              “Súper recomendado”
             </blockquote>
           </div>
 
           <div>
             <div class="text-xs text-ink-500 mb-5">
-              <span id="rev2Author">Carlos A. del Valle · Reseña verificada en Whop · Oct 2025</span>
+              <span id="rev2Author">Valentina J · Reseña en Whop</span>
             </div>
 
             <div class="pt-4 border-t border-cream-300 flex items-center justify-between">
               <div id="reviewDots" class="flex items-center gap-2"></div>
 
               <div class="flex items-center gap-3">
-                <span id="reviewCounter" class="text-xs font-medium text-ink-500 mr-1">1 / 5</span>
+                <span id="reviewCounter" class="text-xs font-medium text-ink-500 mr-1">1 / 4</span>
                 <button type="button" onclick="cambiarResena(-1)" aria-label="Reseña anterior" class="w-9 h-9 rounded-full border border-cream-300 hover:border-ink-900 flex items-center justify-center text-ink-900 transition-colors">
                   ‹
                 </button>
@@ -926,7 +926,7 @@
       <p class="text-[11px] leading-relaxed text-ink-500 mt-6 max-w-4xl">
         Contenido estrictamente educativo e informativo sobre mercados financieros; nada de lo expuesto aquí constituye asesoría financiera ni recomendación personalizada de inversión. 
         Operar Oro (XAU/USD) y otros instrumentos apalancados conlleva un riesgo sustancial y puede resultar en la pérdida de capital. 
-        Los resultados pasados, ejemplos de operativas y testimonios individuales de alumnos en Whop no garantizan rendimientos futuros. 
+        Los resultados pasados, ejemplos de operativas y reseñas individuales de miembros de la comunidad Limitless Gold en Whop no garantizan rendimientos futuros. 
         El acceso al programa y los términos de compra se gestionan a través de nuestra oferta oficial en Whop.
       </p>
     </div>
@@ -936,42 +936,54 @@
        LÓGICA JAVASCRIPT (CARRUSEL DE RESEÑAS, FAQ, VIDEO Y ENLACES)
   ====================================================================== -->
   <script>
-    const whopReviews = [
-      {
-        role: "MIEMBRO DE GOLD MASTERY",
-        stars: 5,
-        quote: "“Entré a la mentoría hace unos meses cuando me costaba identificar dónde estaba la liquidez real en el oro. Los videos de entradas en vivo cambiaron por completo mi forma de analizar la sesión de Nueva York y respetar mi Stop Loss.”",
-        author: "Mateo R. · Reseña verificada en Whop · Nov 2025"
-      },
-      {
-        role: "MIEMBRO DE LIMITLESS GOLD",
-        stars: 5,
-        quote: "“Sus explicaciones son directas y sin relleno, pero lo que más valoro es la claridad con la que enseña la psicología y la paciencia para esperar la toma de liquidez antes de ejecutar.”",
-        author: "Carlos A. del Valle · Reseña verificada en Whop · Oct 2025"
-      },
-      {
-        role: "MIEMBRO DE GOLD MASTERY",
-        stars: 5,
-        quote: "“Dejé de saltar de estrategia en estrategia. Enfocarme únicamente en XAU/USD durante Nueva York con la bitácora de Juanfe me dio la estructura que llevaba dos años buscando.”",
-        author: "Sebastián G. · Reseña verificada en Whop · Dic 2025"
-      },
-      {
-        role: "MIEMBRO DE LIMITLESS GOLD",
-        stars: 5,
-        quote: "“El acompañamiento en la sala en vivo vale oro. Ver en tiempo real cómo marca la liquidez antes de que ocurra el movimiento te quita el miedo a entrar.”",
-        author: "Valeria M. · Reseña verificada en Whop · Ene 2026"
-      },
-      {
-        role: "MIEMBRO DE GOLD MASTERY",
-        stars: 5,
-        quote: "“La mejor inversión en mi carrera como trader. Entender el Stop Loss fijo y no moverlo por emoción hizo que mis semanas empezaran a cerrar consistentemente en positivo.”",
-        author: "Diego F. · Reseña verificada en Whop · Feb 2026"
-      }
+    // Reseñas reales de la comunidad Limitless Gold en Whop.
+    // La tarea diaria de GitHub (.github/workflows/reviews.yml) actualiza data/reviews.json;
+    // esta lista solo se usa si ese archivo no se puede cargar.
+    let whopReviews = [
+      { name: "Joel Gabriel", stars: null, text: "Hermosa comunidad, un seguimiento increible", date: null },
+      { name: "Valentina J", stars: null, text: "Súper recomendado", date: null },
+      { name: "FelipeBermeov", stars: null, text: "Muy teso Juanfe 👏🏻👏🏻", date: null },
+      { name: "cristianleal05", stars: null, text: "Lo Mejor de lo Mejor!!", date: null }
     ];
+    const REVIEW_ROLE = "MIEMBRO DE LIMITLESS GOLD";
+
+    function formatearFecha(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d)) return "";
+      const txt = d.toLocaleDateString("es", { month: "short", year: "numeric" }).replace(".", "");
+      return txt.charAt(0).toUpperCase() + txt.slice(1);
+    }
+
+    function autorResena(r) {
+      return [r.name, "Reseña en Whop", formatearFecha(r.date)].filter(Boolean).join(" · ");
+    }
+
+    async function cargarResenasWhop() {
+      try {
+        const res = await fetch("data/reviews.json", { cache: "no-cache" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.reviews) && data.reviews.length > 0) {
+          whopReviews = data.reviews;
+          currentReviewIndex = 0;
+          renderReviews();
+        }
+        if (typeof data.average === "number") {
+          document.querySelectorAll("[data-whop-rating]").forEach(el => el.textContent = data.average.toFixed(1));
+        }
+        if (typeof data.count === "number") {
+          document.querySelectorAll("[data-whop-count]").forEach(el => el.textContent = data.count);
+        }
+      } catch (e) {
+        // Sin conexión o abierto como archivo local: se quedan las reseñas de respaldo.
+      }
+    }
 
     let currentReviewIndex = 0;
 
     function formatearEstrellas(num) {
+      if (num == null) return "★★★★★";
       const count = Math.max(1, Math.min(5, Number(num) || 5));
       return "★".repeat(count) + "☆".repeat(5 - count);
     }
@@ -980,15 +992,15 @@
       const first = whopReviews[currentReviewIndex % whopReviews.length];
       const second = whopReviews[(currentReviewIndex + 1) % whopReviews.length];
 
-      document.getElementById('rev1Role').textContent = first.role;
+      document.getElementById('rev1Role').textContent = REVIEW_ROLE;
       document.getElementById('rev1Stars').textContent = formatearEstrellas(first.stars);
-      document.getElementById('rev1Quote').textContent = first.quote;
-      document.getElementById('rev1Author').textContent = first.author;
+      document.getElementById('rev1Quote').textContent = `“${first.text}”`;
+      document.getElementById('rev1Author').textContent = autorResena(first);
 
-      document.getElementById('rev2Role').textContent = second.role;
+      document.getElementById('rev2Role').textContent = REVIEW_ROLE;
       document.getElementById('rev2Stars').textContent = formatearEstrellas(second.stars);
-      document.getElementById('rev2Quote').textContent = second.quote;
-      document.getElementById('rev2Author').textContent = second.author;
+      document.getElementById('rev2Quote').textContent = `“${second.text}”`;
+      document.getElementById('rev2Author').textContent = autorResena(second);
 
       document.getElementById('reviewCounter').textContent = `${currentReviewIndex + 1} / ${whopReviews.length}`;
 
@@ -1051,6 +1063,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       inicializarConfig();
       renderReviews();
+      cargarResenasWhop();
     });
   </script>
 </body>
