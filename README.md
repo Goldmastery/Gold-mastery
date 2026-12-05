@@ -53,7 +53,7 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 
 1. Hero con el vídeo de ejemplo
 2. El otro lado de tu operativa
-3. Una mentoría, cinco pilares (`#contenido`)
+3. Una mentoría, cuatro pilares (`#contenido`)
 4. Haz los números (comparativa de precio)
 5. El mentor (`#mentor`)
 6. Reseñas de Whop (`#resenas`)
