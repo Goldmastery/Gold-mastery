@@ -5,45 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GOLD MASTERY · Mentoría Privada de Trading en Oro (XAU/USD) por Juanfe</title>
   <meta name="description" content="Domina la liquidez y toma de liquidez en el Oro (XAU/USD) durante la sesión de Nueva York. Mentoría privada GOLD MASTERY por Juanfe (Limitless Gold). Pago único de $1,477 USD." />
+  <meta name="theme-color" content="#0A0907" />
 
-  <!-- Tipografías Editoriales: Cormorant Garamond (Serif) + Plus Jakarta Sans (Sans-serif) -->
+  <!-- Tipografías: Cormorant Garamond (títulos) + Plus Jakarta Sans (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Configuración de Paleta Cálida, Empresarial y Editorial -->
+  <!-- Paleta Negro y Oro -->
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            cream: {
-              50: '#FAF7F2',   // Marfil cálido para tarjetas claras
-              100: '#F4EFE6',  // Fondo principal arena claro
-              200: '#E8DFD1',  // Fondo secundario arena medio
-              300: '#D6C8B4',  // Bordes y divisores sutiles
-            },
-            espresso: {
-              800: '#26201A',  // Carbón cálido medio
-              900: '#1C1713',  // Carbón espresso profundo (secciones oscuras)
-              950: '#14100D',  // Barra superior ultra oscura
-            },
-            bronze: {
-              500: '#A66E38',  // Terracota / Bronce cálido llamativo
-              600: '#8C5828',  // Bronce empresarial hover
-              700: '#70441D',  // Bronce profundo
+            onyx: {
+              950: '#070605',  // Negro más profundo (barra superior, pie)
+              900: '#0B0A08',  // Fondo principal
+              850: '#100E0B',  // Secciones alternas
+              800: '#16130F',  // Tarjetas
+              700: '#201C16',  // Tarjetas elevadas / bordes
+              600: '#2E281F',  // Divisores
             },
             gold: {
-              400: '#D4A857',  // Dorado cálido para acentos en fondo oscuro
-              500: '#B8893A',  // Dorado envejecido
+              100: '#FBF1D6',
+              200: '#F4DFA6',
+              300: '#E9C77A',  // Oro claro (titulares)
+              400: '#D8AE5A',  // Oro principal
+              500: '#C1954A',  // Oro envejecido
+              600: '#9E7835',
+              700: '#765726',
             },
-            ink: {
-              900: '#1F1A16',  // Texto principal oscuro cálido
-              600: '#5A5046',  // Texto secundario
-              500: '#786B5E',  // Texto terciario / metadata
+            ivory: {
+              50: '#FBF8F1',   // Texto principal
+              100: '#EFE8DA',
+              200: '#CFC6B5',  // Texto secundario
+              300: '#A49A88',  // Texto terciario
+              400: '#7B7366',  // Metadata
             }
           },
           fontFamily: {
@@ -51,8 +51,9 @@
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           },
           boxShadow: {
-            'editorial': '0 20px 50px -15px rgba(28, 23, 19, 0.08)',
-            'card-dark': '0 24px 60px -15px rgba(0, 0, 0, 0.35)',
+            'gold': '0 0 0 1px rgba(216,174,90,0.35), 0 30px 80px -20px rgba(216,174,90,0.25)',
+            'gold-lg': '0 0 0 1px rgba(216,174,90,0.5), 0 40px 120px -30px rgba(216,174,90,0.45)',
+            'deep': '0 30px 70px -25px rgba(0,0,0,0.8)',
           }
         }
       }
@@ -61,41 +62,157 @@
 
   <style>
     body {
-      background-color: #F4EFE6;
-      color: #1F1A16;
+      background-color: #0B0A08;
+      color: #EFE8DA;
       font-family: 'Plus Jakarta Sans', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+    .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; }
 
-    .font-editorial {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+    /* Relleno dorado para iconos y etiquetas (no es botón) */
+    .gold-fill {
+      background: linear-gradient(135deg, #F4DFA6 0%, #D8AE5A 45%, #B8893A 100%);
+      color: #120F0A;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
     }
 
-    /* Animación suave para acordeón de preguntas frecuentes */
-    .faq-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.32s ease;
+    /* Texto con degradado de oro */
+    .text-gold-grad {
+      background: linear-gradient(100deg, #F4DFA6 0%, #D8AE5A 35%, #FBF1D6 55%, #C1954A 80%, #E9C77A 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    .faq-item.open .faq-content {
-      grid-template-rows: 1fr;
-    }
-    .faq-inner {
+
+    /* Botón principal de oro con brillo */
+    .btn-gold {
+      position: relative;
       overflow: hidden;
+      background: linear-gradient(135deg, #F4DFA6 0%, #D8AE5A 45%, #B8893A 100%);
+      color: #120F0A;
+      box-shadow: 0 10px 30px -10px rgba(216,174,90,0.6), inset 0 1px 0 rgba(255,255,255,0.45);
+      transition: transform .25s ease, box-shadow .25s ease;
     }
-    .faq-icon {
-      transition: transform 0.25s ease;
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -60%;
+      width: 40%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
+      transform: skewX(-20deg);
+      transition: left .7s ease;
     }
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgba(216,174,90,0.75), inset 0 1px 0 rgba(255,255,255,0.5); }
+    .btn-gold:hover::after { left: 130%; }
+
+    .btn-ghost {
+      border: 1px solid rgba(216,174,90,0.35);
+      color: #E9C77A;
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+    .btn-ghost:hover { background-color: rgba(216,174,90,0.08); border-color: rgba(216,174,90,0.7); }
+
+    /* Tarjetas oscuras con borde dorado sutil */
+    .card {
+      background: linear-gradient(180deg, rgba(32,28,22,0.75) 0%, rgba(16,14,11,0.75) 100%);
+      border: 1px solid rgba(216,174,90,0.14);
+      transition: border-color .35s ease, transform .35s ease;
+    }
+    .card:hover { border-color: rgba(216,174,90,0.38); }
+
+    /* Borde de degradado dorado */
+    .gold-frame {
+      position: relative;
+      border-radius: 1.25rem;
+      background: linear-gradient(180deg, #17140F, #0E0C09);
+    }
+    .gold-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(140deg, rgba(244,223,166,0.9), rgba(193,149,74,0.25) 40%, rgba(193,149,74,0.15) 60%, rgba(244,223,166,0.7));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .hairline { background: linear-gradient(90deg, transparent, rgba(216,174,90,0.5), transparent); height: 1px; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #D8AE5A;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, #D8AE5A); }
+
+    /* Fondo del hero: rejilla y brillo dorado */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 60% 50% at 75% 20%, rgba(216,174,90,0.16), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 10% 90%, rgba(216,174,90,0.08), transparent 70%),
+        #0B0A08;
+    }
+    .grid-lines {
+      background-image:
+        linear-gradient(rgba(216,174,90,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(216,174,90,0.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
+    }
+    .glow-section { background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(216,174,90,0.12), transparent 70%); }
+
+    /* Grano sutil */
+    .grain::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    /* Cinta de datos en movimiento */
+    .marquee-track { animation: marquee 38s linear infinite; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Línea de precio animada del hero */
+    .price-line { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 3.2s ease-out .3s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .pulse-dot { animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+
+    /* Aparición al hacer scroll */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* Reseñas: transición suave */
+    .review-fade { transition: opacity .35s ease; }
+    .review-fade.is-hidden { opacity: 0; }
+
+    /* Preguntas frecuentes */
+    .faq-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.32s ease; }
+    .faq-item.open .faq-content { grid-template-rows: 1fr; }
+    .faq-inner { overflow: hidden; }
+    .faq-icon { transition: transform 0.25s ease, background-color .25s ease; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background-color: rgba(216,174,90,0.15); }
+
+    /* Barra fija de compra en móvil */
+    #mobileCta { transform: translateY(110%); transition: transform .4s ease; }
+    #mobileCta.is-visible { transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .marquee-track, .price-line, .pulse-dot { animation: none; stroke-dashoffset: 0; }
+      .btn-gold::after { display: none; }
     }
   </style>
 </head>
-<body class="selection:bg-bronze-500 selection:text-cream-50">
+<body class="selection:bg-gold-400 selection:text-onyx-950">
 
   <!-- =====================================================================
        CONFIGURACIÓN CENTRALIZADA (FÁCIL DE EDITAR)
-       Cambia aquí tus enlaces reales de Whop, Instagram y video principal.
+       Cambia aquí tus enlaces reales de Whop, Instagram, vídeo principal y foto.
+       Si heroVideoUrl o mentorPhotoUrl están vacíos, se muestra un marcador elegante.
   ====================================================================== -->
   <script>
     const MENTORIA_CONFIG = {
@@ -103,48 +220,53 @@
       whopReviewsUrl: "https://whop.com/limitlessgold/products/cghlimitless/", // Reseñas de la comunidad Limitless Gold en Whop
       instagramUrl: "https://instagram.com/", // <-- Pega aquí tu enlace de Instagram
       heroVideoUrl: "",                       // <-- Pega aquí tu enlace de YouTube, Vimeo o archivo .mp4
-      mentorPhotoUrl: "https://placehold.co/640x800/E8DFD1/26201A?text=Juanfe+%C2%B7+Limitless+Gold" // <-- URL de tu foto
+      mentorPhotoUrl: ""                      // <-- URL de tu foto (vertical, 4:5)
     };
   </script>
 
   <!-- Barra Superior de Calificación -->
-  <div class="bg-espresso-950 text-cream-100 text-xs py-2.5 px-4 border-b border-espresso-800">
+  <div class="bg-onyx-950 text-ivory-200 text-xs py-2.5 px-4 border-b border-gold-400/10">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-3">
       <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center tracking-wide">
         <div class="flex items-center gap-1.5">
           <span class="text-gold-400 tracking-tighter text-sm" aria-hidden="true">★★★★★</span>
-          <span class="font-medium text-cream-50"><span data-whop-rating>5.0</span> de 5 · <span data-whop-count>52</span> reseñas en Whop</span>
+          <span class="font-medium text-ivory-50"><span data-whop-rating>5.0</span> de 5 · <span data-whop-count>52</span> reseñas en Whop</span>
         </div>
-        <span class="hidden sm:inline text-cream-300/40">•</span>
-        <span class="text-cream-200/90">Más de 300 traders en Limitless Gold · Ecosistema Gold Assistant</span>
+        <span class="hidden sm:inline text-gold-400/40">◆</span>
+        <span class="text-ivory-300">Más de 300 traders en Limitless Gold · Ecosistema Gold Assistant</span>
       </div>
-      <a href="#inscripcion" class="hidden sm:inline-block text-[11px] font-semibold text-gold-400 hover:underline">
+      <a href="#inscripcion" class="hidden sm:inline-block text-[11px] font-semibold text-gold-300 hover:text-gold-200 transition-colors">
         Acceso inmediato · Pago único $1,477 USD →
       </a>
     </div>
   </div>
 
   <!-- Navegación Principal -->
-  <header class="sticky top-0 z-40 bg-cream-100/95 backdrop-blur-md border-b border-cream-300/70">
+  <header class="sticky top-0 z-40 bg-onyx-900/75 backdrop-blur-xl border-b border-gold-400/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
-      <a href="#" class="group block">
-        <span class="block text-base sm:text-lg font-bold tracking-[0.16em] text-ink-900 uppercase">
-          GOLD MASTERY
+      <a href="#" class="group flex items-center gap-3">
+        <span class="relative w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-br from-gold-200 via-gold-400 to-gold-600 shadow-[0_0_24px_-6px_rgba(216,174,90,0.8)]">
+          <span class="font-editorial text-lg font-bold text-onyx-950 leading-none">G</span>
         </span>
-        <span class="block text-[10px] sm:text-[11px] tracking-[0.2em] text-ink-500 uppercase mt-0.5">
-          LIQUIDEZ · PSICOLOGÍA · EJECUCIÓN EN XAU/USD
+        <span>
+          <span class="block text-sm sm:text-base font-bold tracking-[0.22em] text-ivory-50 uppercase">
+            GOLD <span class="text-gold-grad">MASTERY</span>
+          </span>
+          <span class="hidden sm:block text-[10px] tracking-[0.22em] text-ivory-400 uppercase mt-0.5">
+            LIQUIDEZ · PSICOLOGÍA · EJECUCIÓN EN XAU/USD
+          </span>
         </span>
       </a>
 
-      <div class="flex items-center gap-6">
-        <nav class="hidden md:flex items-center gap-6 text-xs font-medium uppercase tracking-widest text-ink-600">
-          <a href="#contenido" class="hover:text-bronze-600 transition-colors">Contenido</a>
-          <a href="#mentor" class="hover:text-bronze-600 transition-colors">Mentor</a>
-          <a href="#resenas" class="hover:text-bronze-600 transition-colors">Reseñas Whop</a>
-          <a href="#faq" class="hover:text-bronze-600 transition-colors">Preguntas</a>
+      <div class="flex items-center gap-7">
+        <nav class="hidden md:flex items-center gap-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-ivory-300">
+          <a href="#contenido" class="hover:text-gold-300 transition-colors">Contenido</a>
+          <a href="#mentor" class="hover:text-gold-300 transition-colors">Mentor</a>
+          <a href="#resenas" class="hover:text-gold-300 transition-colors">Reseñas Whop</a>
+          <a href="#faq" class="hover:text-gold-300 transition-colors">Preguntas</a>
         </nav>
         <a href="#inscripcion"
-           class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-bronze-500 hover:bg-bronze-600 text-cream-50 text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-sm hover:shadow">
+           class="btn-gold inline-flex items-center justify-center whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide">
           Entrar a la Mentoría
         </a>
       </div>
@@ -152,88 +274,138 @@
   </header>
 
   <!-- =====================================================================
-       1. SECCIÓN HERO EDITORIAL + REPRODUCTOR DE VIDEO
+       1. HERO + REPRODUCTOR DE VIDEO
   ====================================================================== -->
-  <section class="pt-12 pb-20 sm:pt-16 sm:pb-28 px-5 sm:px-8">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
-      
-      <!-- Columna Izquierda -->
-      <div class="lg:col-span-6 pt-2">
-        <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-bronze-600 mb-5">
-          GOLD MASTERY · MENTORÍA PRIVADA DE ORO (XAU/USD)
-        </p>
+  <section class="hero-bg grain relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-28 px-5 sm:px-8">
+    <div class="grid-lines absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
-        <h1 class="font-editorial text-5xl sm:text-6xl lg:text-[64px] font-medium leading-[1.04] text-ink-900 tracking-tight mb-7">
-          Aprende a detectar la liquidez que la mayoría <em class="italic text-bronze-600 font-normal">pasa por alto.</em>
+    <!-- Línea de precio decorativa -->
+    <svg class="absolute inset-x-0 bottom-0 w-full h-[55%] pointer-events-none opacity-60" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="lineGrad" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#C1954A" stop-opacity="0" />
+          <stop offset="0.35" stop-color="#D8AE5A" stop-opacity="0.5" />
+          <stop offset="1" stop-color="#F4DFA6" stop-opacity="0.9" />
+        </linearGradient>
+        <linearGradient id="areaGrad" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#D8AE5A" stop-opacity="0.14" />
+          <stop offset="1" stop-color="#D8AE5A" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M0,330 L80,318 L140,326 L210,296 L270,305 L330,270 L380,284 L440,250 L500,262 L560,214 L610,236 L660,226 L720,250 L770,208 L830,190 L880,206 L940,160 L990,176 L1050,132 L1100,150 L1160,104 L1210,118 L1270,76 L1330,90 L1380,52 L1440,40 L1440,400 L0,400 Z" fill="url(#areaGrad)" />
+      <path class="price-line" d="M0,330 L80,318 L140,326 L210,296 L270,305 L330,270 L380,284 L440,250 L500,262 L560,214 L610,236 L660,226 L720,250 L770,208 L830,190 L880,206 L940,160 L990,176 L1050,132 L1100,150 L1160,104 L1210,118 L1270,76 L1330,90 L1380,52 L1440,40" fill="none" stroke="url(#lineGrad)" stroke-width="2" />
+    </svg>
+
+    <div class="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+
+      <!-- Columna Izquierda -->
+      <div class="lg:col-span-6 reveal">
+        <div class="inline-flex items-center gap-2.5 rounded-full border border-gold-400/25 bg-gold-400/[0.06] px-4 py-1.5 mb-7">
+          <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-gold-300"></span>
+          <span class="text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase text-gold-300">GOLD MASTERY · MENTORÍA PRIVADA DE ORO (XAU/USD)</span>
+        </div>
+
+        <h1 class="font-editorial text-[44px] sm:text-6xl lg:text-[70px] font-medium leading-[1.02] text-ivory-50 tracking-tight mb-7">
+          Aprende a detectar la liquidez que la mayoría <em class="italic font-normal text-gold-grad">pasa por alto.</em>
         </h1>
 
-        <div class="space-y-4 text-base sm:text-[17px] leading-relaxed text-ink-600 mb-9 max-w-xl">
+        <div class="space-y-4 text-base sm:text-[17px] leading-relaxed text-ivory-200 mb-10 max-w-xl">
           <p>
             Cada vez que pierdes un trade, hay alguien al otro lado del mercado que está ganando porque vio algo que tú no viste.
           </p>
           <p>
-            En <strong class="font-semibold text-ink-900">Gold Mastery</strong> te enseño exactamente qué es: las zonas donde espero reacciones, los puntos de entrada que ejecuto y la psicología que aplico para mantenerme disciplinado y consistente en el mercado.
+            En <strong class="font-semibold text-ivory-50">Gold Mastery</strong> te enseño exactamente qué es: las zonas donde espero reacciones, los puntos de entrada que ejecuto y la psicología que aplico para mantenerme disciplinado y consistente en el mercado.
           </p>
           <p>
-            Y, además, tendrás <strong class="font-semibold text-ink-900">12 meses en la comunidad Limitless Gold, con señales en vivo</strong>, para que puedas ver cómo analizo, tomo decisiones y opero el oro día a día.
+            Y, además, tendrás <strong class="font-semibold text-gold-300">12 meses en la comunidad Limitless Gold, con señales en vivo</strong>, para que puedas ver cómo analizo, tomo decisiones y opero el oro día a día.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-5 mb-8">
+        <div class="flex flex-wrap items-center gap-5 mb-10">
           <a href="#inscripcion"
-             class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-bronze-500 hover:bg-bronze-600 text-cream-50 font-semibold text-sm sm:text-base tracking-wide shadow-md hover:shadow-lg transition-all">
+             class="btn-gold inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-4 rounded-full font-bold text-sm sm:text-base tracking-wide">
             Unirme a GOLD MASTERY · $1,477 USD
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a href="#contenido"
-             class="text-sm font-semibold text-ink-900 underline decoration-bronze-500/60 underline-offset-4 hover:text-bronze-600 transition-colors py-2">
+             class="text-sm font-semibold text-ivory-100 underline decoration-gold-400/60 underline-offset-[6px] hover:text-gold-300 transition-colors py-2">
             Ver qué incluye por dentro
           </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6 text-xs sm:text-[13px] text-ink-600 pt-2">
-          <div class="flex items-center gap-2">
-            <span class="text-bronze-600 font-bold">✓</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6 text-xs sm:text-[13px] text-ivory-300">
+          <div class="flex items-center gap-2.5">
+            <span class="w-5 h-5 shrink-0 rounded-full bg-gold-400/15 text-gold-300 flex items-center justify-center text-[10px] font-bold">✓</span>
             <span>Acceso de por vida a la mentoría pregrabada</span>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="text-bronze-600 font-bold">✓</span>
+          <div class="flex items-center gap-2.5">
+            <span class="w-5 h-5 shrink-0 rounded-full bg-gold-400/15 text-gold-300 flex items-center justify-center text-[10px] font-bold">✓</span>
             <span>12 meses incluidos en la comunidad Limitless Gold</span>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="text-bronze-600 font-bold">✓</span>
+          <div class="flex items-center gap-2.5">
+            <span class="w-5 h-5 shrink-0 rounded-full bg-gold-400/15 text-gold-300 flex items-center justify-center text-[10px] font-bold">✓</span>
             <span>Pago único de $1,477 USD (sin mensualidades)</span>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="text-bronze-600 font-bold">✓</span>
+          <div class="flex items-center gap-2.5">
+            <span class="w-5 h-5 shrink-0 rounded-full bg-gold-400/15 text-gold-300 flex items-center justify-center text-[10px] font-bold">✓</span>
             <span>Acceso inmediato y verificado vía Whop</span>
           </div>
         </div>
       </div>
 
-      <!-- Columna Derecha: Tarjeta Oscura con Reproductor de Video -->
-      <div class="lg:col-span-6">
-        <div class="bg-espresso-900 text-cream-100 rounded-2xl p-5 sm:p-7 shadow-card-dark border border-espresso-800">
-          <div class="flex items-center justify-between text-[11px] font-semibold tracking-[0.18em] uppercase text-gold-400 mb-4">
-            <span>SIN EDITAR · DIRECTO DE LA MENTORÍA</span>
-            <span>4 MIN</span>
+      <!-- Columna Derecha: Tarjeta con Reproductor de Video -->
+      <div class="lg:col-span-6 reveal">
+        <div class="gold-frame shadow-gold-lg p-4 sm:p-6">
+          <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase mb-4">
+            <span class="flex items-center gap-2 text-gold-300">
+              <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-red-500"></span>
+              SIN EDITAR · DIRECTO DE LA MENTORÍA
+            </span>
+            <span class="text-ivory-400">4 MIN</span>
           </div>
 
           <!-- Contenedor de Video -->
-          <div class="relative rounded-xl overflow-hidden bg-espresso-950 border border-espresso-800 aspect-video">
+          <div class="relative rounded-xl overflow-hidden bg-onyx-950 border border-gold-400/15 aspect-video">
+            <!-- Marcador del vídeo (se oculta al poner heroVideoUrl) -->
+            <div id="heroVideoPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-center overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(216,174,90,0.18),transparent_65%)]"></div>
+              <svg class="absolute inset-x-0 bottom-0 w-full h-1/2 opacity-40" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="#D8AE5A" fill-opacity="0.35" stroke="#D8AE5A" stroke-opacity="0.6">
+                  <rect x="20" y="96" width="8" height="30"/><line x1="24" y1="86" x2="24" y2="136"/>
+                  <rect x="48" y="84" width="8" height="26"/><line x1="52" y1="76" x2="52" y2="118"/>
+                  <rect x="76" y="100" width="8" height="18" fill-opacity="0.1"/><line x1="80" y1="92" x2="80" y2="126"/>
+                  <rect x="104" y="70" width="8" height="34"/><line x1="108" y1="60" x2="108" y2="112"/>
+                  <rect x="132" y="78" width="8" height="16" fill-opacity="0.1"/><line x1="136" y1="70" x2="136" y2="100"/>
+                  <rect x="160" y="58" width="8" height="30"/><line x1="164" y1="50" x2="164" y2="96"/>
+                  <rect x="188" y="66" width="8" height="22" fill-opacity="0.1"/><line x1="192" y1="58" x2="192" y2="96"/>
+                  <rect x="216" y="42" width="8" height="32"/><line x1="220" y1="34" x2="220" y2="82"/>
+                  <rect x="244" y="54" width="8" height="18" fill-opacity="0.1"/><line x1="248" y1="44" x2="248" y2="80"/>
+                  <rect x="272" y="32" width="8" height="30"/><line x1="276" y1="22" x2="276" y2="70"/>
+                  <rect x="300" y="40" width="8" height="16" fill-opacity="0.1"/><line x1="304" y1="30" x2="304" y2="64"/>
+                  <rect x="328" y="20" width="8" height="28"/><line x1="332" y1="12" x2="332" y2="56"/>
+                  <rect x="356" y="12" width="8" height="22"/><line x1="360" y1="4" x2="360" y2="40"/>
+                </g>
+                <line x1="0" y1="70" x2="400" y2="70" stroke="#F4DFA6" stroke-opacity="0.35" stroke-dasharray="4 6"/>
+              </svg>
+              <div class="relative -mt-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full gold-fill shadow-[0_10px_40px_-8px_rgba(216,174,90,0.8)] flex items-center justify-center mb-4">
+                <svg class="w-6 h-6 sm:w-7 sm:h-7 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <p class="relative px-3 py-1 rounded-full bg-onyx-950/70 text-[11px] font-semibold tracking-[0.22em] uppercase text-gold-300">XAU/USD · Desglose de liquidez en vivo</p>
+              <p class="relative text-[11px] text-ivory-400 mt-1">Vídeo disponible muy pronto</p>
+            </div>
             <video id="heroVideoPlayer"
-                   class="w-full h-full object-cover"
+                   class="hidden w-full h-full object-cover"
                    controls
-                   preload="metadata"
-                   poster="https://placehold.co/960x540/1C1713/D4A857?text=XAU%2FUSD+%C2%B7+Desglose+de+Liquidez+en+Vivo">
+                   preload="metadata">
               <source src="" type="video/mp4" />
               Tu navegador no soporta la reproducción de video HTML5.
             </video>
             <iframe id="heroIframePlayer" class="hidden w-full h-full" src="" title="Desglose de operativa en Oro" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
 
-          <div class="space-y-2.5 text-xs sm:text-[13px] leading-relaxed text-cream-200/90 mt-4">
+          <div class="space-y-2.5 text-xs sm:text-[13px] leading-relaxed text-ivory-300 mt-5">
             <p>
-              Este es un análisis real que compartí con toda la comunidad el <strong class="text-cream-50 font-medium">13/10/2026 a las 8:35 a. m.</strong>
+              Este es un análisis real que compartí con toda la comunidad el <strong class="text-ivory-50 font-medium">13/10/2026 a las 8:35 a. m.</strong>
             </p>
             <p>
               Aquí puedes ver cómo identifico y marco la zona, espero la confirmación del precio y, una vez que tengo el escenario claro, tomo la decisión de compartir la señal.
@@ -242,7 +414,7 @@
               Dentro de Gold Mastery tendrás acceso a análisis reales como este, donde podrás ver cómo leo el mercado y cómo tomo mis decisiones después de cada jornada operativa.
             </p>
           </div>
-          <p class="text-[11px] text-cream-300/50 mt-3">
+          <p class="text-[11px] text-ivory-400/80 mt-3">
             Ejemplo real de operativa educativa. No todas las operaciones resultan ganadoras.
           </p>
         </div>
@@ -251,157 +423,194 @@
     </div>
   </section>
 
+  <!-- Cinta de datos -->
+  <div class="relative border-y border-gold-400/15 bg-onyx-950 overflow-hidden py-4" aria-hidden="true">
+    <div class="marquee-track flex w-max items-center gap-10 whitespace-nowrap text-[11px] sm:text-xs font-semibold tracking-[0.24em] uppercase text-ivory-300">
+      <span class="text-gold-300">XAU/USD</span><span class="text-gold-400/50">◆</span>
+      <span>Sesión de Nueva York</span><span class="text-gold-400/50">◆</span>
+      <span>+30 entradas grabadas en vivo</span><span class="text-gold-400/50">◆</span>
+      <span>10+ años operando oro</span><span class="text-gold-400/50">◆</span>
+      <span>300+ traders en comunidad</span><span class="text-gold-400/50">◆</span>
+      <span><span data-whop-rating>5.0</span>★ en Whop</span><span class="text-gold-400/50">◆</span>
+      <span>Acceso de por vida</span><span class="text-gold-400/50">◆</span>
+      <span class="text-gold-300">XAU/USD</span><span class="text-gold-400/50">◆</span>
+      <span>Sesión de Nueva York</span><span class="text-gold-400/50">◆</span>
+      <span>+30 entradas grabadas en vivo</span><span class="text-gold-400/50">◆</span>
+      <span>10+ años operando oro</span><span class="text-gold-400/50">◆</span>
+      <span>300+ traders en comunidad</span><span class="text-gold-400/50">◆</span>
+      <span><span data-whop-rating>5.0</span>★ en Whop</span><span class="text-gold-400/50">◆</span>
+      <span>Acceso de por vida</span><span class="text-gold-400/50">◆</span>
+    </div>
+  </div>
+
   <!-- =====================================================================
        2. SECCIÓN "EL OTRO LADO DE TU OPERATIVA"
   ====================================================================== -->
-  <section class="bg-cream-200/75 border-y border-cream-300/60 py-20 sm:py-28 px-5 sm:px-8">
+  <section class="relative bg-onyx-850 py-24 sm:py-32 px-5 sm:px-8">
     <div class="max-w-6xl mx-auto">
-      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-bronze-600 mb-4">
-        EL OTRO LADO DE TU OPERATIVA
-      </p>
+      <div class="reveal">
+        <p class="eyebrow mb-5">EL OTRO LADO DE TU OPERATIVA</p>
 
-      <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] font-medium leading-[1.08] text-ink-900 max-w-3xl mb-6">
-        Cada vez que pierdes una operación, alguien al otro lado la gana. <em class="italic text-bronze-600 font-normal">La diferencia está en lo que sabe leer.</em>
-      </h2>
+        <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[56px] font-medium leading-[1.06] text-ivory-50 max-w-4xl mb-7">
+          Cada vez que pierdes una operación, alguien al otro lado la gana. <em class="italic font-normal text-gold-grad">La diferencia está en lo que sabe leer.</em>
+        </h2>
 
-      <p class="text-base sm:text-[17px] leading-relaxed text-ink-600 max-w-2xl mb-12">
-        No tuvieron más suerte. Estaban viendo el mismo gráfico, pero alguien vio algo que tú no viste. Si has estado del lado perdedor más veces de las que te gustaría admitir, seguramente sabes exactamente cómo se siente.
-      </p>
+        <p class="text-base sm:text-[17px] leading-relaxed text-ivory-300 max-w-2xl mb-14">
+          No tuvieron más suerte. Estaban viendo el mismo gráfico, pero alguien vio algo que tú no viste. Si has estado del lado perdedor más veces de las que te gustaría admitir, seguramente sabes exactamente cómo se siente.
+        </p>
+      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <div class="bg-cream-50 rounded-2xl p-8 border border-cream-300/70 shadow-editorial">
-          <span class="font-editorial text-3xl text-bronze-600 block mb-4">01</span>
-          <p class="text-sm sm:text-[15px] leading-relaxed text-ink-900">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+        <div class="card reveal rounded-2xl p-8 sm:p-9 hover:-translate-y-1">
+          <span class="font-editorial text-6xl font-medium text-gold-grad block mb-5 leading-none">01</span>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-ivory-200">
             Entras justo cuando la vela ya hizo el impulso fuerte, y segundos después ves cómo el precio se gira directo hacia tu Stop Loss.
           </p>
         </div>
 
-        <div class="bg-cream-50 rounded-2xl p-8 border border-cream-300/70 shadow-editorial">
-          <span class="font-editorial text-3xl text-bronze-600 block mb-4">02</span>
-          <p class="text-sm sm:text-[15px] leading-relaxed text-ink-900">
+        <div class="card reveal rounded-2xl p-8 sm:p-9 hover:-translate-y-1">
+          <span class="font-editorial text-6xl font-medium text-gold-grad block mb-5 leading-none">02</span>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-ivory-200">
             Has probado decenas de indicadores o copiado alertas sin entender el porqué detrás del movimiento. Al operar solo, sigues perdiéndote las mejores entradas.
           </p>
         </div>
 
-        <div class="bg-cream-50 rounded-2xl p-8 border border-cream-300/70 shadow-editorial">
-          <span class="font-editorial text-3xl text-bronze-600 block mb-4">03</span>
-          <p class="text-sm sm:text-[15px] leading-relaxed text-ink-900">
+        <div class="card reveal rounded-2xl p-8 sm:p-9 hover:-translate-y-1">
+          <span class="font-editorial text-6xl font-medium text-gold-grad block mb-5 leading-none">03</span>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-ivory-200">
             Conoces tus reglas de gestión de riesgo, pero después de una operación en rojo la ansiedad te gana y terminas sobreoperando para recuperar.
           </p>
         </div>
       </div>
 
-      <p class="text-base sm:text-[17px] leading-relaxed text-ink-600 max-w-3xl">
-        El trader que estuvo del lado ganador no usaba un indicador secreto. Estaba viendo el mismo gráfico y supo 
-        <strong class="text-ink-900 font-semibold">dónde iba a reaccionar</strong>. 
-        GOLD MASTERY te entrena para ver ese detalle con claridad: primero en la teoría estructurada y luego en más de 30 operaciones reales explicadas paso a paso.
-      </p>
+      <div class="reveal relative pl-6 sm:pl-8 border-l-2 border-gold-400/60 max-w-3xl">
+        <p class="text-base sm:text-lg leading-relaxed text-ivory-200">
+          El trader que estuvo del lado ganador no usaba un indicador secreto. Estaba viendo el mismo gráfico y supo
+          <strong class="text-gold-300 font-semibold">dónde iba a reaccionar</strong>.
+          GOLD MASTERY te entrena para ver ese detalle con claridad: primero en la teoría estructurada y luego en más de 30 operaciones reales explicadas paso a paso.
+        </p>
+      </div>
     </div>
   </section>
 
   <!-- =====================================================================
        3. SECCIÓN "UNA MENTORÍA · CINCO PILARES"
   ====================================================================== -->
-  <section id="contenido" class="py-20 sm:py-28 px-5 sm:px-8">
+  <section id="contenido" class="relative glow-section py-24 sm:py-32 px-5 sm:px-8 scroll-mt-20">
     <div class="max-w-5xl mx-auto">
-      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-bronze-600 mb-4">
-        UNA MENTORÍA · CINCO PILARES
-      </p>
+      <div class="reveal text-center mb-16">
+        <p class="eyebrow mb-5">UNA MENTORÍA · CINCO PILARES</p>
 
-      <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-medium leading-[1.08] text-ink-900 max-w-3xl mb-5">
-        La estrategia. La evidencia. La psicología. <em class="italic text-bronze-600 font-normal">La sala en vivo.</em>
-      </h2>
+        <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[58px] font-medium leading-[1.06] text-ivory-50 max-w-3xl mx-auto mb-6">
+          La estrategia. La evidencia. La psicología. <em class="italic font-normal text-gold-grad">La sala en vivo.</em>
+        </h2>
 
-      <p class="text-base sm:text-[17px] leading-relaxed text-ink-600 max-w-xl mb-14">
-        Cada parte responde a una pregunta diferente: qué buscar, cómo se ve en operaciones reales, cómo mantener la disciplina, cómo aplicar la estrategia en el mercado actual y cómo mantenerte responsable y comprometido con tu proceso cada día.
-      </p>
+        <p class="text-base sm:text-[17px] leading-relaxed text-ivory-300 max-w-2xl mx-auto">
+          Cada parte responde a una pregunta diferente: qué buscar, cómo se ve en operaciones reales, cómo mantener la disciplina, cómo aplicar la estrategia en el mercado actual y cómo mantenerte responsable y comprometido con tu proceso cada día.
+        </p>
+      </div>
 
-      <div class="border-t border-cream-300">
+      <div class="space-y-4">
         <!-- Pilar 01 -->
-        <div class="py-9 border-b border-cream-300 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
-          <div class="md:col-span-2">
-            <span class="font-editorial italic text-3xl sm:text-4xl text-bronze-600">01</span>
+        <div class="card reveal rounded-2xl p-7 sm:p-9 grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 items-start">
+          <div class="sm:col-span-2 flex sm:flex-col items-center sm:items-start gap-4">
+            <span class="w-12 h-12 rounded-xl border border-gold-400/30 bg-gold-400/[0.07] flex items-center justify-center text-gold-300">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+            </span>
+            <span class="font-editorial italic text-3xl text-gold-400/80">01</span>
           </div>
-          <div class="md:col-span-10">
-            <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-ink-500 mb-1.5">
+          <div class="sm:col-span-10">
+            <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold-400 mb-2">
               SERIE DE VIDEOS DE ESTRATEGIA ORIGINAL
             </p>
-            <h3 class="text-xl sm:text-2xl font-bold text-ink-900 mb-2.5">
+            <h3 class="text-xl sm:text-2xl font-bold text-ivory-50 mb-3">
               Aprende a identificar lo que busco antes de ejecutar una operación.
             </h3>
-            <p class="text-sm sm:text-base leading-relaxed text-ink-600">
+            <p class="text-sm sm:text-base leading-relaxed text-ivory-300">
               Conoce cómo identifico las zonas de rechazo y liquidez en el oro (XAU/USD), qué confirmaciones espero antes de entrar y cómo adapto mi operativa a los diferentes escenarios del mercado. Esta es la base de toda mi metodología, y la completan la guía de trading para principiantes y la guía de liquidez en la sesión de Nueva York.
             </p>
           </div>
         </div>
 
         <!-- Pilar 02 -->
-        <div class="py-9 border-b border-cream-300 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
-          <div class="md:col-span-2">
-            <span class="font-editorial italic text-3xl sm:text-4xl text-bronze-600">02</span>
+        <div class="card reveal rounded-2xl p-7 sm:p-9 grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 items-start">
+          <div class="sm:col-span-2 flex sm:flex-col items-center sm:items-start gap-4">
+            <span class="w-12 h-12 rounded-xl border border-gold-400/30 bg-gold-400/[0.07] flex items-center justify-center text-gold-300">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>
+            </span>
+            <span class="font-editorial italic text-3xl text-gold-400/80">02</span>
           </div>
-          <div class="md:col-span-10">
-            <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-ink-500 mb-1.5">
+          <div class="sm:col-span-10">
+            <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold-400 mb-2">
               +30 VIDEOS DE ENTRADAS DETALLADAS · GRABADOS EN VIVO
             </p>
-            <h3 class="text-xl sm:text-2xl font-bold text-ink-900 mb-2.5">
+            <h3 class="text-xl sm:text-2xl font-bold text-ivory-50 mb-3">
               Observa cómo llevo mi estrategia al mercado.
             </h3>
-            <p class="text-sm sm:text-base leading-relaxed text-ink-600">
+            <p class="text-sm sm:text-base leading-relaxed text-ivory-300">
               Accede a más de 30 operaciones explicadas, en su mayoría grabadas en vivo. Desde la identificación de la zona hasta la confirmación y ejecución de cada entrada, entenderás qué analizo y por qué tomo cada decisión.
             </p>
           </div>
         </div>
 
         <!-- Pilar 03 -->
-        <div class="py-9 border-b border-cream-300 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
-          <div class="md:col-span-2">
-            <span class="font-editorial italic text-3xl sm:text-4xl text-bronze-600">03</span>
+        <div class="card reveal rounded-2xl p-7 sm:p-9 grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 items-start">
+          <div class="sm:col-span-2 flex sm:flex-col items-center sm:items-start gap-4">
+            <span class="w-12 h-12 rounded-xl border border-gold-400/30 bg-gold-400/[0.07] flex items-center justify-center text-gold-300">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <span class="font-editorial italic text-3xl text-gold-400/80">03</span>
           </div>
-          <div class="md:col-span-10">
-            <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-ink-500 mb-1.5">
+          <div class="sm:col-span-10">
+            <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold-400 mb-2">
               MANUAL DE PSICOLOGÍA Y GESTIÓN DE RIESGO
             </p>
-            <h3 class="text-xl sm:text-2xl font-bold text-ink-900 mb-2.5">
+            <h3 class="text-xl sm:text-2xl font-bold text-ivory-50 mb-3">
               Desarrolla la mentalidad que exige operar con disciplina.
             </h3>
-            <p class="text-sm sm:text-base leading-relaxed text-ink-600">
+            <p class="text-sm sm:text-base leading-relaxed text-ivory-300">
               Aprende a gestionar las emociones, controlar la impulsividad, evitar las entradas por venganza y tomar decisiones con mayor claridad. Porque una buena estrategia también necesita una mentalidad preparada para ejecutarla.
             </p>
           </div>
         </div>
 
         <!-- Pilar 04 -->
-        <div class="py-9 border-b border-cream-300 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
-          <div class="md:col-span-2">
-            <span class="font-editorial italic text-3xl sm:text-4xl text-bronze-600">04</span>
+        <div class="gold-frame shadow-gold reveal rounded-2xl p-7 sm:p-9 grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 items-start">
+          <div class="sm:col-span-2 flex sm:flex-col items-center sm:items-start gap-4">
+            <span class="w-12 h-12 rounded-xl gold-fill flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19 5a10 10 0 010 14M5 19A10 10 0 015 5"/></svg>
+            </span>
+            <span class="font-editorial italic text-3xl text-gold-300">04</span>
           </div>
-          <div class="md:col-span-10">
-            <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-ink-500 mb-1.5">
+          <div class="sm:col-span-10">
+            <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold-300 mb-2">
               12 MESES EN LA SALA EN VIVO DE LIMITLESS GOLD · INCLUIDO
             </p>
-            <h3 class="text-xl sm:text-2xl font-bold text-ink-900 mb-2.5">
+            <h3 class="text-xl sm:text-2xl font-bold text-ivory-50 mb-3">
               Vive el mercado conmigo durante un año completo.
             </h3>
-            <p class="text-sm sm:text-base leading-relaxed text-ink-600">
+            <p class="text-sm sm:text-base leading-relaxed text-ivory-300">
               Forma parte de nuestra comunidad privada, recibe señales de XAU/USD, accede a análisis del mercado en tiempo real y consulta el contenido exclusivo donde comparto el desarrollo de mis operaciones y decisiones de trading.
             </p>
           </div>
         </div>
 
         <!-- Pilar 05 -->
-        <div class="py-9 border-b border-cream-300 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
-          <div class="md:col-span-2">
-            <span class="font-editorial italic text-3xl sm:text-4xl text-bronze-600">05</span>
+        <div class="card reveal rounded-2xl p-7 sm:p-9 grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 items-start">
+          <div class="sm:col-span-2 flex sm:flex-col items-center sm:items-start gap-4">
+            <span class="w-12 h-12 rounded-xl border border-gold-400/30 bg-gold-400/[0.07] flex items-center justify-center text-gold-300">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4V4z"/><path d="M8 9h8M8 13h6"/></svg>
+            </span>
+            <span class="font-editorial italic text-3xl text-gold-400/80">05</span>
           </div>
-          <div class="md:col-span-10">
-            <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-ink-500 mb-1.5">
+          <div class="sm:col-span-10">
+            <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold-400 mb-2">
               BITÁCORA INTERACTIVA Y ECOSISTEMA GOLD ASSISTANT
             </p>
-            <h3 class="text-xl sm:text-2xl font-bold text-ink-900 mb-2.5">
+            <h3 class="text-xl sm:text-2xl font-bold text-ivory-50 mb-3">
               Mide tu progreso, audita cada entrada y mantén el enfoque diario.
             </h3>
-            <p class="text-sm sm:text-base leading-relaxed text-ink-600">
+            <p class="text-sm sm:text-base leading-relaxed text-ivory-300">
               Registra tus sesiones de Nueva York con estructura profesional para detectar patrones en tu operativa, corregir errores repetitivos y consolidar tu consistencia con el respaldo de nuestras herramientas.
             </p>
           </div>
@@ -411,114 +620,112 @@
   </section>
 
   <!-- =====================================================================
-       4. SECCIÓN OSCURA DE COMPARATIVA "HAZ LOS NÚMEROS"
+       4. COMPARATIVA "HAZ LOS NÚMEROS"
   ====================================================================== -->
-  <section class="bg-espresso-900 text-cream-100 py-20 sm:py-28 px-5 sm:px-8">
-    <div class="max-w-5xl mx-auto">
-      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-gold-400 mb-4">
-        HAZ LOS NÚMEROS
-      </p>
+  <section class="relative bg-onyx-950 py-24 sm:py-32 px-5 sm:px-8 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_50%_60%_at_80%_60%,rgba(216,174,90,0.12),transparent_70%)]" aria-hidden="true"></div>
+    <div class="relative max-w-5xl mx-auto">
+      <div class="reveal">
+        <p class="eyebrow mb-5">HAZ LOS NÚMEROS</p>
 
-      <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-medium leading-[1.08] text-cream-50 max-w-3xl mb-14">
-        Gold Mastery cuesta casi lo mismo que un año de señales, <em class="italic text-gold-400 font-normal">pero la formación y el conocimiento se quedan contigo para toda la vida.</em>
-      </h2>
+        <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[56px] font-medium leading-[1.06] text-ivory-50 max-w-4xl mb-16">
+          Gold Mastery cuesta casi lo mismo que un año de señales, <em class="italic font-normal text-gold-grad">pero la formación y el conocimiento se quedan contigo para toda la vida.</em>
+        </h2>
+      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
         <!-- Columna Izquierda -->
-        <div class="rounded-2xl border border-cream-300/15 bg-espresso-950/50 p-8 sm:p-10 flex flex-col justify-between">
-          <div>
-            <p class="text-xs font-semibold tracking-[0.18em] uppercase text-cream-300/60 mb-3">
-              SOLO GRUPOS DE SEÑALES TRADICIONALES
-            </p>
-            <p class="font-editorial text-4xl sm:text-5xl text-cream-100 mb-1">
-              $1,164 USD
-            </p>
-            <p class="text-xs text-cream-300/60 mb-8">
-              12 meses a $97 USD/mes
-            </p>
+        <div class="reveal rounded-2xl border border-ivory-300/10 bg-onyx-900/60 p-8 sm:p-10">
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-ivory-400 mb-4">
+            SOLO GRUPOS DE SEÑALES TRADICIONALES
+          </p>
+          <p class="font-editorial text-5xl sm:text-6xl text-ivory-200 mb-1">
+            $1,164 USD
+          </p>
+          <p class="text-xs text-ivory-400 mb-9">
+            12 meses a $97 USD/mes
+          </p>
 
-            <ul class="space-y-4 text-sm text-cream-200/80">
-              <li class="flex items-start gap-3">
-                <span class="text-gold-400 font-bold mt-0.5">✓</span>
-                <span>12 meses de señales en vivo</span>
-              </li>
-              <li class="flex items-start gap-3 text-cream-300/50">
-                <span class="font-bold mt-0.5">✕</span>
-                <span>Sin clases de estrategia</span>
-              </li>
-              <li class="flex items-start gap-3 text-cream-300/50">
-                <span class="font-bold mt-0.5">✕</span>
-                <span>Sin biblioteca de videos de entradas en vivo</span>
-              </li>
-              <li class="flex items-start gap-3 text-cream-300/50">
-                <span class="font-bold mt-0.5">✕</span>
-                <span>Sin manual de psicología, guías ni bitácora</span>
-              </li>
-              <li class="flex items-start gap-3 text-cream-300/50">
-                <span class="font-bold mt-0.5">✕</span>
-                <span>Cuando cancelas, no te queda nada.</span>
-              </li>
-            </ul>
-          </div>
+          <ul class="space-y-4 text-sm text-ivory-200">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 rounded-full bg-gold-400/15 text-gold-300 flex items-center justify-center text-[10px] font-bold mt-px">✓</span>
+              <span>12 meses de señales en vivo</span>
+            </li>
+            <li class="flex items-start gap-3 text-ivory-400">
+              <span class="w-5 h-5 shrink-0 rounded-full bg-ivory-400/10 flex items-center justify-center text-[10px] font-bold mt-px">✕</span>
+              <span>Sin clases de estrategia</span>
+            </li>
+            <li class="flex items-start gap-3 text-ivory-400">
+              <span class="w-5 h-5 shrink-0 rounded-full bg-ivory-400/10 flex items-center justify-center text-[10px] font-bold mt-px">✕</span>
+              <span>Sin biblioteca de videos de entradas en vivo</span>
+            </li>
+            <li class="flex items-start gap-3 text-ivory-400">
+              <span class="w-5 h-5 shrink-0 rounded-full bg-ivory-400/10 flex items-center justify-center text-[10px] font-bold mt-px">✕</span>
+              <span>Sin manual de psicología, guías ni bitácora</span>
+            </li>
+            <li class="flex items-start gap-3 text-ivory-400">
+              <span class="w-5 h-5 shrink-0 rounded-full bg-ivory-400/10 flex items-center justify-center text-[10px] font-bold mt-px">✕</span>
+              <span>Cuando cancelas, no te queda nada.</span>
+            </li>
+          </ul>
         </div>
 
         <!-- Columna Derecha -->
-        <div class="rounded-2xl bg-cream-50 text-ink-900 p-8 sm:p-10 border-2 border-gold-400 shadow-card-dark flex flex-col justify-between">
-          <div>
-            <p class="text-xs font-bold tracking-[0.18em] uppercase text-bronze-600 mb-3">
-              GOLD MASTERY · MENTORÍA PRIVADA
-            </p>
-            <div class="flex items-baseline gap-3 mb-1">
-              <span class="font-editorial text-5xl sm:text-6xl font-semibold text-bronze-600">$1,477</span>
-              <span class="text-sm font-semibold uppercase tracking-wider text-ink-600">USD · Pago único</span>
-            </div>
-            <p class="text-sm text-ink-500 mb-1">
-              <span class="line-through">$1,846 USD</span>
-              <span class="ml-2 text-xs font-bold uppercase tracking-wider text-bronze-600">20% de descuento</span>
-            </p>
-            <p class="text-xs text-ink-500 mb-8">
-              Una sola inversión. Sin suscripciones ni cobros ocultos.
-            </p>
-
-            <ul class="space-y-4 text-sm text-ink-900">
-              <li class="flex items-start gap-3">
-                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
-                <span>12 meses en la comunidad Limitless Gold, con señales en vivo</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
-                <span>Serie original de videos sobre la estrategia</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
-                <span>Más de 30 videos detallados de entradas grabadas en vivo</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
-                <span>Manual de psicología y gestión de riesgo</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
-                <span>Guía de trading para principiantes</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
-                <span>Guía de liquidez en la sesión de Nueva York</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
-                <span>Bitácora interactiva y Gold Assistant</span>
-              </li>
-              <li class="flex items-start gap-3 font-semibold text-ink-900 pt-1">
-                <span class="text-bronze-600 font-bold mt-0.5">✓</span>
-                <span><strong>La mentoría pregrabada será tuya de por vida.</strong></span>
-              </li>
-            </ul>
+        <div class="reveal gold-frame shadow-gold-lg p-8 sm:p-10 relative">
+          <span class="absolute -top-3 right-8 rounded-full gold-fill px-3 py-1 text-[10px] font-bold tracking-[0.18em] uppercase">Recomendado</span>
+          <p class="text-xs font-bold tracking-[0.2em] uppercase text-gold-300 mb-4">
+            GOLD MASTERY · MENTORÍA PRIVADA
+          </p>
+          <div class="flex flex-wrap items-baseline gap-3 mb-1">
+            <span class="font-editorial text-6xl sm:text-7xl font-semibold text-gold-grad leading-none">$1,477</span>
+            <span class="text-sm font-semibold uppercase tracking-wider text-ivory-300">USD · Pago único</span>
           </div>
+          <p class="text-sm text-ivory-400 mb-1 mt-2">
+            <span class="line-through">$1,846 USD</span>
+            <span class="ml-2 inline-block rounded-full bg-gold-400/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-300">20% de descuento</span>
+          </p>
+          <p class="text-xs text-ivory-400 mb-9">
+            Una sola inversión. Sin suscripciones ni cobros ocultos.
+          </p>
+
+          <ul class="space-y-4 text-sm text-ivory-100">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 rounded-full gold-fill flex items-center justify-center text-[10px] font-bold mt-px">✓</span>
+              <span>12 meses en la comunidad Limitless Gold, con señales en vivo</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 rounded-full gold-fill flex items-center justify-center text-[10px] font-bold mt-px">✓</span>
+              <span>Serie original de videos sobre la estrategia</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 rounded-full gold-fill flex items-center justify-center text-[10px] font-bold mt-px">✓</span>
+              <span>Más de 30 videos detallados de entradas grabadas en vivo</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 rounded-full gold-fill flex items-center justify-center text-[10px] font-bold mt-px">✓</span>
+              <span>Manual de psicología y gestión de riesgo</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 rounded-full gold-fill flex items-center justify-center text-[10px] font-bold mt-px">✓</span>
+              <span>Guía de trading para principiantes</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 rounded-full gold-fill flex items-center justify-center text-[10px] font-bold mt-px">✓</span>
+              <span>Guía de liquidez en la sesión de Nueva York</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 rounded-full gold-fill flex items-center justify-center text-[10px] font-bold mt-px">✓</span>
+              <span>Bitácora interactiva y Gold Assistant</span>
+            </li>
+            <li class="flex items-start gap-3 pt-1">
+              <span class="w-5 h-5 shrink-0 rounded-full gold-fill flex items-center justify-center text-[10px] font-bold mt-px">✓</span>
+              <span><strong class="text-gold-200">La mentoría pregrabada será tuya de por vida.</strong></span>
+            </li>
+          </ul>
         </div>
       </div>
 
-      <p class="text-xs text-cream-300/60 mt-6">
+      <p class="text-xs text-ivory-400 mt-7">
         Comparación basada en el plan mensual actual de la comunidad Limitless Gold ($97 USD/mes).
       </p>
     </div>
@@ -527,47 +734,59 @@
   <!-- =====================================================================
        5. SECCIÓN DEL MENTOR "APRENDE DIRECTAMENTE DE JUANFE"
   ====================================================================== -->
-  <section id="mentor" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-cream-300/70">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
-      
+  <section id="mentor" class="relative bg-onyx-850 py-24 sm:py-32 px-5 sm:px-8 scroll-mt-20">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-14 items-center">
+
       <!-- Fotografía del Mentor -->
-      <div class="md:col-span-5">
-        <div class="relative rounded-2xl overflow-hidden bg-cream-200 border border-cream-300 shadow-editorial aspect-[4/5]">
-          <img id="mentorPhotoImg" src="https://placehold.co/640x800/E8DFD1/26201A?text=Juanfe+%C2%B7+Limitless+Gold" alt="Juanfe - Mentor de GOLD MASTERY" class="w-full h-full object-cover" />
+      <div class="md:col-span-5 reveal">
+        <div class="relative">
+          <div class="absolute -inset-6 bg-[radial-gradient(ellipse_at_center,rgba(216,174,90,0.22),transparent_70%)] pointer-events-none" aria-hidden="true"></div>
+          <div class="gold-frame shadow-gold-lg relative overflow-hidden aspect-[4/5]">
+            <!-- Marcador de la foto (se oculta al poner mentorPhotoUrl) -->
+            <div id="mentorPhotoPlaceholder" class="absolute inset-[1px] rounded-[1.2rem] overflow-hidden flex flex-col items-center justify-center text-center bg-[radial-gradient(ellipse_at_50%_35%,#2A2318,#0E0C09_70%)]">
+              <svg class="absolute inset-0 w-full h-full opacity-[0.07]" aria-hidden="true"><defs><pattern id="diag" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="18" stroke="#D8AE5A" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#diag)"/></svg>
+              <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-[2px] bg-gradient-to-br from-gold-200 via-gold-500 to-gold-700 mb-6">
+                <div class="w-full h-full rounded-full bg-onyx-900 flex items-center justify-center">
+                  <span class="font-editorial italic text-6xl text-gold-grad">JF</span>
+                </div>
+              </div>
+              <p class="relative font-editorial text-3xl text-ivory-50">Juanfe</p>
+              <p class="relative text-[11px] font-semibold tracking-[0.24em] uppercase text-gold-400 mt-2">Limitless Gold</p>
+            </div>
+            <img id="mentorPhotoImg" src="" alt="Juanfe - Mentor de GOLD MASTERY" class="hidden absolute inset-0 w-full h-full object-cover rounded-[1.25rem]" />
+          </div>
         </div>
       </div>
 
       <!-- Biografía y Métricas -->
-      <div class="md:col-span-7">
-        <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-bronze-600 mb-3">
-          APRENDE DIRECTAMENTE DE
-        </p>
+      <div class="md:col-span-7 reveal">
+        <p class="eyebrow mb-4">APRENDE DIRECTAMENTE DE</p>
 
-        <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-ink-900 mb-6">
-          Juanfe <span class="text-2xl sm:text-3xl text-ink-500 font-normal">· Limitless Gold</span>
+        <h2 class="font-editorial text-5xl sm:text-6xl font-medium text-ivory-50 mb-7">
+          Juanfe <span class="text-2xl sm:text-3xl italic text-gold-400 font-normal">· Limitless Gold</span>
         </h2>
 
-        <div class="space-y-4 text-sm sm:text-base leading-relaxed text-ink-600 mb-9">
+        <div class="space-y-4 text-sm sm:text-base leading-relaxed text-ivory-300 mb-10">
           <p>
-            Llevo más de <strong class="text-ink-900 font-semibold">10 años en el mundo del trading y las inversiones</strong>, especializado en un solo mercado: el oro (XAU/USD). Enfocarme en un solo instrumento me ha permitido desarrollar una lectura más profunda del mercado e identificar detalles que muchos traders pasan por alto.
+            Llevo más de <strong class="text-ivory-50 font-semibold">10 años en el mundo del trading y las inversiones</strong>, especializado en un solo mercado: el oro (XAU/USD). Enfocarme en un solo instrumento me ha permitido desarrollar una lectura más profunda del mercado e identificar detalles que muchos traders pasan por alto.
           </p>
           <p>
-            <strong class="text-ink-900 font-semibold">Gold Mastery</strong> reúne todo lo que me hubiera gustado aprender desde el principio: no solo dónde entrar al mercado, sino por qué hacerlo, cómo gestionar cada operación y cómo desarrollar la mentalidad necesaria para ejecutar una estrategia con disciplina y confianza.
+            <strong class="text-ivory-50 font-semibold">Gold Mastery</strong> reúne todo lo que me hubiera gustado aprender desde el principio: no solo dónde entrar al mercado, sino por qué hacerlo, cómo gestionar cada operación y cómo desarrollar la mentalidad necesaria para ejecutar una estrategia con disciplina y confianza.
           </p>
         </div>
 
-        <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-cream-300">
-          <div>
-            <span class="font-editorial text-3xl sm:text-4xl font-semibold text-bronze-600 block">10+</span>
-            <span class="text-xs text-ink-500 mt-1 block">años operando oro</span>
+        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+          <div class="card rounded-xl p-4 sm:p-5 text-center">
+            <span class="font-editorial text-4xl sm:text-5xl font-semibold text-gold-grad block leading-none">10+</span>
+            <span class="text-[11px] sm:text-xs text-ivory-400 mt-2 block">años operando oro</span>
           </div>
-          <div>
-            <span class="font-editorial text-3xl sm:text-4xl font-semibold text-bronze-600 block">300+</span>
-            <span class="text-xs text-ink-500 mt-1 block">traders en comunidad</span>
+          <div class="card rounded-xl p-4 sm:p-5 text-center">
+            <span class="font-editorial text-4xl sm:text-5xl font-semibold text-gold-grad block leading-none">300+</span>
+            <span class="text-[11px] sm:text-xs text-ivory-400 mt-2 block">traders en comunidad</span>
           </div>
-          <div>
-            <span class="font-editorial text-3xl sm:text-4xl font-semibold text-bronze-600 block"><span data-whop-rating>5.0</span>★</span>
-            <span class="text-xs text-ink-500 mt-1 block">reseñas en Whop</span>
+          <div class="card rounded-xl p-4 sm:p-5 text-center">
+            <span class="font-editorial text-4xl sm:text-5xl font-semibold text-gold-grad block leading-none"><span data-whop-rating>5.0</span>★</span>
+            <span class="text-[11px] sm:text-xs text-ivory-400 mt-2 block">reseñas en Whop</span>
           </div>
         </div>
       </div>
@@ -576,71 +795,78 @@
   </section>
 
   <!-- =====================================================================
-       6. SECCIÓN DE RESEÑAS VERIFICADAS DE WHOP (CARRUSEL INTERACTIVO)
+       6. RESEÑAS VERIFICADAS DE WHOP (CARRUSEL)
   ====================================================================== -->
-  <section id="resenas" class="bg-cream-200/70 py-20 sm:py-28 px-5 sm:px-8 border-b border-cream-300/70">
+  <section id="resenas" class="relative glow-section py-24 sm:py-32 px-5 sm:px-8 scroll-mt-20">
     <div class="max-w-6xl mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div>
-          <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-bronze-600 mb-3">
-            DE LA COMUNIDAD LIMITLESS GOLD
-          </p>
-          <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-ink-900 mb-3">
-            Calificado con <span data-whop-rating>5.0</span> de 5 por los miembros de Limitless Gold en Whop.
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div class="max-w-3xl">
+          <p class="eyebrow mb-5">DE LA COMUNIDAD LIMITLESS GOLD</p>
+          <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-medium leading-[1.08] text-ivory-50 mb-5">
+            Calificado con <span class="text-gold-grad"><span data-whop-rating>5.0</span> de 5</span> por los miembros de Limitless Gold en Whop.
           </h2>
-          <a href="https://whop.com/" data-whop-reviews-link="true" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-ink-900 underline decoration-bronze-500 underline-offset-4 hover:text-bronze-600 transition-colors">
+          <a href="https://whop.com/" data-whop-reviews-link="true" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-ivory-100 underline decoration-gold-400 underline-offset-[6px] hover:text-gold-300 transition-colors">
             Ver las <span data-whop-count>52</span> reseñas de la comunidad en Whop →
           </a>
         </div>
+        <div class="shrink-0 flex items-center gap-4 rounded-2xl card px-6 py-5">
+          <span class="font-editorial text-5xl font-semibold text-gold-grad leading-none" data-whop-rating>5.0</span>
+          <div>
+            <span class="block text-gold-400 tracking-tight" aria-hidden="true">★★★★★</span>
+            <span class="block text-xs text-ivory-400 mt-1"><span data-whop-count>52</span> reseñas en Whop</span>
+          </div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
-        <!-- Tarjeta Izquierda (Oscura) -->
-        <article class="bg-espresso-900 text-cream-100 rounded-2xl p-8 sm:p-10 shadow-card-dark flex flex-col justify-between min-h-[340px]">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-7">
-              <span id="rev1Role" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-gold-400">
+      <div class="reveal grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <!-- Tarjeta Izquierda -->
+        <article class="gold-frame shadow-gold p-8 sm:p-10 flex flex-col justify-between min-h-[340px]">
+          <div class="review-fade" data-review-card>
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <span id="rev1Role" class="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold-300">
                 MIEMBRO DE LIMITLESS GOLD
               </span>
               <span id="rev1Stars" class="text-gold-400 text-sm tracking-tight">★★★★★</span>
             </div>
-            <blockquote id="rev1Quote" class="font-editorial text-2xl sm:text-[27px] leading-[1.35] text-cream-50 mb-8">
+            <blockquote id="rev1Quote" class="font-editorial text-2xl sm:text-[27px] leading-[1.35] text-ivory-50 mb-8">
               “Hermosa comunidad, un seguimiento increible”
             </blockquote>
           </div>
-          <div class="pt-5 border-t border-cream-300/15 flex items-center justify-between text-xs text-cream-300/75">
+          <div class="pt-5 border-t border-gold-400/15 flex items-center gap-3 text-xs text-ivory-300">
+            <span id="rev1Avatar" class="w-9 h-9 shrink-0 rounded-full gold-fill flex items-center justify-center text-sm font-bold">J</span>
             <span id="rev1Author">Joel Gabriel · Reseña en Whop</span>
           </div>
         </article>
 
-        <!-- Tarjeta Derecha (Crema + Controles) -->
-        <article class="bg-cream-50 text-ink-900 rounded-2xl p-8 sm:p-10 border border-cream-300/80 shadow-editorial flex flex-col justify-between min-h-[340px]">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-7">
-              <span id="rev2Role" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-bronze-600">
+        <!-- Tarjeta Derecha + Controles -->
+        <article class="card rounded-[1.25rem] p-8 sm:p-10 flex flex-col justify-between min-h-[340px]">
+          <div class="review-fade" data-review-card>
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <span id="rev2Role" class="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold-400">
                 MIEMBRO DE LIMITLESS GOLD
               </span>
-              <span id="rev2Stars" class="text-bronze-500 text-sm tracking-tight">★★★★★</span>
+              <span id="rev2Stars" class="text-gold-400 text-sm tracking-tight">★★★★★</span>
             </div>
-            <blockquote id="rev2Quote" class="font-editorial text-2xl sm:text-[27px] leading-[1.35] text-ink-900 mb-8">
+            <blockquote id="rev2Quote" class="font-editorial text-2xl sm:text-[27px] leading-[1.35] text-ivory-100 mb-8">
               “Súper recomendado”
             </blockquote>
           </div>
 
           <div>
-            <div class="text-xs text-ink-500 mb-5">
+            <div class="flex items-center gap-3 text-xs text-ivory-300 mb-5">
+              <span id="rev2Avatar" class="w-9 h-9 shrink-0 rounded-full border border-gold-400/40 text-gold-300 flex items-center justify-center text-sm font-bold">V</span>
               <span id="rev2Author">Valentina J · Reseña en Whop</span>
             </div>
 
-            <div class="pt-4 border-t border-cream-300 flex items-center justify-between">
-              <div id="reviewDots" class="flex items-center gap-2"></div>
+            <div class="pt-4 border-t border-gold-400/15 flex items-center justify-between gap-4">
+              <div id="reviewDots" class="flex flex-wrap items-center gap-1.5 max-w-[55%]"></div>
 
-              <div class="flex items-center gap-3">
-                <span id="reviewCounter" class="text-xs font-medium text-ink-500 mr-1">1 / 4</span>
-                <button type="button" onclick="cambiarResena(-1)" aria-label="Reseña anterior" class="w-9 h-9 rounded-full border border-cream-300 hover:border-ink-900 flex items-center justify-center text-ink-900 transition-colors">
+              <div class="flex items-center gap-3 shrink-0">
+                <span id="reviewCounter" class="text-xs font-medium text-ivory-400 mr-1 tabular-nums">1 / 4</span>
+                <button type="button" onclick="cambiarResena(-1)" aria-label="Reseña anterior" class="w-10 h-10 rounded-full border border-gold-400/30 hover:border-gold-300 hover:text-gold-200 flex items-center justify-center text-gold-300 transition-colors">
                   ‹
                 </button>
-                <button type="button" onclick="cambiarResena(1)" aria-label="Siguiente reseña" class="w-9 h-9 rounded-full bg-espresso-900 hover:bg-bronze-600 text-cream-50 flex items-center justify-center transition-colors">
+                <button type="button" onclick="cambiarResena(1)" aria-label="Siguiente reseña" class="btn-gold w-10 h-10 rounded-full flex items-center justify-center">
                   ›
                 </button>
               </div>
@@ -654,35 +880,35 @@
   <!-- =====================================================================
        7. SECCIÓN "¿ES PARA TI?"
   ====================================================================== -->
-  <section class="py-20 sm:py-28 px-5 sm:px-8">
+  <section class="relative bg-onyx-850 py-24 sm:py-32 px-5 sm:px-8">
     <div class="max-w-5xl mx-auto">
-      <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-ink-900 mb-12">
-        Diseñado para el trader que está listo <em class="italic text-bronze-600 font-normal">para ver más allá.</em>
+      <h2 class="reveal font-editorial text-4xl sm:text-5xl lg:text-[56px] font-medium leading-[1.06] text-ivory-50 text-center max-w-3xl mx-auto mb-16">
+        Diseñado para el trader que está listo <em class="italic font-normal text-gold-grad">para ver más allá.</em>
       </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-        <div class="bg-cream-50 rounded-2xl p-8 sm:p-10 border border-cream-300/80">
-          <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-bronze-600 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card reveal rounded-2xl p-8 sm:p-10">
+          <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-gold-400 mb-7">
             GOLD MASTERY ES PARA TI SI...
           </p>
-          <ul class="space-y-4 text-sm sm:text-[15px] leading-relaxed text-ink-600">
-            <li>• Operas por tu cuenta pero aún no tienes una estrategia en Oro que funcione con consistencia.</li>
-            <li>• Quieres entender la lógica detrás de cada toma de liquidez, no solo copiar entradas a ciegas.</li>
-            <li>• Aprendes mejor viendo una metodología aplicada paso a paso en operativas reales en vivo.</li>
-            <li>• La duda al entrar, el sobreoperar o romper tus reglas te están costando más dinero que tus propios análisis.</li>
-            <li>• Estás dispuesto a estudiar el proceso para tomar decisiones con criterio propio.</li>
+          <ul class="space-y-5 text-sm sm:text-[15px] leading-relaxed text-ivory-200">
+            <li class="flex gap-3"><span class="text-gold-400 mt-0.5">◆</span><span>Operas por tu cuenta pero aún no tienes una estrategia en Oro que funcione con consistencia.</span></li>
+            <li class="flex gap-3"><span class="text-gold-400 mt-0.5">◆</span><span>Quieres entender la lógica detrás de cada toma de liquidez, no solo copiar entradas a ciegas.</span></li>
+            <li class="flex gap-3"><span class="text-gold-400 mt-0.5">◆</span><span>Aprendes mejor viendo una metodología aplicada paso a paso en operativas reales en vivo.</span></li>
+            <li class="flex gap-3"><span class="text-gold-400 mt-0.5">◆</span><span>La duda al entrar, el sobreoperar o romper tus reglas te están costando más dinero que tus propios análisis.</span></li>
+            <li class="flex gap-3"><span class="text-gold-400 mt-0.5">◆</span><span>Estás dispuesto a estudiar el proceso para tomar decisiones con criterio propio.</span></li>
           </ul>
         </div>
 
-        <div class="bg-cream-50 rounded-2xl p-8 sm:p-10 border border-cream-300/80">
-          <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-bronze-600 mb-6">
+        <div class="gold-frame shadow-gold reveal p-8 sm:p-10">
+          <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-gold-300 mb-7">
             LO QUE VAS A LOGRAR DENTRO
           </p>
-          <ul class="space-y-4 text-sm sm:text-[15px] leading-relaxed text-ink-600">
-            <li>• Un mapa claro de qué zonas de liquidez observar en XAU/USD antes de abrir una sola operación.</li>
-            <li>• La seguridad de ejecutar una entrada porque comprendes el escenario, no porque alguien la publicó.</li>
-            <li>• Una forma de operar más tranquila y disciplinada, basada en reglas fijas y no en emociones del momento.</li>
-            <li>• Un año completo acompañado en nuestra sala en vivo Limitless Gold mientras dominas cada lección.</li>
+          <ul class="space-y-5 text-sm sm:text-[15px] leading-relaxed text-ivory-100">
+            <li class="flex gap-3"><span class="w-5 h-5 shrink-0 rounded-full gold-fill flex items-center justify-center text-[10px] font-bold mt-0.5">✓</span><span>Un mapa claro de qué zonas de liquidez observar en XAU/USD antes de abrir una sola operación.</span></li>
+            <li class="flex gap-3"><span class="w-5 h-5 shrink-0 rounded-full gold-fill flex items-center justify-center text-[10px] font-bold mt-0.5">✓</span><span>La seguridad de ejecutar una entrada porque comprendes el escenario, no porque alguien la publicó.</span></li>
+            <li class="flex gap-3"><span class="w-5 h-5 shrink-0 rounded-full gold-fill flex items-center justify-center text-[10px] font-bold mt-0.5">✓</span><span>Una forma de operar más tranquila y disciplinada, basada en reglas fijas y no en emociones del momento.</span></li>
+            <li class="flex gap-3"><span class="w-5 h-5 shrink-0 rounded-full gold-fill flex items-center justify-center text-[10px] font-bold mt-0.5">✓</span><span>Un año completo acompañado en nuestra sala en vivo Limitless Gold mientras dominas cada lección.</span></li>
           </ul>
         </div>
       </div>
@@ -692,83 +918,88 @@
   <!-- =====================================================================
        8. TARJETA CENTRAL DE OFERTA ÚNICA ($1,477 USD)
   ====================================================================== -->
-  <section id="inscripcion" class="bg-espresso-900 py-20 sm:py-28 px-5 sm:px-8">
-    <div class="max-w-xl mx-auto">
-      
-      <div class="bg-cream-50 text-ink-900 rounded-2xl p-8 sm:p-12 shadow-card-dark border-t-4 border-gold-400">
-        <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-bronze-600 mb-3">
-          GOLD MASTERY · ACCESO COMPLETO
-        </p>
+  <section id="inscripcion" class="relative bg-onyx-950 py-24 sm:py-32 px-5 sm:px-8 overflow-hidden scroll-mt-16">
+    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_55%_55%_at_50%_40%,rgba(216,174,90,0.18),transparent_70%)]" aria-hidden="true"></div>
+    <div class="relative max-w-xl mx-auto">
 
-        <div class="flex flex-wrap items-baseline gap-3 mb-2">
-          <span class="font-editorial text-5xl sm:text-6xl font-semibold text-bronze-600">$1,477</span>
-          <span class="text-sm font-medium text-ink-600">USD · pago único</span>
-        </div>
-        <p class="text-sm text-ink-500 mb-2">
-          <span class="line-through">$1,846 USD</span>
-          <span class="ml-2 text-xs font-bold uppercase tracking-wider text-bronze-600">20% de descuento</span>
-        </p>
+      <div class="reveal gold-frame shadow-gold-lg p-8 sm:p-12">
+        <div class="text-center">
+          <p class="text-[11px] font-bold tracking-[0.24em] uppercase text-gold-300 mb-5">
+            GOLD MASTERY · ACCESO COMPLETO
+          </p>
 
-        <p class="text-xs sm:text-sm text-ink-500 mb-8">
-          Un solo pago. Acceso de por vida a la mentoría pregrabada y 12 meses en la comunidad Limitless Gold.
-        </p>
+          <div class="flex flex-wrap items-baseline justify-center gap-3 mb-2">
+            <span class="font-editorial text-7xl sm:text-8xl font-semibold text-gold-grad leading-none">$1,477</span>
+            <span class="text-sm font-medium text-ivory-300">USD · pago único</span>
+          </div>
+          <p class="text-sm text-ivory-400 mb-3 mt-3">
+            <span class="line-through">$1,846 USD</span>
+            <span class="ml-2 inline-block rounded-full bg-gold-400/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-300">20% de descuento</span>
+          </p>
 
-        <div class="divide-y divide-cream-300 border-t border-b border-cream-300 text-sm mb-8">
-          <div class="py-3.5 flex items-center justify-between gap-4">
-            <span class="font-medium text-ink-900">Serie completa de estrategia en XAU/USD</span>
-            <span class="text-xs font-semibold text-bronze-600 shrink-0">De por vida</span>
-          </div>
-          <div class="py-3.5 flex items-center justify-between gap-4">
-            <span class="font-medium text-ink-900">+30 videos de entradas grabadas en vivo</span>
-            <span class="text-xs font-semibold text-bronze-600 shrink-0">De por vida</span>
-          </div>
-          <div class="py-3.5 flex items-center justify-between gap-4">
-            <span class="font-medium text-ink-900">Manual de psicología y gestión de riesgo</span>
-            <span class="text-xs font-semibold text-ink-600 shrink-0">Tuyo para siempre</span>
-          </div>
-          <div class="py-3.5 flex items-center justify-between gap-4">
-            <span class="font-medium text-ink-900">Guía de trading para principiantes</span>
-            <span class="text-xs font-semibold text-ink-600 shrink-0">Tuyo para siempre</span>
-          </div>
-          <div class="py-3.5 flex items-center justify-between gap-4">
-            <span class="font-medium text-ink-900">Guía de liquidez en la sesión de Nueva York</span>
-            <span class="text-xs font-semibold text-ink-600 shrink-0">Tuyo para siempre</span>
-          </div>
-          <div class="py-3.5 flex items-center justify-between gap-4">
-            <span class="font-medium text-ink-900">Bitácora interactiva y Gold Assistant</span>
-            <span class="text-xs font-semibold text-ink-600 shrink-0">Tuyo para siempre</span>
-          </div>
-          <div class="py-3.5 flex items-center justify-between gap-4">
-            <span class="font-medium text-ink-900">Comunidad Limitless Gold (sala en vivo y señales)</span>
-            <span class="text-xs font-semibold text-ink-600 shrink-0">12 meses incluidos</span>
-          </div>
+          <p class="text-xs sm:text-sm text-ivory-300 mb-9 max-w-sm mx-auto">
+            Un solo pago. Acceso de por vida a la mentoría pregrabada y 12 meses en la comunidad Limitless Gold.
+          </p>
         </div>
 
-        <a data-whop-link="true" href="https://whop.com/limitlessgold/gold-mastery-2-0/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-6 py-4 rounded-xl bg-bronze-500 hover:bg-bronze-600 text-cream-50 font-semibold text-base tracking-wide shadow-md hover:shadow-lg transition-all">
+        <div class="divide-y divide-gold-400/10 border-t border-b border-gold-400/15 text-sm mb-9">
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-ivory-100">Serie completa de estrategia en XAU/USD</span>
+            <span class="text-xs font-semibold text-gold-300 shrink-0">De por vida</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-ivory-100">+30 videos de entradas grabadas en vivo</span>
+            <span class="text-xs font-semibold text-gold-300 shrink-0">De por vida</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-ivory-100">Manual de psicología y gestión de riesgo</span>
+            <span class="text-xs font-semibold text-ivory-300 shrink-0">Tuyo para siempre</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-ivory-100">Guía de trading para principiantes</span>
+            <span class="text-xs font-semibold text-ivory-300 shrink-0">Tuyo para siempre</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-ivory-100">Guía de liquidez en la sesión de Nueva York</span>
+            <span class="text-xs font-semibold text-ivory-300 shrink-0">Tuyo para siempre</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-ivory-100">Bitácora interactiva y Gold Assistant</span>
+            <span class="text-xs font-semibold text-ivory-300 shrink-0">Tuyo para siempre</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between gap-4">
+            <span class="font-medium text-ivory-100">Comunidad Limitless Gold (sala en vivo y señales)</span>
+            <span class="text-xs font-semibold text-gold-300 shrink-0">12 meses incluidos</span>
+          </div>
+        </div>
+
+        <a data-whop-link="true" href="https://whop.com/limitlessgold/gold-mastery-2-0/" target="_blank" rel="noopener noreferrer" class="btn-gold w-full inline-flex items-center justify-center gap-2 px-6 py-[18px] rounded-full font-bold text-base tracking-wide">
           Unirme a GOLD MASTERY · $1,477 USD
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
 
-        <p class="text-center text-xs text-ink-500 mt-4">
+        <p class="flex items-center justify-center gap-2 text-center text-xs text-ivory-400 mt-5">
+          <svg class="w-3.5 h-3.5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
           Pago seguro verificado en Whop · Acceso inmediato tras confirmar
         </p>
 
-        <p class="text-center text-xs text-ink-600 mt-3">
-          ¿Tienes alguna pregunta antes de entrar? 
-          <a href="https://instagram.com/" data-ig-link="true" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-ink-900 hover:text-bronze-600">
+        <p class="text-center text-xs text-ivory-300 mt-3">
+          ¿Tienes alguna pregunta antes de entrar?
+          <a href="https://instagram.com/" data-ig-link="true" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-gold-300 hover:text-gold-200">
             Escríbeme por Instagram
           </a>
         </p>
       </div>
 
       <!-- Caja inferior para miembros actuales de Limitless Gold -->
-      <div class="mt-6 rounded-xl border border-cream-300/20 bg-espresso-950/60 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="reveal mt-6 rounded-2xl card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p class="text-sm font-semibold text-cream-50">¿Ya eres miembro de Limitless Gold?</p>
-          <p class="text-xs text-cream-300/75 mt-0.5">
+          <p class="text-sm font-semibold text-ivory-50">¿Ya eres miembro de Limitless Gold?</p>
+          <p class="text-xs text-ivory-400 mt-0.5">
             Escríbeme directo por Instagram para consultar tu actualización preferencial a GOLD MASTERY.
           </p>
         </div>
-        <a href="https://instagram.com/" data-ig-link="true" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-gold-400/50 hover:bg-gold-400/10 text-gold-400 text-xs font-semibold transition-colors">
+        <a href="https://instagram.com/" data-ig-link="true" target="_blank" rel="noopener noreferrer" class="btn-ghost shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs font-semibold">
           Consultar Upgrade
         </a>
       </div>
@@ -779,125 +1010,125 @@
   <!-- =====================================================================
        9. PREGUNTAS FRECUENTES
   ====================================================================== -->
-  <section id="faq" class="py-20 sm:py-28 px-5 sm:px-8">
+  <section id="faq" class="relative bg-onyx-900 py-24 sm:py-32 px-5 sm:px-8 scroll-mt-20">
     <div class="max-w-3xl mx-auto">
-      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-bronze-600 mb-3">
-        ANTES DE UNIRTE
-      </p>
-      <h2 class="font-editorial text-4xl sm:text-5xl font-medium text-ink-900 mb-12">
-        Respuestas directas.
-      </h2>
+      <div class="reveal text-center mb-14">
+        <p class="eyebrow mb-5">ANTES DE UNIRTE</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[56px] font-medium text-ivory-50">
+          Respuestas <em class="italic font-normal text-gold-grad">directas.</em>
+        </h2>
+      </div>
 
-      <div class="border-t border-cream-300 divide-y divide-cream-300">
-        <div class="faq-item open py-6">
+      <div class="reveal space-y-3">
+        <div class="faq-item open card rounded-2xl px-6 sm:px-8 py-6">
           <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
-            <span class="text-base sm:text-lg font-semibold text-ink-900">
+            <span class="text-base sm:text-lg font-semibold text-ivory-50">
               ¿En qué se diferencia GOLD MASTERY de estar únicamente en un grupo de señales?
             </span>
-            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+            <span class="faq-icon w-9 h-9 shrink-0 rounded-full border border-gold-400/30 flex items-center justify-center text-xl text-gold-300 font-light leading-none">+</span>
           </button>
           <div class="faq-content">
             <div class="faq-inner">
-              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
-                Una proyección te muestra dónde entro al mercado, pero GOLD MASTERY te enseña el porqué completo: las lecciones de liquidez en XAU/USD, 
-                los más de 30 videos de entradas grabadas en vivo y el manual de psicología te capacitan para identificar las oportunidades por ti mismo. 
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ivory-300">
+                Una proyección te muestra dónde entro al mercado, pero GOLD MASTERY te enseña el porqué completo: las lecciones de liquidez en XAU/USD,
+                los más de 30 videos de entradas grabadas en vivo y el manual de psicología te capacitan para identificar las oportunidades por ti mismo.
                 Además, recibes 12 meses en la comunidad Limitless Gold y la mentoría pregrabada queda contigo de por vida.
               </p>
             </div>
           </div>
         </div>
 
-        <div class="faq-item py-6">
+        <div class="faq-item card rounded-2xl px-6 sm:px-8 py-6">
           <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
-            <span class="text-base sm:text-lg font-semibold text-ink-900">
+            <span class="text-base sm:text-lg font-semibold text-ivory-50">
               ¿Qué mercado y sesión horaria operamos?
             </span>
-            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+            <span class="faq-icon w-9 h-9 shrink-0 rounded-full border border-gold-400/30 flex items-center justify-center text-xl text-gold-300 font-light leading-none">+</span>
           </button>
           <div class="faq-content">
             <div class="faq-inner">
-              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
-                Nos especializamos exclusivamente en el <strong>Oro (XAU/USD)</strong> durante la <strong>sesión de Nueva York</strong>, que es cuando se concentra el mayor volumen institucional y las tomas de liquidez más limpias del día.
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ivory-300">
+                Nos especializamos exclusivamente en el <strong class="text-ivory-50">Oro (XAU/USD)</strong> durante la <strong class="text-ivory-50">sesión de Nueva York</strong>, que es cuando se concentra el mayor volumen institucional y las tomas de liquidez más limpias del día.
               </p>
             </div>
           </div>
         </div>
 
-        <div class="faq-item py-6">
+        <div class="faq-item card rounded-2xl px-6 sm:px-8 py-6">
           <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
-            <span class="text-base sm:text-lg font-semibold text-ink-900">
+            <span class="text-base sm:text-lg font-semibold text-ivory-50">
               ¿Necesito experiencia previa en trading para aprovechar la mentoría?
             </span>
-            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+            <span class="faq-icon w-9 h-9 shrink-0 rounded-full border border-gold-400/30 flex items-center justify-center text-xl text-gold-300 font-light leading-none">+</span>
           </button>
           <div class="faq-content">
             <div class="faq-inner">
-              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ivory-300">
                 La mentoría está estructurada desde los fundamentos de lectura de estructura y liquidez hasta la ejecución avanzada en vivo. Tanto si llevas meses intentando ser rentable como si buscas pulir tu precisión en XAU/USD, podrás seguir el paso a paso sin confusión.
               </p>
             </div>
           </div>
         </div>
 
-        <div class="faq-item py-6">
+        <div class="faq-item card rounded-2xl px-6 sm:px-8 py-6">
           <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
-            <span class="text-base sm:text-lg font-semibold text-ink-900">
+            <span class="text-base sm:text-lg font-semibold text-ivory-50">
               ¿Tengo que pagar mensualidades después de los $1,477 USD?
             </span>
-            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+            <span class="faq-icon w-9 h-9 shrink-0 rounded-full border border-gold-400/30 flex items-center justify-center text-xl text-gold-300 font-light leading-none">+</span>
           </button>
           <div class="faq-content">
             <div class="faq-inner">
-              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
-                No. El valor de <strong>$1,477 USD es un pago único</strong>. Incluye acceso de por vida a todo el contenido educativo, la biblioteca de entradas en vivo, los manuales y la bitácora, además de 12 meses completos en nuestra sala en vivo Limitless Gold.
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ivory-300">
+                No. El valor de <strong class="text-ivory-50">$1,477 USD es un pago único</strong>. Incluye acceso de por vida a todo el contenido educativo, la biblioteca de entradas en vivo, los manuales y la bitácora, además de 12 meses completos en nuestra sala en vivo Limitless Gold.
               </p>
             </div>
           </div>
         </div>
 
-        <div class="faq-item py-6">
+        <div class="faq-item card rounded-2xl px-6 sm:px-8 py-6">
           <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
-            <span class="text-base sm:text-lg font-semibold text-ink-900">
+            <span class="text-base sm:text-lg font-semibold text-ivory-50">
               ¿Qué ocurre cuando terminan mis 12 meses de sala en vivo?
             </span>
-            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+            <span class="faq-icon w-9 h-9 shrink-0 rounded-full border border-gold-400/30 flex items-center justify-center text-xl text-gold-300 font-light leading-none">+</span>
           </button>
           <div class="faq-content">
             <div class="faq-inner">
-              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ivory-300">
                 Todo el material formativo de GOLD MASTERY, las actualizaciones de la estrategia, los +30 videos de entradas en vivo y tu bitácora siguen siendo tuyos de por vida. El objetivo es que en ese año desarrolles total autonomía para operar por tu cuenta.
               </p>
             </div>
           </div>
         </div>
 
-        <div class="faq-item py-6">
+        <div class="faq-item card rounded-2xl px-6 sm:px-8 py-6">
           <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
-            <span class="text-base sm:text-lg font-semibold text-ink-900">
+            <span class="text-base sm:text-lg font-semibold text-ivory-50">
               ¿Entrar a la mentoría garantiza operaciones ganadoras?
             </span>
-            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+            <span class="faq-icon w-9 h-9 shrink-0 rounded-full border border-gold-400/30 flex items-center justify-center text-xl text-gold-300 font-light leading-none">+</span>
           </button>
           <div class="faq-content">
             <div class="faq-inner">
-              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ivory-300">
                 En el trading profesional ningún sistema gana el 100% de las veces. Lo que te entrego es una metodología probada con ventaja estadística, Stop Loss fijo y gestión de riesgo asimétrica para que tus operaciones ganadoras superen con creces tus pérdidas controladas.
               </p>
             </div>
           </div>
         </div>
 
-        <div class="faq-item py-6">
+        <div class="faq-item card rounded-2xl px-6 sm:px-8 py-6">
           <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
-            <span class="text-base sm:text-lg font-semibold text-ink-900">
+            <span class="text-base sm:text-lg font-semibold text-ivory-50">
               ¿Dónde realizo el pago y cómo recibo mi acceso?
             </span>
-            <span class="faq-icon text-2xl text-bronze-600 font-light leading-none">+</span>
+            <span class="faq-icon w-9 h-9 shrink-0 rounded-full border border-gold-400/30 flex items-center justify-center text-xl text-gold-300 font-light leading-none">+</span>
           </button>
           <div class="faq-content">
             <div class="faq-inner">
-              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ink-600">
-                Todo el proceso se realiza directamente a través de nuestra página oficial verificada en <strong>Whop</strong>. Apenas completas tu pago único de $1,477 USD, recibes acceso instantáneo a todos los módulos, videos y canales de la comunidad.
+              <p class="pt-4 text-sm sm:text-base leading-relaxed text-ivory-300">
+                Todo el proceso se realiza directamente a través de nuestra página oficial verificada en <strong class="text-ivory-50">Whop</strong>. Apenas completas tu pago único de $1,477 USD, recibes acceso instantáneo a todos los módulos, videos y canales de la comunidad.
               </p>
             </div>
           </div>
@@ -907,53 +1138,73 @@
   </section>
 
   <!-- =====================================================================
-       10. CIERRE EDITORIAL FINAL Y PIE DE PÁGINA LEGAL
+       10. CIERRE FINAL Y PIE DE PÁGINA LEGAL
   ====================================================================== -->
-  <section class="bg-cream-200/80 border-t border-cream-300 py-20 sm:py-24 px-5 sm:px-8 text-center">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-medium leading-[1.1] text-ink-900 mb-6">
-        Dentro de un año puedes seguir adivinando tus entradas, <em class="italic text-bronze-600 font-normal">o saber exactamente qué estás buscando.</em>
+  <section class="relative bg-onyx-950 grain overflow-hidden py-24 sm:py-32 px-5 sm:px-8 text-center">
+    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,rgba(216,174,90,0.2),transparent_70%)]" aria-hidden="true"></div>
+    <div class="relative max-w-3xl mx-auto reveal">
+      <div class="hairline w-40 mx-auto mb-10"></div>
+      <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[60px] font-medium leading-[1.06] text-ivory-50 mb-7">
+        Dentro de un año puedes seguir adivinando tus entradas, <em class="italic font-normal text-gold-grad">o saber exactamente qué estás buscando.</em>
       </h2>
 
-      <p class="text-base sm:text-[17px] leading-relaxed text-ink-600 max-w-xl mx-auto mb-9">
-        Tanto si ya operas por tu cuenta como si buscas una metodología sólida en el Oro, GOLD MASTERY te entrega el proceso completo: 
+      <p class="text-base sm:text-[17px] leading-relaxed text-ivory-300 max-w-xl mx-auto mb-10">
+        Tanto si ya operas por tu cuenta como si buscas una metodología sólida en el Oro, GOLD MASTERY te entrega el proceso completo:
         la estrategia de liquidez, +30 desgloses reales, psicología de ejecución y un año en nuestra sala en vivo.
       </p>
 
-      <a href="#inscripcion" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-bronze-500 hover:bg-bronze-600 text-cream-50 font-semibold text-base tracking-wide shadow-md hover:shadow-lg transition-all">
+      <a href="#inscripcion" class="btn-gold inline-flex items-center justify-center gap-2 px-6 sm:px-9 py-4 rounded-full font-bold text-sm sm:text-base tracking-wide">
         Unirme a GOLD MASTERY · $1,477 USD
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
   </section>
 
-  <footer class="bg-cream-100 border-t border-cream-300 py-12 px-5 sm:px-8">
+  <footer class="bg-onyx-950 border-t border-gold-400/10 pt-12 pb-28 sm:pb-12 px-5 sm:px-8">
     <div class="max-w-6xl mx-auto">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-cream-300/70">
-        <div>
-          <span class="block text-sm font-bold tracking-[0.16em] text-ink-900 uppercase">GOLD MASTERY</span>
-          <span class="block text-[11px] tracking-[0.16em] text-ink-500 uppercase mt-0.5">LIMITLESS GOLD · GOLD ASSISTANT · POR JUANFE</span>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-8 border-b border-gold-400/10">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-br from-gold-200 via-gold-400 to-gold-600">
+            <span class="font-editorial text-lg font-bold text-onyx-950 leading-none">G</span>
+          </span>
+          <div>
+            <span class="block text-sm font-bold tracking-[0.2em] text-ivory-50 uppercase">GOLD <span class="text-gold-grad">MASTERY</span></span>
+            <span class="block text-[10px] tracking-[0.2em] text-ivory-400 uppercase mt-0.5">LIMITLESS GOLD · GOLD ASSISTANT · POR JUANFE</span>
+          </div>
         </div>
-        <div class="flex items-center gap-6 text-xs font-medium text-ink-900">
-          <a href="https://whop.com/" data-whop-reviews-link="true" target="_blank" rel="noopener noreferrer" class="underline hover:text-bronze-600 transition-colors">
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <a href="https://whop.com/" data-whop-reviews-link="true" target="_blank" rel="noopener noreferrer" class="btn-ghost rounded-full px-4 py-2">
             Ver en Whop
           </a>
-          <a href="https://instagram.com/" data-ig-link="true" target="_blank" rel="noopener noreferrer" class="underline hover:text-bronze-600 transition-colors">
+          <a href="https://instagram.com/" data-ig-link="true" target="_blank" rel="noopener noreferrer" class="btn-ghost rounded-full px-4 py-2 inline-flex items-center gap-2">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
             Instagram
           </a>
         </div>
       </div>
 
-      <p class="text-[11px] leading-relaxed text-ink-500 mt-6 max-w-4xl">
-        Contenido estrictamente educativo e informativo sobre mercados financieros; nada de lo expuesto aquí constituye asesoría financiera ni recomendación personalizada de inversión. 
-        Operar Oro (XAU/USD) y otros instrumentos apalancados conlleva un riesgo sustancial y puede resultar en la pérdida de capital. 
-        Los resultados pasados, ejemplos de operativas y reseñas individuales de miembros de la comunidad Limitless Gold en Whop no garantizan rendimientos futuros. 
+      <p class="text-[11px] leading-relaxed text-ivory-400 mt-6 max-w-4xl">
+        Contenido estrictamente educativo e informativo sobre mercados financieros; nada de lo expuesto aquí constituye asesoría financiera ni recomendación personalizada de inversión.
+        Operar Oro (XAU/USD) y otros instrumentos apalancados conlleva un riesgo sustancial y puede resultar en la pérdida de capital.
+        Los resultados pasados, ejemplos de operativas y reseñas individuales de miembros de la comunidad Limitless Gold en Whop no garantizan rendimientos futuros.
         El acceso al programa y los términos de compra se gestionan a través de nuestra oferta oficial en Whop.
       </p>
     </div>
   </footer>
 
+  <!-- Barra fija de compra en móvil -->
+  <div id="mobileCta" class="sm:hidden fixed bottom-0 inset-x-0 z-50 bg-onyx-950/90 backdrop-blur-xl border-t border-gold-400/20 px-4 py-3 flex items-center justify-between gap-3">
+    <div class="leading-tight">
+      <span class="block font-editorial text-2xl font-semibold text-gold-grad">$1,477</span>
+      <span class="block text-[10px] text-ivory-400">USD · pago único</span>
+    </div>
+    <a href="#inscripcion" class="btn-gold inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-bold">
+      Entrar a la Mentoría
+    </a>
+  </div>
+
   <!-- =====================================================================
-       LÓGICA JAVASCRIPT (CARRUSEL DE RESEÑAS, FAQ, VIDEO Y ENLACES)
+       LÓGICA JAVASCRIPT (CARRUSEL DE RESEÑAS, FAQ, VIDEO, ENLACES Y ANIMACIONES)
   ====================================================================== -->
   <script>
     // Reseñas reales de la comunidad Limitless Gold en Whop.
@@ -1008,40 +1259,73 @@
       return "★".repeat(count) + "☆".repeat(5 - count);
     }
 
+    // Tamaño de letra según la longitud de la reseña (solo estética)
+    function claseTamanoCita(texto) {
+      const n = (texto || "").length;
+      if (n > 260) return "text-lg sm:text-xl leading-[1.5]";
+      if (n > 140) return "text-xl sm:text-[22px] leading-[1.45]";
+      return "text-2xl sm:text-[27px] leading-[1.35]";
+    }
+
+    function pintarCita(id, review, colorClass) {
+      const el = document.getElementById(id);
+      el.className = `font-editorial ${claseTamanoCita(review.text)} ${colorClass} mb-8`;
+      el.textContent = `“${review.text}”`;
+    }
+
+    function inicial(nombre) {
+      return ((nombre || "").trim().charAt(0) || "★").toUpperCase();
+    }
+
     function renderReviews() {
       const first = whopReviews[currentReviewIndex % whopReviews.length];
       const second = whopReviews[(currentReviewIndex + 1) % whopReviews.length];
 
       document.getElementById('rev1Role').textContent = REVIEW_ROLE;
       document.getElementById('rev1Stars').textContent = formatearEstrellas(first.stars);
-      document.getElementById('rev1Quote').textContent = `“${first.text}”`;
+      pintarCita('rev1Quote', first, 'text-ivory-50');
       document.getElementById('rev1Author').textContent = autorResena(first);
+      document.getElementById('rev1Avatar').textContent = inicial(first.name);
 
       document.getElementById('rev2Role').textContent = REVIEW_ROLE;
       document.getElementById('rev2Stars').textContent = formatearEstrellas(second.stars);
-      document.getElementById('rev2Quote').textContent = `“${second.text}”`;
+      pintarCita('rev2Quote', second, 'text-ivory-100');
       document.getElementById('rev2Author').textContent = autorResena(second);
+      document.getElementById('rev2Avatar').textContent = inicial(second.name);
 
       document.getElementById('reviewCounter').textContent = `${currentReviewIndex + 1} / ${whopReviews.length}`;
 
+      // Puntos de navegación: si hay muchas reseñas, se muestra una ventana alrededor de la actual
       const dotsContainer = document.getElementById('reviewDots');
       dotsContainer.innerHTML = '';
-      whopReviews.forEach((_, idx) => {
+      const total = whopReviews.length;
+      const maxDots = 7;
+      let start = 0, end = total;
+      if (total > maxDots) {
+        start = Math.max(0, Math.min(currentReviewIndex - Math.floor(maxDots / 2), total - maxDots));
+        end = start + maxDots;
+      }
+      for (let idx = start; idx < end; idx++) {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.ariaLabel = `Ir a reseña ${idx + 1}`;
-        dot.className = `w-2 h-2 rounded-full transition-all ${idx === currentReviewIndex ? 'bg-espresso-900 w-5' : 'bg-cream-300 hover:bg-bronze-500'}`;
+        dot.className = `h-1.5 rounded-full transition-all ${idx === currentReviewIndex ? 'bg-gold-400 w-6' : 'w-1.5 bg-ivory-400/40 hover:bg-gold-400/70'}`;
         dot.onclick = () => {
           currentReviewIndex = idx;
           renderReviews();
         };
         dotsContainer.appendChild(dot);
-      });
+      }
     }
 
     function cambiarResena(step) {
-      currentReviewIndex = (currentReviewIndex + step + whopReviews.length) % whopReviews.length;
-      renderReviews();
+      const cards = document.querySelectorAll('[data-review-card]');
+      cards.forEach(c => c.classList.add('is-hidden'));
+      setTimeout(() => {
+        currentReviewIndex = (currentReviewIndex + step + whopReviews.length) % whopReviews.length;
+        renderReviews();
+        cards.forEach(c => c.classList.remove('is-hidden'));
+      }, 200);
     }
 
     function toggleFaq(button) {
@@ -1055,7 +1339,10 @@
       document.querySelectorAll('[data-ig-link="true"]').forEach(a => a.href = MENTORIA_CONFIG.instagramUrl);
 
       if (MENTORIA_CONFIG.mentorPhotoUrl) {
-        document.getElementById('mentorPhotoImg').src = MENTORIA_CONFIG.mentorPhotoUrl;
+        const img = document.getElementById('mentorPhotoImg');
+        img.src = MENTORIA_CONFIG.mentorPhotoUrl;
+        img.classList.remove('hidden');
+        document.getElementById('mentorPhotoPlaceholder').classList.add('hidden');
       }
 
       if (MENTORIA_CONFIG.heroVideoUrl) {
@@ -1064,26 +1351,56 @@
         const iframeEl = document.getElementById('heroIframePlayer');
         const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
         const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+        document.getElementById('heroVideoPlaceholder').classList.add('hidden');
 
         if (ytMatch) {
-          videoEl.classList.add('hidden');
           iframeEl.src = `https://www.youtube.com/embed/${ytMatch[1]}`;
           iframeEl.classList.remove('hidden');
         } else if (vimeoMatch) {
-          videoEl.classList.add('hidden');
           iframeEl.src = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
           iframeEl.classList.remove('hidden');
         } else {
           videoEl.querySelector('source').src = url;
+          videoEl.classList.remove('hidden');
           videoEl.load();
         }
       }
+    }
+
+    // Animaciones de aparición y barra de compra en móvil
+    function inicializarAnimaciones() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        items.forEach(el => io.observe(el));
+      }
+
+      const cta = document.getElementById('mobileCta');
+      const oferta = document.getElementById('inscripcion');
+      let ofertaVisible = false;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => { ofertaVisible = e.isIntersecting; actualizarCta(); }).observe(oferta);
+      }
+      function actualizarCta() {
+        cta.classList.toggle('is-visible', window.scrollY > 700 && !ofertaVisible);
+      }
+      window.addEventListener('scroll', actualizarCta, { passive: true });
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       inicializarConfig();
       renderReviews();
       cargarResenasWhop();
+      inicializarAnimaciones();
     });
   </script>
 </body>
