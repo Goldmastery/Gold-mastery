@@ -17,7 +17,7 @@ No hace falta instalar nada: basta con abrir `index.html` en el navegador para v
 ## Tecnología
 
 - **HTML** en un único archivo, en español.
-- **Tailwind CSS** cargado desde CDN (`cdn.tailwindcss.com`), con la paleta de colores definida en `tailwind.config` dentro del `<head>`.
+- **Tailwind CSS** cargado desde CDN (`cdn.tailwindcss.com`), con la paleta negro y oro (`onyx`, `gold`, `ivory`) definida en `tailwind.config` dentro del `<head>`. Los estilos propios (botón dorado, marcos con borde dorado, animaciones) están en el bloque `<style>`.
 - **Tipografías** de Google Fonts: Cormorant Garamond (títulos) y Plus Jakarta Sans (texto).
 - **JavaScript** propio para el carrusel de reseñas, las preguntas frecuentes desplegables y el vídeo principal (YouTube, Vimeo o MP4).
 
@@ -31,9 +31,11 @@ const MENTORIA_CONFIG = {
   whopReviewsUrl: "https://whop.com/",    // Enlace a las reseñas en Whop
   instagramUrl: "https://instagram.com/", // Instagram
   heroVideoUrl: "",                       // YouTube, Vimeo o archivo .mp4
-  mentorPhotoUrl: "https://placehold.co/..." // Foto de Juanfe
+  mentorPhotoUrl: ""                      // Foto de Juanfe (vertical, 4:5)
 };
 ```
+
+Mientras `heroVideoUrl` o `mentorPhotoUrl` estén vacíos, la página muestra un marcador elegante en su lugar; al rellenarlos aparece el vídeo o la foto.
 
 Al cargar la página, estos valores se aplican solos a todos los botones y enlaces marcados con `data-whop-link`, `data-whop-reviews-link` y `data-ig-link`.
 
