@@ -35,6 +35,7 @@ module.exports = {
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            brand: ['Cinzel', '"Cormorant Garamond"', 'Georgia', 'serif'],
           },
           boxShadow: {
             'gold': '0 0 0 1px rgb(var(--line) / 0.35), 0 30px 80px -20px rgb(var(--glow) / 0.25)',
