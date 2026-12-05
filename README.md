@@ -17,7 +17,7 @@ No hace falta instalar nada: basta con abrir `index.html` en el navegador para v
 ## Tecnología
 
 - **HTML** en un único archivo, en español.
-- **Tailwind CSS** compilado en `assets/styles.css` (ya no se carga desde el CDN, que algunos navegadores o extensiones bloquean). La paleta negro y oro (`onyx`, `gold`, `ivory`) está en `tailwind.config.js`. Los estilos propios (botón dorado, marcos con borde dorado, animaciones) están en el bloque `<style>` de `index.html`.
+- **Tailwind CSS** compilado en `assets/styles.css` (ya no se carga desde el CDN, que algunos navegadores o extensiones bloquean). La paleta (crema, bronce y espresso) está en variables CSS al principio del `<style>` de `index.html`: `:root` para las secciones claras y `.theme-dark` para las oscuras. `tailwind.config.js` las conecta con las clases `onyx`, `gold` e `ivory`. Los estilos propios (botón dorado, marcos con borde dorado, animaciones) están en el bloque `<style>` de `index.html`.
 - **Si cambias clases de Tailwind** en `index.html` o la paleta, regenera el CSS: `npm install` (una vez) y luego `npm run build:css`. Sube también `assets/styles.css` y sube el número de `styles.css?v=` en `index.html` para que los navegadores no usen la versión vieja.
 - **Tipografías** de Google Fonts: Cormorant Garamond (títulos) y Plus Jakarta Sans (texto).
 - **JavaScript** propio para el carrusel de reseñas, las preguntas frecuentes desplegables y el vídeo principal (YouTube, Vimeo o MP4).

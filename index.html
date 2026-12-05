@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GOLD MASTERY · Mentoría Privada de Trading en Oro (XAU/USD) por Juanfe</title>
   <meta name="description" content="Domina la liquidez y toma de liquidez en el Oro (XAU/USD) durante la sesión de Nueva York. Mentoría privada GOLD MASTERY por Juanfe (Limitless Gold). Pago único de $1,477 USD." />
-  <meta name="theme-color" content="#0A0907" />
+  <meta name="theme-color" content="#F4EFE6" />
 
   <!-- Tipografías: Cormorant Garamond (títulos) + Plus Jakarta Sans (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,40 +13,96 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Estilos compilados de Tailwind (se generan con: npm run build:css) -->
-  <link rel="stylesheet" href="assets/styles.css?v=1" />
+  <link rel="stylesheet" href="assets/styles.css?v=2" />
 
   <style>
+    /* =====================================================================
+       PALETA (crema, bronce y espresso). Las secciones con la clase
+       "theme-dark" usan la versión oscura (espresso con acentos dorados).
+       Los valores son R G B para que Tailwind admita transparencias.
+    ====================================================================== */
+    :root {
+      --bg-950: 232 223 209;  /* Arena media (pie, cierre) */
+      --bg-900: 244 239 230;  /* Fondo principal arena claro */
+      --bg-850: 237 229 216;  /* Secciones alternas */
+      --bg-800: 250 247 242;  /* Tarjetas marfil */
+      --bg-700: 255 253 249;
+      --bg-600: 214 200 180;  /* Bordes */
+      --tx-50: 31 26 22;      /* Texto principal */
+      --tx-100: 42 35 29;
+      --tx-200: 74 64 56;
+      --tx-300: 90 80 70;     /* Texto secundario */
+      --tx-400: 120 107 94;   /* Metadata */
+      --ac-100: 232 211 181;
+      --ac-200: 184 129 63;
+      --ac-300: 140 88 40;    /* Bronce para texto destacado */
+      --ac-400: 166 110 56;   /* Bronce principal */
+      --ac-500: 140 88 40;
+      --ac-600: 112 68 29;
+      --ac-700: 90 54 22;
+      --glow: 212 168 87;     /* Brillo dorado de fondo */
+      --line: 166 110 56;     /* Bordes y líneas */
+      --grad-a: #8C5828; --grad-b: #A66E38; --grad-c: #C99550;
+      --fill-a: #C08A4E; --fill-b: #A66E38; --fill-c: #8C5828; --fill-text: #FAF7F2;
+      --card-shadow: 0 20px 50px -15px rgba(28,23,19,0.10);
+    }
+    .theme-dark {
+      --bg-950: 20 16 13;
+      --bg-900: 28 23 19;
+      --bg-850: 32 26 21;
+      --bg-800: 38 32 26;
+      --bg-700: 46 39 32;
+      --bg-600: 58 49 41;
+      --tx-50: 250 247 242;
+      --tx-100: 244 239 230;
+      --tx-200: 232 223 209;
+      --tx-300: 214 200 180;
+      --tx-400: 168 154 136;
+      --ac-100: 251 241 214;
+      --ac-200: 236 207 140;
+      --ac-300: 224 186 110;
+      --ac-400: 212 168 87;
+      --ac-500: 184 137 58;
+      --ac-600: 158 120 53;
+      --ac-700: 118 87 38;
+      --glow: 212 168 87;
+      --line: 212 168 87;
+      --grad-a: #ECCF8C; --grad-b: #D4A857; --grad-c: #F6E6BC;
+      --fill-a: #ECCF8C; --fill-b: #D4A857; --fill-c: #B8893A; --fill-text: #14100D;
+      --card-shadow: 0 24px 60px -15px rgba(0,0,0,0.35);
+      color: rgb(var(--tx-100));
+    }
+
     body {
-      background-color: #0B0A08;
-      color: #EFE8DA;
+      background-color: rgb(var(--bg-900));
+      color: rgb(var(--tx-100));
       font-family: 'Plus Jakarta Sans', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; }
 
-    /* Relleno dorado para iconos y etiquetas (no es botón) */
+    /* Relleno de acento para iconos y etiquetas (no es botón) */
     .gold-fill {
-      background: linear-gradient(135deg, #F4DFA6 0%, #D8AE5A 45%, #B8893A 100%);
-      color: #120F0A;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+      background: linear-gradient(135deg, var(--fill-a) 0%, var(--fill-b) 50%, var(--fill-c) 100%);
+      color: var(--fill-text);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
     }
 
-    /* Texto con degradado de oro */
+    /* Texto con degradado (bronce en claro, oro en oscuro) */
     .text-gold-grad {
-      background: linear-gradient(100deg, #F4DFA6 0%, #D8AE5A 35%, #FBF1D6 55%, #C1954A 80%, #E9C77A 100%);
-      background-size: 200% auto;
+      background: linear-gradient(100deg, var(--grad-a) 0%, var(--grad-b) 45%, var(--grad-c) 70%, var(--grad-a) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    /* Botón principal de oro con brillo */
+    /* Botón principal bronce con brillo */
     .btn-gold {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #F4DFA6 0%, #D8AE5A 45%, #B8893A 100%);
-      color: #120F0A;
-      box-shadow: 0 10px 30px -10px rgba(216,174,90,0.6), inset 0 1px 0 rgba(255,255,255,0.45);
+      background: linear-gradient(135deg, #B97D43 0%, #A66E38 50%, #8C5828 100%);
+      color: #FAF7F2;
+      box-shadow: 0 10px 28px -10px rgba(140,88,40,0.65), inset 0 1px 0 rgba(255,255,255,0.25);
       transition: transform .25s ease, box-shadow .25s ease;
     }
     .btn-gold::after {
@@ -54,33 +110,34 @@
       position: absolute;
       top: 0; left: -60%;
       width: 40%; height: 100%;
-      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
       transform: skewX(-20deg);
       transition: left .7s ease;
     }
-    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgba(216,174,90,0.75), inset 0 1px 0 rgba(255,255,255,0.5); }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgba(140,88,40,0.75), inset 0 1px 0 rgba(255,255,255,0.3); }
     .btn-gold:hover::after { left: 130%; }
 
     .btn-ghost {
-      border: 1px solid rgba(216,174,90,0.35);
-      color: #E9C77A;
+      border: 1px solid rgb(var(--line) / 0.4);
+      color: rgb(var(--ac-300));
       transition: background-color .25s ease, border-color .25s ease;
     }
-    .btn-ghost:hover { background-color: rgba(216,174,90,0.08); border-color: rgba(216,174,90,0.7); }
+    .btn-ghost:hover { background-color: rgb(var(--line) / 0.08); border-color: rgb(var(--line) / 0.75); }
 
-    /* Tarjetas oscuras con borde dorado sutil */
+    /* Tarjetas */
     .card {
-      background: linear-gradient(180deg, rgba(32,28,22,0.75) 0%, rgba(16,14,11,0.75) 100%);
-      border: 1px solid rgba(216,174,90,0.14);
+      background: linear-gradient(180deg, rgb(var(--bg-700) / 0.9) 0%, rgb(var(--bg-800) / 0.9) 100%);
+      border: 1px solid rgb(var(--line) / 0.16);
+      box-shadow: var(--card-shadow);
       transition: border-color .35s ease, transform .35s ease;
     }
-    .card:hover { border-color: rgba(216,174,90,0.38); }
+    .card:hover { border-color: rgb(var(--line) / 0.4); }
 
-    /* Borde de degradado dorado */
+    /* Marco con borde de degradado */
     .gold-frame {
       position: relative;
       border-radius: 1.25rem;
-      background: linear-gradient(180deg, #17140F, #0E0C09);
+      background: linear-gradient(180deg, rgb(var(--bg-800)), rgb(var(--bg-900)));
     }
     .gold-frame::before {
       content: "";
@@ -88,41 +145,42 @@
       inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: linear-gradient(140deg, rgba(244,223,166,0.9), rgba(193,149,74,0.25) 40%, rgba(193,149,74,0.15) 60%, rgba(244,223,166,0.7));
+      background: linear-gradient(140deg, var(--grad-c), rgb(var(--line) / 0.25) 40%, rgb(var(--line) / 0.15) 60%, var(--grad-b));
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
     }
 
-    .hairline { background: linear-gradient(90deg, transparent, rgba(216,174,90,0.5), transparent); height: 1px; }
+    .hairline { background: linear-gradient(90deg, transparent, rgb(var(--line) / 0.55), transparent); height: 1px; }
 
     .eyebrow {
       display: inline-flex; align-items: center; gap: .6rem;
-      font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #D8AE5A;
+      font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: rgb(var(--ac-400));
     }
-    .eyebrow::before { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, #D8AE5A); }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, rgb(var(--ac-400))); }
 
-    /* Fondo del hero: rejilla y brillo dorado */
+    /* Fondo del hero: rejilla y brillo cálido */
     .hero-bg {
       background:
-        radial-gradient(ellipse 60% 50% at 75% 20%, rgba(216,174,90,0.16), transparent 70%),
-        radial-gradient(ellipse 50% 40% at 10% 90%, rgba(216,174,90,0.08), transparent 70%),
-        #0B0A08;
+        radial-gradient(ellipse 60% 50% at 75% 20%, rgb(var(--glow) / 0.22), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 10% 90%, rgb(var(--glow) / 0.12), transparent 70%),
+        rgb(var(--bg-900));
     }
     .grid-lines {
       background-image:
-        linear-gradient(rgba(216,174,90,0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(216,174,90,0.06) 1px, transparent 1px);
+        linear-gradient(rgb(var(--line) / 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--line) / 0.07) 1px, transparent 1px);
       background-size: 64px 64px;
       -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
       mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
     }
-    .glow-section { background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(216,174,90,0.12), transparent 70%); }
+    .glow-section { background: radial-gradient(ellipse 60% 60% at 50% 0%, rgb(var(--glow) / 0.16), transparent 70%); }
+    .accent-svg { color: rgb(var(--ac-400)); }
 
     /* Grano sutil */
     .grain::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
       background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     }
 
@@ -149,7 +207,7 @@
     .faq-item.open .faq-content { grid-template-rows: 1fr; }
     .faq-inner { overflow: hidden; }
     .faq-icon { transition: transform 0.25s ease, background-color .25s ease; }
-    .faq-item.open .faq-icon { transform: rotate(45deg); background-color: rgba(216,174,90,0.15); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background-color: rgb(var(--line) / 0.15); }
 
     /* Barra fija de compra en móvil */
     #mobileCta { transform: translateY(110%); transition: transform .4s ease; }
@@ -162,7 +220,7 @@
     }
   </style>
 </head>
-<body class="selection:bg-gold-400 selection:text-onyx-950">
+<body class="selection:bg-gold-400 selection:text-ivory-50">
 
   <!-- =====================================================================
        CONFIGURACIÓN CENTRALIZADA (FÁCIL DE EDITAR)
@@ -180,7 +238,7 @@
   </script>
 
   <!-- Barra Superior de Calificación -->
-  <div class="bg-onyx-950 text-ivory-200 text-xs py-2.5 px-4 border-b border-gold-400/10">
+  <div class="theme-dark bg-onyx-950 text-ivory-200 text-xs py-2.5 px-4 border-b border-gold-400/10">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-3">
       <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center tracking-wide">
         <div class="flex items-center gap-1.5">
@@ -200,7 +258,7 @@
   <header class="sticky top-0 z-40 bg-onyx-900/75 backdrop-blur-xl border-b border-gold-400/10">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
       <a href="#" class="group flex items-center gap-3">
-        <span class="relative w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-br from-gold-200 via-gold-400 to-gold-600 shadow-[0_0_24px_-6px_rgba(216,174,90,0.8)]">
+        <span class="relative w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-br from-gold-200 via-gold-400 to-gold-600 shadow-[0_0_24px_-6px_rgb(var(--glow)/0.8)]">
           <span class="font-editorial text-lg font-bold text-onyx-950 leading-none">G</span>
         </span>
         <span>
@@ -235,16 +293,16 @@
     <div class="grid-lines absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
     <!-- Línea de precio decorativa -->
-    <svg class="absolute inset-x-0 bottom-0 w-full h-[55%] pointer-events-none opacity-60" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+    <svg class="accent-svg absolute inset-x-0 bottom-0 w-full h-[55%] pointer-events-none opacity-60" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="lineGrad" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stop-color="#C1954A" stop-opacity="0" />
-          <stop offset="0.35" stop-color="#D8AE5A" stop-opacity="0.5" />
-          <stop offset="1" stop-color="#F4DFA6" stop-opacity="0.9" />
+          <stop offset="0" stop-color="currentColor" stop-opacity="0" />
+          <stop offset="0.35" stop-color="currentColor" stop-opacity="0.5" />
+          <stop offset="1" stop-color="currentColor" stop-opacity="0.9" />
         </linearGradient>
         <linearGradient id="areaGrad" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stop-color="#D8AE5A" stop-opacity="0.14" />
-          <stop offset="1" stop-color="#D8AE5A" stop-opacity="0" />
+          <stop offset="0" stop-color="currentColor" stop-opacity="0.14" />
+          <stop offset="1" stop-color="currentColor" stop-opacity="0" />
         </linearGradient>
       </defs>
       <path d="M0,330 L80,318 L140,326 L210,296 L270,305 L330,270 L380,284 L440,250 L500,262 L560,214 L610,236 L660,226 L720,250 L770,208 L830,190 L880,206 L940,160 L990,176 L1050,132 L1100,150 L1160,104 L1210,118 L1270,76 L1330,90 L1380,52 L1440,40 L1440,400 L0,400 Z" fill="url(#areaGrad)" />
@@ -310,7 +368,7 @@
 
       <!-- Columna Derecha: Tarjeta con Reproductor de Video -->
       <div class="lg:col-span-6 reveal">
-        <div class="gold-frame shadow-gold-lg p-4 sm:p-6">
+        <div class="theme-dark gold-frame shadow-gold-lg p-4 sm:p-6">
           <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase mb-4">
             <span class="flex items-center gap-2 text-gold-300">
               <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-red-500"></span>
@@ -323,9 +381,9 @@
           <div class="relative rounded-xl overflow-hidden bg-onyx-950 border border-gold-400/15 aspect-video">
             <!-- Marcador del vídeo (se oculta al poner heroVideoUrl) -->
             <div id="heroVideoPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-center overflow-hidden">
-              <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(216,174,90,0.18),transparent_65%)]"></div>
-              <svg class="absolute inset-x-0 bottom-0 w-full h-1/2 opacity-40" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
-                <g fill="#D8AE5A" fill-opacity="0.35" stroke="#D8AE5A" stroke-opacity="0.6">
+              <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(var(--glow)/0.18),transparent_65%)]"></div>
+              <svg class="accent-svg absolute inset-x-0 bottom-0 w-full h-1/2 opacity-40" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-opacity="0.6">
                   <rect x="20" y="96" width="8" height="30"/><line x1="24" y1="86" x2="24" y2="136"/>
                   <rect x="48" y="84" width="8" height="26"/><line x1="52" y1="76" x2="52" y2="118"/>
                   <rect x="76" y="100" width="8" height="18" fill-opacity="0.1"/><line x1="80" y1="92" x2="80" y2="126"/>
@@ -340,9 +398,9 @@
                   <rect x="328" y="20" width="8" height="28"/><line x1="332" y1="12" x2="332" y2="56"/>
                   <rect x="356" y="12" width="8" height="22"/><line x1="360" y1="4" x2="360" y2="40"/>
                 </g>
-                <line x1="0" y1="70" x2="400" y2="70" stroke="#F4DFA6" stroke-opacity="0.35" stroke-dasharray="4 6"/>
+                <line x1="0" y1="70" x2="400" y2="70" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="4 6"/>
               </svg>
-              <div class="relative -mt-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full gold-fill shadow-[0_10px_40px_-8px_rgba(216,174,90,0.8)] flex items-center justify-center mb-4">
+              <div class="relative -mt-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full gold-fill shadow-[0_10px_40px_-8px_rgb(var(--glow)/0.8)] flex items-center justify-center mb-4">
                 <svg class="w-6 h-6 sm:w-7 sm:h-7 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               </div>
               <p class="relative px-3 py-1 rounded-full bg-onyx-950/70 text-[11px] font-semibold tracking-[0.22em] uppercase text-gold-300">XAU/USD · Desglose de liquidez en vivo</p>
@@ -379,7 +437,7 @@
   </section>
 
   <!-- Cinta de datos -->
-  <div class="relative border-y border-gold-400/15 bg-onyx-950 overflow-hidden py-4" aria-hidden="true">
+  <div class="theme-dark relative border-y border-gold-400/15 bg-onyx-950 overflow-hidden py-4" aria-hidden="true">
     <div class="marquee-track flex w-max items-center gap-10 whitespace-nowrap text-[11px] sm:text-xs font-semibold tracking-[0.24em] uppercase text-ivory-300">
       <span class="text-gold-300">XAU/USD</span><span class="text-gold-400/50">◆</span>
       <span>Sesión de Nueva York</span><span class="text-gold-400/50">◆</span>
@@ -530,7 +588,7 @@
         </div>
 
         <!-- Pilar 04 -->
-        <div class="gold-frame shadow-gold reveal rounded-2xl p-7 sm:p-9 grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 items-start">
+        <div class="theme-dark gold-frame shadow-gold reveal rounded-2xl p-7 sm:p-9 grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 items-start">
           <div class="sm:col-span-2 flex sm:flex-col items-center sm:items-start gap-4">
             <span class="w-12 h-12 rounded-xl gold-fill flex items-center justify-center">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19 5a10 10 0 010 14M5 19A10 10 0 015 5"/></svg>
@@ -577,8 +635,8 @@
   <!-- =====================================================================
        4. COMPARATIVA "HAZ LOS NÚMEROS"
   ====================================================================== -->
-  <section class="relative bg-onyx-950 py-24 sm:py-32 px-5 sm:px-8 overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_50%_60%_at_80%_60%,rgba(216,174,90,0.12),transparent_70%)]" aria-hidden="true"></div>
+  <section class="theme-dark relative bg-onyx-900 py-24 sm:py-32 px-5 sm:px-8 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_50%_60%_at_80%_60%,rgb(var(--glow)/0.12),transparent_70%)]" aria-hidden="true"></div>
     <div class="relative max-w-5xl mx-auto">
       <div class="reveal">
         <p class="eyebrow mb-5">HAZ LOS NÚMEROS</p>
@@ -695,11 +753,11 @@
       <!-- Fotografía del Mentor -->
       <div class="md:col-span-5 reveal">
         <div class="relative">
-          <div class="absolute -inset-6 bg-[radial-gradient(ellipse_at_center,rgba(216,174,90,0.22),transparent_70%)] pointer-events-none" aria-hidden="true"></div>
-          <div class="gold-frame shadow-gold-lg relative overflow-hidden aspect-[4/5]">
+          <div class="absolute -inset-6 bg-[radial-gradient(ellipse_at_center,rgb(var(--glow)/0.22),transparent_70%)] pointer-events-none" aria-hidden="true"></div>
+          <div class="theme-dark gold-frame shadow-gold-lg relative overflow-hidden aspect-[4/5]">
             <!-- Marcador de la foto (se oculta al poner mentorPhotoUrl) -->
-            <div id="mentorPhotoPlaceholder" class="absolute inset-[1px] rounded-[1.2rem] overflow-hidden flex flex-col items-center justify-center text-center bg-[radial-gradient(ellipse_at_50%_35%,#2A2318,#0E0C09_70%)]">
-              <svg class="absolute inset-0 w-full h-full opacity-[0.07]" aria-hidden="true"><defs><pattern id="diag" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="18" stroke="#D8AE5A" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#diag)"/></svg>
+            <div id="mentorPhotoPlaceholder" class="absolute inset-[1px] rounded-[1.2rem] overflow-hidden flex flex-col items-center justify-center text-center bg-[radial-gradient(ellipse_at_50%_35%,rgb(var(--bg-700)),rgb(var(--bg-950))_70%)]">
+              <svg class="accent-svg absolute inset-0 w-full h-full opacity-[0.07]" aria-hidden="true"><defs><pattern id="diag" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="18" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#diag)"/></svg>
               <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-[2px] bg-gradient-to-br from-gold-200 via-gold-500 to-gold-700 mb-6">
                 <div class="w-full h-full rounded-full bg-onyx-900 flex items-center justify-center">
                   <span class="font-editorial italic text-6xl text-gold-grad">JF</span>
@@ -775,7 +833,7 @@
 
       <div class="reveal grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
         <!-- Tarjeta Izquierda -->
-        <article class="gold-frame shadow-gold p-8 sm:p-10 flex flex-col justify-between min-h-[340px]">
+        <article class="theme-dark gold-frame shadow-gold p-8 sm:p-10 flex flex-col justify-between min-h-[340px]">
           <div class="review-fade" data-review-card>
             <div class="flex items-center justify-between gap-4 mb-6">
               <span id="rev1Role" class="text-[11px] font-semibold tracking-[0.2em] uppercase text-gold-300">
@@ -873,8 +931,8 @@
   <!-- =====================================================================
        8. TARJETA CENTRAL DE OFERTA ÚNICA ($1,477 USD)
   ====================================================================== -->
-  <section id="inscripcion" class="relative bg-onyx-950 py-24 sm:py-32 px-5 sm:px-8 overflow-hidden scroll-mt-16">
-    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_55%_55%_at_50%_40%,rgba(216,174,90,0.18),transparent_70%)]" aria-hidden="true"></div>
+  <section id="inscripcion" class="theme-dark relative bg-onyx-900 py-24 sm:py-32 px-5 sm:px-8 overflow-hidden scroll-mt-16">
+    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_55%_55%_at_50%_40%,rgb(var(--glow)/0.18),transparent_70%)]" aria-hidden="true"></div>
     <div class="relative max-w-xl mx-auto">
 
       <div class="reveal gold-frame shadow-gold-lg p-8 sm:p-12">
@@ -1096,7 +1154,7 @@
        10. CIERRE FINAL Y PIE DE PÁGINA LEGAL
   ====================================================================== -->
   <section class="relative bg-onyx-950 grain overflow-hidden py-24 sm:py-32 px-5 sm:px-8 text-center">
-    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,rgba(216,174,90,0.2),transparent_70%)]" aria-hidden="true"></div>
+    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,rgb(var(--glow)/0.2),transparent_70%)]" aria-hidden="true"></div>
     <div class="relative max-w-3xl mx-auto reveal">
       <div class="hairline w-40 mx-auto mb-10"></div>
       <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[60px] font-medium leading-[1.06] text-ivory-50 mb-7">
@@ -1148,7 +1206,7 @@
   </footer>
 
   <!-- Barra fija de compra en móvil -->
-  <div id="mobileCta" class="sm:hidden fixed bottom-0 inset-x-0 z-50 bg-onyx-950/90 backdrop-blur-xl border-t border-gold-400/20 px-4 py-3 flex items-center justify-between gap-3">
+  <div id="mobileCta" class="theme-dark sm:hidden fixed bottom-0 inset-x-0 z-50 bg-onyx-950/90 backdrop-blur-xl border-t border-gold-400/20 px-4 py-3 flex items-center justify-between gap-3">
     <div class="leading-tight">
       <span class="block font-editorial text-2xl font-semibold text-gold-grad">$1,477</span>
       <span class="block text-[10px] text-ivory-400">USD · pago único</span>
