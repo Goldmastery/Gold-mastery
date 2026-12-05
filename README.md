@@ -19,7 +19,8 @@ No hace falta instalar nada: basta con abrir `index.html` en el navegador para v
 - **HTML** en un único archivo, en español.
 - **Tailwind CSS** compilado en `assets/styles.css` (ya no se carga desde el CDN, que algunos navegadores o extensiones bloquean). La paleta (crema, bronce y espresso) está en variables CSS al principio del `<style>` de `index.html`: `:root` para las secciones claras y `.theme-dark` para las oscuras. `tailwind.config.js` las conecta con las clases `onyx`, `gold` e `ivory`. Los estilos propios (botón dorado, marcos con borde dorado, animaciones) están en el bloque `<style>` de `index.html`.
 - **Si cambias clases de Tailwind** en `index.html` o la paleta, regenera el CSS: `npm install` (una vez) y luego `npm run build:css`. Sube también `assets/styles.css` y sube el número de `styles.css?v=` en `index.html` para que los navegadores no usen la versión vieja.
-- **Tipografías** de Google Fonts: Cormorant Garamond (títulos) y Plus Jakarta Sans (texto).
+- **Tipografías** de Google Fonts: Cinzel y Montserrat para el nombre de la marca (como en el logo), Cormorant Garamond para los títulos y Plus Jakarta Sans para el texto.
+- **Logo y iconos** en `assets/`: `logo-emblema.png` (para fondos oscuros), `logo-emblema-claro.png` (para fondos claros), `favicon.png`, `apple-touch-icon.png` y `og-image.jpg` (vista previa al compartir el enlace).
 - **JavaScript** propio para el carrusel de reseñas, las preguntas frecuentes desplegables y el vídeo principal (YouTube, Vimeo o MP4).
 
 ## Dónde se cambian los enlaces, el vídeo y la foto
@@ -31,7 +32,7 @@ const MENTORIA_CONFIG = {
   whopCheckoutUrl: "https://whop.com/",   // Enlace de pago en Whop
   whopReviewsUrl: "https://whop.com/",    // Enlace a las reseñas en Whop
   instagramUrl: "https://instagram.com/", // Instagram
-  heroVideoUrl: "",                       // YouTube, Vimeo o archivo .mp4
+  heroVideoUrl: "https://youtu.be/M63oepb3Xs0", // YouTube, Vimeo o archivo .mp4
   mentorPhotoUrl: "assets/juan-felipe.jpg" // Foto de Juan Felipe (vertical, 4:5)
 };
 ```
@@ -66,7 +67,8 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 
 - [x] Poner el enlace de pago de Whop.
 - [x] Poner la foto de Juan Felipe.
-- [ ] Poner Instagram y el vídeo.
+- [x] Poner el vídeo del hero.
+- [ ] Poner Instagram.
 - [x] Sustituir las reseñas de ejemplo por reseñas reales de Whop.
 - [x] Unificar lo que incluye la oferta en todas las secciones.
 - [ ] Preparar para producción: favicon, vista previa para redes, analítica y páginas legales.
