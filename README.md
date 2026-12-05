@@ -31,7 +31,7 @@ const MENTORIA_CONFIG = {
   whopCheckoutUrl: "https://whop.com/",   // Enlace de pago en Whop
   whopReviewsUrl: "https://whop.com/",    // Enlace a las reseñas en Whop
   instagramUrl: "https://instagram.com/", // Instagram
-  heroVideoUrl: "",                       // YouTube, Vimeo o archivo .mp4
+  heroVideoUrl: "https://youtu.be/M63oepb3Xs0", // YouTube, Vimeo o archivo .mp4
   mentorPhotoUrl: "assets/juan-felipe.jpg" // Foto de Juan Felipe (vertical, 4:5)
 };
 ```
@@ -66,7 +66,8 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 
 - [x] Poner el enlace de pago de Whop.
 - [x] Poner la foto de Juan Felipe.
-- [ ] Poner Instagram y el vídeo.
+- [x] Poner el vídeo del hero.
+- [ ] Poner Instagram.
 - [x] Sustituir las reseñas de ejemplo por reseñas reales de Whop.
 - [x] Unificar lo que incluye la oferta en todas las secciones.
 - [ ] Preparar para producción: favicon, vista previa para redes, analítica y páginas legales.

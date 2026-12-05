@@ -232,7 +232,7 @@
       whopCheckoutUrl: "https://whop.com/limitlessgold/gold-mastery-2-0/", // Página de compra de GOLD MASTERY 2.0 en Whop
       whopReviewsUrl: "https://whop.com/limitlessgold/products/cghlimitless/", // Reseñas de la comunidad Limitless Gold en Whop
       instagramUrl: "https://instagram.com/", // <-- Pega aquí tu enlace de Instagram
-      heroVideoUrl: "",                       // <-- Pega aquí tu enlace de YouTube, Vimeo o archivo .mp4
+      heroVideoUrl: "https://youtu.be/M63oepb3Xs0", // <-- Enlace de YouTube, Vimeo o archivo .mp4
       mentorPhotoUrl: "assets/juan-felipe.jpg" // <-- Foto de Juan Felipe (vertical, 4:5)
     };
   </script>
@@ -1347,7 +1347,7 @@
         document.getElementById('heroVideoPlaceholder').classList.add('hidden');
 
         if (ytMatch) {
-          iframeEl.src = `https://www.youtube.com/embed/${ytMatch[1]}`;
+          iframeEl.src = `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
           iframeEl.classList.remove('hidden');
         } else if (vimeoMatch) {
           iframeEl.src = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
