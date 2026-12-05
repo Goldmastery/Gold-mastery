@@ -64,6 +64,6 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 - [x] Poner el enlace de pago de Whop.
 - [ ] Poner Instagram, el vídeo y la foto de Juanfe.
 - [x] Sustituir las reseñas de ejemplo por reseñas reales de Whop.
-- [ ] Unificar lo que incluye la oferta en todas las secciones.
+- [x] Unificar lo que incluye la oferta en todas las secciones.
 - [ ] Preparar para producción: Tailwind compilado, favicon, vista previa para redes, analítica y páginas legales.
 - [ ] Publicar en GitHub Pages con el dominio definitivo.
