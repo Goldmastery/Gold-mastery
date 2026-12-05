@@ -1,12 +1,134 @@
 {
-  "updated_at": "2026-12-05T14:00:00Z",
+  "updated_at": "2026-12-05T14:10:15.835Z",
   "product_url": "https://whop.com/limitlessgold/products/cghlimitless/",
   "average": 5,
-  "count": 52,
+  "count": 54,
   "reviews": [
-    { "name": "Joel Gabriel", "username": "jac777", "stars": null, "text": "Hermosa comunidad, un seguimiento increible", "date": null },
-    { "name": "Valentina J", "username": "valentinaj", "stars": null, "text": "Súper recomendado", "date": null },
-    { "name": "FelipeBermeov", "username": "felipebermeov", "stars": null, "text": "Muy teso Juanfe 👏🏻👏🏻", "date": null },
-    { "name": "cristianleal05", "username": "cristianleal05", "stars": null, "text": "Lo Mejor de lo Mejor!!", "date": null }
+    {
+      "name": "Carlos Ardila",
+      "username": "carlosardilapro",
+      "stars": 5,
+      "text": "De las comunidades más efectivas y transparentes operando ORO con acompañamiento real, muy recomendado, muy buenas señales",
+      "date": "2025-07-13T17:40:03.527Z"
+    },
+    {
+      "name": "rafa",
+      "username": "rafalaguna",
+      "stars": 5,
+      "text": "Perfec",
+      "date": "2025-07-15T03:44:34.796Z"
+    },
+    {
+      "name": "Paula Baez Zambrano",
+      "username": "pauz",
+      "stars": 5,
+      "text": "Formar parte de esta comunidad, ha sido una experiencia muy enriquecedora. Es un espacio donde no sólo se comparten análisis técnicos y fundamentales de alta calidad, sino que también se fomenta el aprendizaje constante, la disciplina y la gestión responsable del riesgo.",
+      "date": "2025-09-04T15:02:15.394Z"
+    },
+    {
+      "name": "Jhonatan Castañeda",
+      "username": "jhonatanch",
+      "stars": 5,
+      "text": "La mejor comunidad de trading en la que he estado, una efectividad brutal y acompañamiento transparente todo el tiempo ✅",
+      "date": "2025-09-04T15:07:11.643Z"
+    },
+    {
+      "name": "Kaleth Alvear",
+      "username": "kalethalvear",
+      "stars": 5,
+      "text": "Ser miembro de esta comunidad de trading ha sido una experiencia transformadora. Aquí no solo se reciben señales claras y precisas para operar en el mercado del oro, sino que también se fomenta un ambiente de aprendizaje continuo donde la disciplina, la gestión del riesgo y el acompañamiento real hacen la diferencia.",
+      "date": "2025-09-04T15:25:14.376Z"
+    },
+    {
+      "name": "Ana Bolena  Avella Delgado",
+      "username": "anabolena20",
+      "stars": 5,
+      "text": "Recién estoy comenzando en el mundo del trading y la experiencia aquí ha sido muy motivadora, tanto por los resultados compartidos en la. El profesor explica todo con mucha claridad y paciencia, lo que me ha dado la confianza para seguir aprendiendo sin miedo. Me siento acompañado/a en cada paso y con más ilusión de seguir mejorando día a día. ¡Muy feliz de haber empezado este camino con este equipo!",
+      "date": "2025-09-04T15:31:21.144Z"
+    },
+    {
+      "name": "Julia Rosa Piña Sánchez",
+      "username": "deftrode5",
+      "stars": 5,
+      "text": "No tengo muchas experiencia en el mundo del traideng pero estoy muy feliz de pertenecer a esta comunidad",
+      "date": "2025-09-14T23:31:43.323Z"
+    },
+    {
+      "name": "Cintya Villa",
+      "username": "cintyaval",
+      "stars": 5,
+      "text": "El mejor grupo de trading",
+      "date": "2025-09-23T01:03:27.739Z"
+    },
+    {
+      "name": "Jose A Lacera",
+      "username": "alejolacera",
+      "stars": 5,
+      "text": "Excelente",
+      "date": "2025-09-25T11:58:19.019Z"
+    },
+    {
+      "name": "Nelson Torres ",
+      "username": "nelsont86",
+      "stars": 5,
+      "text": "Great app",
+      "date": "2025-09-26T12:26:01.897Z"
+    },
+    {
+      "name": "Maria Cardenas",
+      "username": "sant1999",
+      "stars": 5,
+      "text": "Gran comunidad",
+      "date": "2025-10-01T14:17:58.530Z"
+    },
+    {
+      "name": "Nicolas Rojas",
+      "username": "nikholasrojas1997",
+      "stars": 5,
+      "text": "Best community",
+      "date": "2025-10-27T12:26:00.653Z"
+    },
+    {
+      "name": "Maria Fernanda Medina",
+      "username": "mafemedina",
+      "stars": 5,
+      "text": "Llevo un día! Y ya se hizo lo del mes de señales. Espero continuar con el mismo comportamiento y se lograrán grandes cosas! Seguimos",
+      "date": "2026-01-26T17:45:03.487Z"
+    },
+    {
+      "name": "Alejandra",
+      "username": "alejandravvc",
+      "stars": 5,
+      "text": "Súper comúnidad",
+      "date": "2026-05-19T13:09:14.228Z"
+    },
+    {
+      "name": "cristianleal05",
+      "username": "cristianleal05",
+      "stars": 5,
+      "text": "Lo Mejor de lo Mejor!!",
+      "date": "2026-06-30T20:29:09.785Z"
+    },
+    {
+      "name": "FelipeBermeov",
+      "username": "felipebermeov",
+      "stars": 5,
+      "text": "Muy teso Juanfe 👏🏻👏🏻",
+      "date": "2026-08-31T14:52:54.512Z"
+    },
+    {
+      "name": "Joel Gabriel",
+      "username": "jac777",
+      "stars": 5,
+      "text": "Hermosa comunidad, un seguimiento increible",
+      "date": "2026-09-28T16:26:44.794Z"
+    },
+    {
+      "name": "Valentina J",
+      "username": "valentinaj",
+      "stars": 5,
+      "text": "Súper recomendado’",
+      "date": "2026-09-28T16:49:34.878Z"
+    }
   ]
 }
