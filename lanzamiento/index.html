@@ -26,7 +26,10 @@
     * { box-sizing: border-box; min-width: 0; }
     [hidden] { display: none !important; }
     html, body { margin: 0; height: 100%; }
-    body { background: var(--negro); color: var(--hueso); font: 400 17px/1.5 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    /* Cuadrícula sutil de fondo: --celda es el tamaño y --trama la intensidad */
+    html { background: var(--negro); }
+    body { --celda: 48px; --trama: rgb(255 246 230 / .06);
+      background: linear-gradient(var(--trama) 1px, transparent 1px) center top / var(--celda) var(--celda), linear-gradient(90deg, var(--trama) 1px, transparent 1px) center top / var(--celda) var(--celda), var(--negro); color: var(--hueso); font: 400 17px/1.5 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
     h1, h2, p { margin: 0; }
     h1, h2 { font-weight: 800; letter-spacing: -.05em; text-wrap: balance; }
     h1 { font-size: clamp(40px, 11.6vw, 84px); line-height: .98; }
@@ -36,7 +39,7 @@
 
     #lienzo { position: absolute; top: 0; left: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
     #lienzo.lista { opacity: 1; }
-    #respaldo { width: 100%; height: 100%; object-fit: contain; }
+    #respaldo { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: lighten; }
 
     /* Una sola pantalla: arriba el lingote, abajo lo que toca hacer */
     #app { position: relative; min-height: var(--alto); display: flex; flex-direction: column; padding: 0 max(22px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
@@ -92,6 +95,7 @@
     .riesgo { font-size: 13px; line-height: 1.45; color: #8A8279; margin-top: 18px !important; }
 
     @media (min-width: 900px) {
+      body { --celda: 72px; }
       #app { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 6fr); column-gap: 4vw; padding: 0 5vw 6vh; }
       h1 { font-size: min(5.1vw, 84px); }
       header { grid-column: 1 / -1; padding-top: 30px; }
