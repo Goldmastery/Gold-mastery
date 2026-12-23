@@ -1,11 +1,11 @@
 /* Lingote de oro en 3D con el nombre grabado.
-   crearLingote({ lienzo, zona }) devuelve { grabar(nombre), luz(0..1), girar() }.
+   crearLingote({ lienzo, zona, logoUrl }) devuelve { grabar(nombre), luz(0..1), girar() }.
    "zona" es el hueco de la página donde se coloca el lingote; el lienzo ocupa toda la pantalla. */
 import * as T from './three.module.min.js';
 
 const ANCHO = 3.3, ALTO = 2.06, FONDO = 0.3, RADIO = 0.13, BISEL = 0.055;
 const TX = 1320, TY = 824;                         // textura de la cara
-const NOMBRE = { y: 310, alto: 220 };              // franja donde va el nombre
+const NOMBRE = { y: 362, alto: 190 };              // franja donde va el nombre
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function rectangulo(w, h, r) {
@@ -90,23 +90,29 @@ function grabador() {
 
   return {
     relieve, brillo,
-    base() {
+    base(logo) {
       d.fillStyle = '#000'; d.fillRect(0, 0, TX, TY);
       d.strokeStyle = '#fff'; d.lineWidth = 3;
       d.strokeRect(54, 54, TX - 108, TY - 108);
-      letras('LIMITLESS GOLD', TX / 2, 172, 800, 62, 0.02);
-      letras('ENERO 2027', TX / 2, 666, 800, 50, 0.06);
+      if (logo) { // recortes de logo.webp: emblema y letras
+        const c = Object.assign(document.createElement('canvas'), { width: logo.naturalWidth, height: logo.naturalHeight }), x = c.getContext('2d');
+        x.drawImage(logo, 0, 0);
+        x.globalCompositeOperation = 'source-in'; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        d.imageSmoothingQuality = 'high';
+        d.drawImage(c, 0, 0, 324, 299, TX / 2 - 120, 88, 240, 240 * 299 / 324);
+        d.drawImage(c, 400, 3, 1080, 211, TX / 2 - 270, 606, 540, 540 * 211 / 1080);
+      }
       convertir(0, TY);
     },
     nombre(texto) {
       d.fillStyle = '#000'; d.fillRect(80, NOMBRE.y, TX - 160, NOMBRE.alto);
-      if (texto) letras(texto.toLocaleUpperCase('es'), TX / 2, NOMBRE.y + NOMBRE.alto / 2, 800, 156, -0.02, TX - 230);
+      if (texto) letras(texto.toLocaleUpperCase('es'), TX / 2, NOMBRE.y + NOMBRE.alto / 2, 800, 150, -0.02, TX - 230);
       convertir(NOMBRE.y - 4, NOMBRE.alto + 8);
     }
   };
 }
 
-export async function crearLingote({ lienzo, zona }) {
+export async function crearLingote({ lienzo, zona, logoUrl }) {
   const renderer = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -115,10 +121,13 @@ export async function crearLingote({ lienzo, zona }) {
   escena.environment = estudio(renderer);
   const camara = new T.PerspectiveCamera(24, 1, 0.1, 60);
 
-  await Promise.all([600, 800].map(p => document.fonts.load(`${p} 40px Geist`, 'Añ'))).catch(() => {});
+  const logo = await new Promise(ok => {
+    const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = logoUrl;
+  });
+  await document.fonts.load('800 40px Geist', 'Añ').catch(() => {});
 
   const g = grabador();
-  g.base();
+  g.base(logo);
   const textura = c => { const t = new T.CanvasTexture(c); t.anisotropy = 8; return t; };
   const tRelieve = textura(g.relieve), tBrillo = textura(g.brillo);
 

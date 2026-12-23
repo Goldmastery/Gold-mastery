@@ -58,6 +58,7 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 
 - `lingote.js` dibuja el lingote. Usa three.js 0.170.0 (licencia MIT), guardado en `three.module.min.js`.
 - `lingote.webp` es la foto que se ve si el celular no puede con el 3D, y `vista.jpg` la imagen al compartir el enlace.
+- `logo.webp` es el logo de Limitless Gold sobre fondo transparente; se usa en la cabecera y para el grabado. `icono.png` es el de la pestaña.
 - La tipografía es Geist.
 
 En `LANZAMIENTO_CONFIG`, dentro del archivo:

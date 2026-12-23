@@ -44,7 +44,7 @@
     /* Una sola pantalla: arriba el lingote, abajo lo que toca hacer */
     #app { position: relative; min-height: var(--alto); display: flex; flex-direction: column; padding: 0 max(22px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
     header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px 0; }
-    header b { font-size: 19px; font-weight: 800; letter-spacing: -.045em; }
+    header img { display: block; width: 176px; height: auto; }
     header span { font-size: 14px; color: var(--gris); font-variant-numeric: tabular-nums; }
     #zona { flex: 1 1 0; min-height: 150px; }
     .paso > * + * { margin-top: 14px; }
@@ -99,7 +99,7 @@
       #app { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 6fr); column-gap: 4vw; padding: 0 5vw 6vh; }
       h1 { font-size: min(5.1vw, 84px); }
       header { grid-column: 1 / -1; padding-top: 30px; }
-      header b { font-size: 24px; }
+      header img { width: 270px; }
       #zona { grid-area: 2 / 2; min-height: 460px; margin-right: -2vw; }
       #pasos { grid-area: 2 / 1; align-self: center; max-width: 640px; width: 100%; }
       .paso > * + * { margin-top: 20px; }
@@ -128,7 +128,7 @@
 
   <div id="app">
     <header>
-      <b>Limitless Gold</b>
+      <img src="logo.webp" alt="Limitless Gold" width="1480" height="299" />
       <span id="avance" aria-live="polite"></span>
     </header>
     <div id="zona"></div>
@@ -229,7 +229,7 @@
        Si el celular no puede con el 3D, se muestra una foto del lingote y todo lo demás funciona igual. */
     let lingote = null, grabado = 'Tu nombre', luz = 0;
     import('./lingote.js')
-      .then(m => m.crearLingote({ lienzo: $('lienzo'), zona: $('zona') }))
+      .then(m => m.crearLingote({ lienzo: $('lienzo'), zona: $('zona'), logoUrl: 'logo.webp' }))
       .then(l => { lingote = l; l.grabar(grabado); l.luz(luz); $('lienzo').classList.add('lista'); })
       .catch(e => { console.warn(e); $('zona').append(crear('img', { id: 'respaldo', src: 'lingote.webp', alt: '' })); });
     let espera;
@@ -294,7 +294,7 @@
     }
 
     const VISTAS = ['inicio', 'quien', 'datos', 'preguntas', 'listo'];
-    const aviso = CFG.registroUrl ? '' : 'Vista previa, no guarda';
+    const aviso = CFG.registroUrl ? '' : 'Aún no guarda';
     function mostrar(vista, foco = true) {
       for (const v of VISTAS) $(v).hidden = v !== vista;
       const total = PREGUNTAS.length + 2;
