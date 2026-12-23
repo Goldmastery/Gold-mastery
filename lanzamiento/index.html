@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lista del lanzamiento · Gold Mastery</title>
+  <meta name="description" content="Estamos preparando algo que nunca habíamos hecho en esta comunidad. Déjanos tus datos y entérate de primero." />
+  <!-- Página solo para el grupo: no debe aparecer en Google -->
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#1C1713" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Algo que nunca habíamos hecho en esta comunidad" />
+  <meta property="og:description" content="Déjanos tus datos y entérate de primero." />
+  <meta property="og:image" content="https://limitlessgoldmastery.com/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@500&family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Misma paleta que la web principal: espresso, crema, bronce y oro */
+    :root {
+      --espresso: #1C1713; --espresso-2: #26201A; --crema: #F4EFE6; --marfil: #FFFDF9;
+      --tinta: #1F1A16; --tinta-2: #5A5046; --borde: #D6C8B4;
+      --bronce: #8C5828; --oro: #D4A857; --claro: #E8DFD1; --error: #A3271B;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+      background: var(--espresso); color: var(--crema);
+      font: 16px/1.55 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+    }
+    header, main, footer { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: max(20px, env(safe-area-inset-left)); }
+    h1, h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; text-wrap: balance; margin: 0; }
+    p { margin: 0; }
+
+    header { display: flex; align-items: center; gap: 12px; padding-block: 18px; }
+    header img { width: 44px; height: 44px; }
+    .marca { font: 600 17px/1 'Cinzel', Georgia, serif; letter-spacing: .12em; color: #ECCF8C; }
+    .marca small { display: block; margin-top: 7px; font: 500 9px/1 'Montserrat', sans-serif; letter-spacing: .3em; color: #B8AA96; }
+
+    main { flex: 1; display: grid; gap: 24px; padding-block: 12px 40px; }
+    h1 { font-size: clamp(38px, 10.5vw, 62px); line-height: 1.02; letter-spacing: -.01em; }
+    .entrada p { margin-top: 14px; font-size: 17px; color: var(--claro); max-width: 34em; }
+
+    .medio { position: relative; border-radius: 18px; overflow: hidden; background: #0F0C0A; }
+    .medio img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; object-position: 50% 38%; }
+    .medio iframe, .medio video { display: block; width: 100%; height: 100%; border: 0; }
+    .medio.vertical { aspect-ratio: 9 / 16; width: min(100%, 320px); margin-inline: auto; }
+    .medio.horizontal { aspect-ratio: 16 / 9; }
+    .aviso-video { margin-top: 10px; font-size: 13px; color: #B8AA96; text-align: center; }
+
+    .tarjeta { background: var(--crema); color: var(--tinta); border-radius: 22px; padding: 26px 20px; align-self: start; scroll-margin-top: 12px; }
+    .tarjeta h2 { font-size: 31px; line-height: 1.1; font-weight: 600; }
+    .tarjeta h2:focus { outline: none; }
+    .nota { margin-top: 8px; color: var(--tinta-2); }
+
+    .campo { display: block; margin-top: 18px; font-weight: 600; font-size: 15px; }
+    input[type=text], input[type=tel], input[type=email], textarea {
+      display: block; width: 100%; margin-top: 6px; padding: 13px 14px; min-height: 50px;
+      font-family: inherit; font-size: 16px; line-height: 1.4; color: var(--tinta);
+      background: var(--marfil); border: 1px solid #A8957C; border-radius: 12px;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    ::placeholder { color: #857767; opacity: 1; }
+    [aria-invalid=true] { border-color: var(--error) !important; }
+    .error { margin-top: 6px; font-size: 14px; font-weight: 500; color: var(--error); }
+    .permiso { display: flex; gap: 12px; margin-top: 20px; font-size: 14px; line-height: 1.5; color: var(--tinta-2); cursor: pointer; }
+    .permiso input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--bronce); }
+    .trampa { position: absolute; left: -9999px; }
+
+    button { font: inherit; cursor: pointer; }
+    .boton {
+      display: block; width: 100%; min-height: 54px; margin-top: 22px; padding: 14px 20px; border: 0; border-radius: 999px;
+      background: linear-gradient(135deg, #96602E, #8C5828 50%, #74461D); color: #FFFDF9; font-weight: 700; font-size: 17px;
+    }
+    .boton:hover { background: #74461D; }
+    .boton:disabled { opacity: .65; cursor: progress; }
+    .enlace { min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--bronce); font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+
+    .avance { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 14px; color: var(--tinta-2); }
+    .avance div { flex: 1; height: 5px; border-radius: 9px; background: #DDD0BD; overflow: hidden; }
+    .avance i { display: block; height: 100%; border-radius: inherit; background: var(--bronce); transition: width .3s ease; }
+    .opciones { display: grid; gap: 10px; margin-top: 20px; }
+    .opcion {
+      min-height: 54px; padding: 13px 16px; text-align: left; font-weight: 500; color: var(--tinta);
+      background: var(--marfil); border: 1px solid var(--borde); border-radius: 14px;
+    }
+    .opcion:hover { border-color: var(--bronce); }
+    .opcion[aria-pressed=true] { background: var(--espresso); border-color: var(--espresso); color: var(--crema); }
+
+    .listo svg { display: block; width: 60px; height: 60px; margin-bottom: 16px; }
+    .prueba { padding: 10px 20px; background: var(--oro); color: #14100D; font-size: 14px; font-weight: 600; text-align: center; }
+    footer { padding-block: 0 28px; font-size: 13px; line-height: 1.6; color: #B8AA96; }
+
+    @media (min-width: 860px) {
+      main { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 28px 56px; padding-block: 28px 56px; }
+      .tarjeta { grid-column: 2; grid-row: 1 / span 2; padding: 36px 34px; }
+      .tarjeta h2 { font-size: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .avance i { transition: none; } }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       CONFIGURACIÓN (LO ÚNICO QUE HAY QUE CAMBIAR)
+       registroUrl: dirección de Google Apps Script que guarda las respuestas.
+                    Vacía = modo de prueba: la página funciona pero no guarda.
+       videoUrl:    YouTube, YouTube Shorts, Vimeo o .mp4. Vacío = foto.
+       videoVertical: true si se grabó con el celular en vertical.
+  ====================================================================== -->
+  <script>
+    const LANZAMIENTO_CONFIG = {
+      registroUrl: "",
+      videoUrl: "",
+      videoVertical: true
+    };
+  </script>
+
+  <div class="prueba" id="prueba" hidden>Vista previa: lo que escribas aquí todavía no se guarda.</div>
+
+  <header>
+    <img src="../assets/logo-emblema.png" alt="" width="44" height="44" />
+    <div class="marca">GOLD MASTERY<small>LIMITLESS GOLD ASSISTANT</small></div>
+  </header>
+
+  <main>
+    <div class="entrada">
+      <h1>Algo que nunca habíamos hecho en esta comunidad</h1>
+      <p>En enero te lo contamos en vivo. Ayúdanos a prepararlo y entérate de primero.</p>
+    </div>
+
+    <section class="tarjeta" id="tarjeta" aria-label="Registro">
+      <!-- Paso 1: datos -->
+      <form id="datos" novalidate>
+        <h2 tabindex="-1">Entra a la lista</h2>
+        <p class="nota">Te toma un minuto.</p>
+
+        <label class="campo" for="nombre">Nombre</label>
+        <input type="text" id="nombre" autocomplete="name" maxlength="100" aria-describedby="nombre-error" />
+        <p class="error" id="nombre-error" hidden></p>
+
+        <label class="campo" for="whatsapp">WhatsApp</label>
+        <input type="tel" id="whatsapp" autocomplete="tel" maxlength="25" placeholder="300 123 4567" aria-describedby="whatsapp-error" />
+        <p class="error" id="whatsapp-error" hidden></p>
+
+        <label class="campo" for="correo">Correo</label>
+        <input type="email" id="correo" autocomplete="email" maxlength="150" placeholder="tucorreo@gmail.com" aria-describedby="correo-error" />
+        <p class="error" id="correo-error" hidden></p>
+
+        <!-- Campo trampa contra bots: las personas no lo ven -->
+        <div class="trampa" aria-hidden="true"><input type="text" id="sitio" tabindex="-1" autocomplete="off" /></div>
+
+        <label class="permiso" for="permiso">
+          <input type="checkbox" id="permiso" aria-describedby="permiso-error" />
+          <span>Autorizo a Limitless Gold a guardar mis datos y a escribirme por WhatsApp y correo sobre este lanzamiento.</span>
+        </label>
+        <p class="error" id="permiso-error" hidden></p>
+
+        <button class="boton" type="submit">Quiero estar en la lista</button>
+        <p class="error" id="datos-fallo" role="alert" hidden></p>
+      </form>
+
+      <!-- Paso 2: preguntas (se dibujan desde PREGUNTAS) -->
+      <div id="preguntas" hidden></div>
+
+      <!-- Paso 3: cierre -->
+      <div id="listo" class="listo" hidden>
+        <svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#8C5828"/><path d="M18 31l8.5 8.5L43 22" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2 tabindex="-1">¡Listo, ya estás en la lista!</h2>
+        <p class="nota">Gracias por ayudarnos a prepararlo. Te avisamos la fecha de la llamada por WhatsApp.</p>
+        <button class="enlace" type="button" id="otra">Registrar a otra persona</button>
+      </div>
+    </section>
+
+    <div id="medio-caja">
+      <div class="medio" id="medio">
+        <img src="../assets/juan-felipe.jpg" alt="Juan Felipe, mentor de Limitless Gold" width="800" height="1000" />
+      </div>
+      <p class="aviso-video" id="aviso-video" hidden>Resultados individuales, no garantizan ganancias. Operar tiene riesgo.</p>
+    </div>
+  </main>
+
+  <footer>Contenido educativo. Operar oro (XAU/USD) conlleva un riesgo alto y puedes perder tu capital.</footer>
+
+  <script>
+  {
+    /* Preguntas. Para cambiarlas basta con editar esta lista.
+       "clave" es el nombre de la columna en la hoja: no la cambies con registros ya guardados.
+       "detalle" abre un campo de texto al elegir esa opción. */
+    const PREGUNTAS = [
+      { clave: 'situacion', texto: '¿Cuál es tu situación hoy en la comunidad?',
+        opciones: ['Soy miembro activo', 'Fui miembro antes', 'Estoy en el grupo, pero aún no he sido miembro'] },
+      { clave: 'experiencia', texto: '¿Cuánta experiencia tienes en trading?',
+        opciones: ['Estoy empezando de cero', 'Menos de 1 año', 'Entre 1 y 3 años', 'Más de 3 años'] },
+      { clave: 'freno', texto: '¿Qué es lo que más te ha frenado hasta ahora?',
+        opciones: ['El tiempo', 'El dinero para empezar', 'El miedo a perder', 'No saber por dónde empezar', 'Otra cosa'],
+        detalle: { opcion: 'Otra cosa', etiqueta: 'Cuéntanos cuál' } },
+      { clave: 'broker', texto: '¿Operas con algún broker?',
+        opciones: ['Sí', 'Todavía no'],
+        detalle: { opcion: 'Sí', etiqueta: '¿Con cuál?' } },
+      { clave: 'llamada', texto: '¿Qué te gustaría que te contáramos en la llamada?', nota: 'Escríbelo con tus palabras. Si no se te ocurre nada, puedes enviarlo así.' }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const crear = (etiqueta, props = {}, ...hijos) => {
+      const el = Object.assign(document.createElement(etiqueta), props);
+      el.append(...hijos);
+      return el;
+    };
+    const CFG = LANZAMIENTO_CONFIG;
+    const CLAVE = 'gm-lanzamiento';
+    const nuevoId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+
+    // Solo se recuerda en el navegador que ya se registró, nunca sus datos.
+    const recordar = v => { try { v ? localStorage.setItem(CLAVE, v) : localStorage.removeItem(CLAVE); } catch {} };
+    const recordado = () => { try { return localStorage.getItem(CLAVE); } catch { return null; } };
+
+    let id = nuevoId();
+    let datos = {};
+    let respuestas = {};
+    let paso = 0;
+
+    $('prueba').hidden = Boolean(CFG.registroUrl);
+
+    /* ---------- Video ---------- */
+    if (CFG.videoUrl) {
+      const yt = CFG.videoUrl.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+      const vimeo = CFG.videoUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      const src = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0&playsinline=1`
+        : vimeo ? `https://player.vimeo.com/video/${vimeo[1]}` : null;
+      const video = src
+        ? crear('iframe', { src, title: 'Video de Juan Felipe', allow: 'fullscreen; encrypted-media; picture-in-picture', allowFullscreen: true })
+        : crear('video', { src: CFG.videoUrl, controls: true, playsInline: true, preload: 'metadata' });
+      $('medio').replaceChildren(video);
+      $('medio').classList.add(CFG.videoVertical ? 'vertical' : 'horizontal');
+      $('aviso-video').hidden = false;
+      // Con video, primero se ve el video y después el formulario
+      document.querySelector('.entrada').after($('medio-caja'));
+    }
+
+    /* ---------- Envío ---------- */
+    async function guardar(completo) {
+      if (!CFG.registroUrl) return; // modo de prueba
+      const control = new AbortController();
+      const limite = setTimeout(() => control.abort(), 25000);
+      try {
+        // Texto plano: así el navegador no exige permisos que Apps Script no da
+        const r = await fetch(CFG.registroUrl, {
+          method: 'POST', signal: control.signal,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ id, completo, ...datos, ...respuestas })
+        });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.error || 'sin confirmar');
+      } finally { clearTimeout(limite); }
+    }
+
+    async function conBoton(boton, avisoError, accion) {
+      const texto = boton.textContent;
+      boton.disabled = true; boton.textContent = 'Guardando…'; avisoError.hidden = true;
+      try { await accion(); return true; }
+      catch (e) {
+        console.error(e);
+        avisoError.textContent = 'No pudimos guardarlo. Revisa tu conexión y vuelve a intentarlo.';
+        avisoError.hidden = false;
+        return false;
+      } finally { boton.disabled = false; boton.textContent = texto; }
+    }
+
+    function mostrar(vista) {
+      for (const v of ['datos', 'preguntas', 'listo']) $(v).hidden = v !== vista;
+      $(vista).querySelector('h2').focus({ preventScroll: true });
+      if ($('tarjeta').getBoundingClientRect().top < 0 || vista !== 'datos') $('tarjeta').scrollIntoView({ block: 'start' });
+    }
+
+    /* ---------- Paso 1 ---------- */
+    // Celular de Colombia sin código: se le pone +57. Los demás, con código de país.
+    function normalizarWhatsapp(v) {
+      const n = v.replace(/[^\d+]/g, '').replace(/^00/, '+');
+      if (/^3\d{9}$/.test(n)) return '+57' + n;
+      if (/^573\d{9}$/.test(n)) return '+' + n;
+      if (/^\+57/.test(n)) return /^\+573\d{9}$/.test(n) ? n : null;
+      return /^\+[1-9]\d{7,14}$/.test(n) ? n : null;
+    }
+
+    function marcar(campo, mensaje) {
+      $(campo).setAttribute('aria-invalid', String(Boolean(mensaje)));
+      $(campo + '-error').textContent = mensaje || '';
+      $(campo + '-error').hidden = !mensaje;
+      return !mensaje;
+    }
+
+    $('datos').addEventListener('submit', async e => {
+      e.preventDefault();
+      const nombre = $('nombre').value.trim(), correo = $('correo').value.trim();
+      const whatsapp = normalizarWhatsapp($('whatsapp').value);
+      const bien = [
+        ['nombre', marcar('nombre', nombre.length < 2 && 'Escribe tu nombre.')],
+        ['whatsapp', marcar('whatsapp', !whatsapp && 'Revisa el número. Si no es de Colombia, escríbelo con el código de país, como +34.')],
+        ['correo', marcar('correo', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) && 'Revisa el correo, parece incompleto.')],
+        ['permiso', marcar('permiso', !$('permiso').checked && 'Marca la casilla para que podamos escribirte.')]
+      ];
+      const mal = bien.find(([, ok]) => !ok);
+      if (mal) return $(mal[0]).focus();
+      datos = { nombre, whatsapp, correo, permiso: true, sitio: $('sitio').value };
+      if (await conBoton($('datos').querySelector('.boton'), $('datos-fallo'), () => guardar(false))) {
+        paso = 0; pintar(); mostrar('preguntas');
+      }
+    });
+    for (const c of ['nombre', 'whatsapp', 'correo', 'permiso']) $(c).addEventListener('input', () => marcar(c, ''));
+
+    /* ---------- Paso 2 ---------- */
+    function pintar() {
+      const p = PREGUNTAS[paso], total = PREGUNTAS.length, ultima = paso === total - 1;
+      const claveDetalle = p.clave + '_detalle';
+      const barra = crear('i'); barra.style.width = (paso + 1) / total * 100 + '%';
+      const titulo = crear('h2', { textContent: p.texto, tabIndex: -1 });
+      const fallo = crear('p', { className: 'error', hidden: true });
+      fallo.setAttribute('role', 'alert');
+      const piezas = [crear('div', { className: 'avance' }, crear('span', { textContent: `${paso + 1} de ${total}` }), crear('div', {}, barra))];
+      if (paso === 0) piezas.push(crear('p', { className: 'nota', textContent: 'Ya tenemos tus datos. Ahora cuéntanos un poco de ti.', style: 'margin:0 0 14px' }));
+      piezas.push(titulo);
+      if (p.nota) piezas.push(crear('p', { className: 'nota', textContent: p.nota }));
+
+      const seguir = () => { paso++; pintar(); mostrar('preguntas'); };
+
+      if (p.opciones) {
+        const caja = crear('div', { className: 'opciones' });
+        const extra = crear('div', { hidden: true });
+        if (p.detalle) {
+          const campo = crear('input', { type: 'text', id: 'detalle', maxLength: 200, value: respuestas[claveDetalle] || '' });
+          campo.addEventListener('input', () => { respuestas[claveDetalle] = campo.value.trim(); });
+          campo.addEventListener('keydown', e => { if (e.key === 'Enter') seguir(); });
+          const boton = crear('button', { type: 'button', className: 'boton', textContent: 'Continuar' });
+          boton.addEventListener('click', seguir);
+          extra.append(crear('label', { className: 'campo', htmlFor: 'detalle', textContent: p.detalle.etiqueta }), campo, boton);
+          extra.hidden = respuestas[p.clave] !== p.detalle.opcion;
+        }
+        for (const o of p.opciones) {
+          const b = crear('button', { type: 'button', className: 'opcion', textContent: o });
+          b.setAttribute('aria-pressed', String(respuestas[p.clave] === o));
+          b.addEventListener('click', () => {
+            respuestas[p.clave] = o;
+            for (const x of caja.children) x.setAttribute('aria-pressed', String(x === b));
+            if (p.detalle && p.detalle.opcion === o) { extra.hidden = false; extra.querySelector('input').focus(); return; }
+            delete respuestas[claveDetalle];
+            seguir();
+          });
+          caja.append(b);
+        }
+        piezas.push(caja, extra);
+      } else {
+        const area = crear('textarea', { id: 'libre', maxLength: 1000, value: respuestas[p.clave] || '' });
+        area.setAttribute('aria-label', p.texto);
+        area.style.marginTop = '18px';
+        area.addEventListener('input', () => { respuestas[p.clave] = area.value.trim(); });
+        const boton = crear('button', { type: 'button', className: 'boton', textContent: ultima ? 'Enviar' : 'Continuar' });
+        boton.addEventListener('click', async () => {
+          if (!ultima) return seguir();
+          if (await conBoton(boton, fallo, () => guardar(true))) {
+            if (CFG.registroUrl) recordar('listo');
+            mostrar('listo');
+          }
+        });
+        piezas.push(area, boton, fallo);
+      }
+      if (paso > 0) {
+        const atras = crear('button', { type: 'button', className: 'enlace', textContent: 'Volver', style: 'margin-top:10px' });
+        atras.addEventListener('click', () => { paso--; pintar(); mostrar('preguntas'); });
+        piezas.push(atras);
+      }
+      $('preguntas').replaceChildren(...piezas);
+    }
+
+    /* ---------- Paso 3 ---------- */
+    $('otra').addEventListener('click', () => {
+      recordar(null);
+      id = nuevoId(); datos = {}; respuestas = {}; paso = 0;
+      $('datos').reset(); mostrar('datos');
+    });
+    if (CFG.registroUrl && recordado() === 'listo') { $('datos').hidden = true; $('listo').hidden = false; }
+  }
+  </script>
+</body>
+</html>
