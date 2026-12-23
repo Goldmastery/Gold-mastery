@@ -54,12 +54,16 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 
 ## Página de registro del lanzamiento
 
-`lanzamiento/index.html` se publica en **limitlessgoldmastery.com/lanzamiento/**. Es independiente de la página de venta y no aparece en Google. Primero pide nombre, WhatsApp, correo y autorización; después hace cinco preguntas cortas.
+`lanzamiento/index.html` se publica en **limitlessgoldmastery.com/lanzamiento/**. Es de la comunidad **Limitless Gold**, independiente de la página de venta de Gold Mastery, y no aparece en Google. Cada persona escribe su nombre y lo ve grabado en un lingote en 3D; después deja WhatsApp, correo y autorización, y responde cinco preguntas cortas.
+
+- `lingote.js` dibuja el lingote. Usa three.js 0.170.0 (licencia MIT), guardado en `three.module.min.js`.
+- `lingote.webp` es la foto que se ve si el celular no puede con el 3D, y `vista.jpg` la imagen al compartir el enlace.
+- La tipografía es Geist.
 
 En `LANZAMIENTO_CONFIG`, dentro del archivo:
 
 - `registroUrl`: dirección de Google Apps Script donde se guardan los registros. Los pasos están al principio de `scripts/registro-lanzamiento.gs`. Mientras esté vacía, la página muestra un aviso de vista previa y **no guarda nada**.
-- `videoUrl`: video de Juan Felipe. Mientras esté vacío se muestra su foto.
+- `videoUrl`: video de Juan Felipe. Mientras esté vacío no aparece el botón para verlo.
 
 Los registros viven solo en la hoja privada de Google. Este repositorio es público: **nunca subas aquí datos de personas**.
 
