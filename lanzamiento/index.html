@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Lista del lanzamiento · Limitless Gold</title>
+  <meta name="description" content="En enero hacemos algo por primera vez. Graba tu nombre y entérate de primero." />
+  <!-- Página solo para el grupo: no debe aparecer en Google -->
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#080706" />
+  <link rel="icon" type="image/png" href="icono.png" />
+  <link rel="apple-touch-icon" href="icono.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Limitless Gold · Algo que nunca habíamos hecho" />
+  <meta property="og:description" content="Graba tu nombre y entérate de primero." />
+  <meta property="og:image" content="https://limitlessgoldmastery.com/lanzamiento/vista.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet" />
+  <link rel="modulepreload" href="three.module.min.js" />
+
+  <style>
+    :root { --negro: #080706; --hueso: #F3EFE8; --gris: #A39C92; --linea: #2E2A26; --error: #FF9C8A; --alto: 100svh; color-scheme: dark; }
+    * { box-sizing: border-box; min-width: 0; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; height: 100%; }
+    /* Cuadrícula sutil de fondo: --celda es el tamaño y --trama la intensidad */
+    html { background: var(--negro); }
+    body { --celda: 48px; --trama: rgb(255 246 230 / .06);
+      background: linear-gradient(var(--trama) 1px, transparent 1px) center top / var(--celda) var(--celda), linear-gradient(90deg, var(--trama) 1px, transparent 1px) center top / var(--celda) var(--celda), var(--negro); color: var(--hueso); font: 400 17px/1.5 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, p { margin: 0; }
+    h1, h2 { font-weight: 800; letter-spacing: -.05em; text-wrap: balance; }
+    h1 { font-size: clamp(34px, 11.2vw, 84px); line-height: .98; }
+    h2 { font-size: clamp(30px, 8vw, 52px); line-height: 1.04; }
+    h2:focus { outline: none; }
+    p { color: var(--gris); text-wrap: pretty; }
+
+    #lienzo { position: absolute; top: 0; left: 0; max-width: 100%; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+    #lienzo.lista { opacity: 1; }
+    #respaldo { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: lighten; }
+
+    /* Una sola pantalla: arriba el lingote, abajo lo que toca hacer */
+    #app { position: relative; min-height: var(--alto); display: flex; flex-direction: column; padding: 0 max(22px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px 0; }
+    header img { display: block; width: 176px; height: auto; }
+    header span { font-size: 14px; color: var(--gris); font-variant-numeric: tabular-nums; }
+    #zona { flex: 1 1 0; min-height: 150px; }
+    .paso > * + * { margin-top: 14px; }
+    .paso { animation: entrar .6s cubic-bezier(.2,.7,.2,1); }
+    @keyframes entrar { from { opacity: 0; transform: translateY(14px); } }
+
+    #quien input { margin-top: 18px; }
+    label.campo { display: block; font-size: 14px; color: var(--gris); }
+    input[type=text], input[type=tel], input[type=email], textarea {
+      display: block; width: 100%; margin: 0; padding: 8px 0 12px; border: 0; border-bottom: 1px solid #6B645B; border-radius: 0; background: none;
+      color: var(--hueso); font: 500 21px/1.3 Geist, system-ui, sans-serif; caret-color: #E9B44C;
+    }
+    #nombre { font-size: 26px; font-weight: 600; letter-spacing: -.03em; }
+    textarea { min-height: 92px; resize: none; font-size: 19px; font-weight: 400; }
+    input:focus, textarea:focus { outline: none; border-bottom-color: var(--hueso); box-shadow: 0 1px 0 var(--hueso); }
+    ::placeholder { color: #6F675E; opacity: 1; }
+    [aria-invalid=true] { border-bottom-color: var(--error) !important; }
+    .error { font-size: 15px; color: var(--error); }
+    .campo + input + .error, .error { margin-top: 8px !important; }
+    .permiso { display: flex; gap: 14px; font-size: 14px; line-height: 1.45; color: var(--gris); cursor: pointer; }
+    .permiso input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--hueso); }
+    .trampa { position: absolute; left: -9999px; }
+
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+    .boton { display: block; width: 100%; min-height: 58px; margin-top: 22px !important; padding: 0 28px; border-radius: 6px; background: var(--hueso); color: #0B0A08; font-weight: 700; font-size: 17px; letter-spacing: -.01em; transition: background .2s; }
+    .boton:hover { background: #fff; }
+    .boton:disabled { opacity: .6; cursor: progress; }
+    .enlace { min-height: 44px; color: var(--gris); font-size: 15px; }
+    .enlace:hover { color: var(--hueso); }
+    :focus-visible { outline: 2px solid var(--hueso); outline-offset: 4px; }
+
+    .opciones { border-top: 1px solid var(--linea); }
+    .opcion { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 54px; padding: 10px 0; border-bottom: 1px solid var(--linea); text-align: left; font-size: 18px; line-height: 1.25; transition: padding .25s ease, border-color .25s; }
+    .opcion::after { content: ""; flex: none; width: 9px; height: 9px; border-top: 1.5px solid #8A8279; border-right: 1.5px solid #8A8279; transform: rotate(45deg); margin-right: 4px; }
+    @media (hover: hover) { .opcion:hover { padding-left: 10px; border-color: #8A8279; } }
+    .opcion[aria-pressed=true] { border-color: var(--hueso); font-weight: 600; }
+    .opcion:focus-visible { outline-offset: -2px; }
+
+    /* Video incrustado en la pantalla final (16:9) */
+    .video h3 { margin: 0 0 12px; font-size: 20px; line-height: 1.15; font-weight: 700; letter-spacing: -.03em; }
+    .marco { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px #3A352F; }
+    .marco > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video p { margin-top: 10px; font-size: 13px; line-height: 1.45; color: #8A8279; }
+    .prueba { font-size: 13px; }
+    .riesgo { font-size: 13px; line-height: 1.45; color: #8A8279; margin-top: 18px !important; }
+
+    @media (min-width: 900px) {
+      body { --celda: 72px; }
+      #app { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 6fr); column-gap: 4vw; padding: 0 5vw 6vh; }
+      h1 { font-size: min(5.1vw, 84px); }
+      header { grid-column: 1 / -1; padding-top: 30px; }
+      header img { width: 270px; }
+      #zona { grid-area: 2 / 2; min-height: 460px; margin-right: -2vw; }
+      #pasos { grid-area: 2 / 1; align-self: center; max-width: 640px; width: 100%; }
+      .paso > * + * { margin-top: 20px; }
+      .boton { width: auto; min-width: 240px; }
+      p { font-size: 19px; } .riesgo { font-size: 13px; }
+    }
+    @media (max-height: 700px) and (max-width: 899px) { h2 { font-size: 27px; } .opcion { min-height: 48px; font-size: 17px; } .paso > * + * { margin-top: 10px; } }
+    @media (prefers-reduced-motion: reduce) { .paso { animation: none; } #lienzo, .opcion { transition: none; } }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       CONFIGURACIÓN (LO ÚNICO QUE HAY QUE CAMBIAR)
+       registroUrl: dirección de Google Apps Script que guarda las respuestas.
+                    Vacía = modo de prueba: la página funciona pero no guarda.
+       videoUrl:    video de la pantalla final, horizontal (16:9). Enlace de inserción ("embed") de Panda,
+                    YouTube o Vimeo, o un archivo .mp4. Vacío = sin video.
+  ====================================================================== -->
+  <script>
+    const LANZAMIENTO_CONFIG = {
+      registroUrl: "",
+      videoUrl: "https://player-vz-7493f668-53b.tv.pandavideo.com/embed/?v=a50b92d1-4164-43b6-9ce0-ebb54fa160bc"
+    };
+  </script>
+
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+
+  <div id="app">
+    <header>
+      <img src="logo.webp" alt="Limitless Gold" width="1480" height="299" />
+      <span id="avance" aria-live="polite"></span>
+    </header>
+    <div id="zona"></div>
+
+    <main id="pasos">
+      <section class="paso" id="inicio">
+        <h1>Algo que nunca habíamos hecho.</h1>
+        <p>En enero te lo contamos en vivo. Graba tu nombre y entérate de primero.</p>
+        <button class="boton" type="button" id="empezar">Grabar mi nombre</button>
+        <p class="riesgo">Contenido educativo. Operar oro (XAU/USD) conlleva un riesgo alto y puedes perder tu capital.</p>
+      </section>
+
+      <form class="paso" id="quien" novalidate hidden>
+        <h2 tabindex="-1"><label for="nombre">¿Cómo te llamas?</label></h2>
+        <input type="text" id="nombre" autocomplete="given-name" autocapitalize="words" maxlength="40" placeholder="Tu nombre" enterkeyhint="next" aria-describedby="nombre-error" />
+        <p class="error" id="nombre-error" hidden></p>
+        <button class="boton" type="submit">Continuar</button>
+      </form>
+
+      <form class="paso" id="datos" novalidate hidden>
+        <h2 tabindex="-1">¿A dónde te avisamos?</h2>
+        <div>
+          <label class="campo" for="whatsapp">WhatsApp</label>
+          <input type="tel" id="whatsapp" autocomplete="tel" maxlength="25" placeholder="300 123 4567" aria-describedby="whatsapp-error" />
+          <p class="error" id="whatsapp-error" hidden></p>
+        </div>
+        <div>
+          <label class="campo" for="correo">Correo</label>
+          <input type="email" id="correo" autocomplete="email" maxlength="150" placeholder="nombre@correo.com" aria-describedby="correo-error" />
+          <p class="error" id="correo-error" hidden></p>
+        </div>
+        <!-- Campo trampa contra bots: las personas no lo ven -->
+        <div class="trampa" aria-hidden="true"><input type="text" id="sitio" tabindex="-1" autocomplete="off" /></div>
+        <label class="permiso" for="permiso">
+          <input type="checkbox" id="permiso" aria-describedby="permiso-error" />
+          <span>Autorizo a Limitless Gold a guardar mis datos y a escribirme por WhatsApp y correo sobre este lanzamiento.</span>
+        </label>
+        <p class="error" id="permiso-error" hidden></p>
+        <button class="boton" type="submit">Quiero estar en la lista</button>
+        <p class="error" id="datos-fallo" role="alert" hidden></p>
+      </form>
+
+      <section class="paso" id="preguntas" hidden></section>
+
+      <section class="paso" id="listo" hidden>
+        <h2 tabindex="-1" id="listo-titulo">Ya estás en la lista.</h2>
+        <p>Te escribimos por WhatsApp con la fecha de la llamada.</p>
+        <div class="video" id="video" hidden>
+          <h3>Mira lo que recibes</h3>
+          <div class="marco" id="marco"></div>
+          <p>Resultados individuales, no garantizan ganancias. Operar tiene riesgo.</p>
+        </div>
+        <button class="enlace" type="button" id="otra">Registrar a otra persona</button>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    /* Preguntas. Para cambiarlas basta con editar esta lista.
+       "clave" es el nombre de la columna en la hoja: no la cambies con registros ya guardados.
+       "detalle" abre un campo de texto al elegir esa opción. */
+    const PREGUNTAS = [
+      { clave: 'situacion', texto: '¿Cuál es tu situación hoy en la comunidad?',
+        opciones: ['Soy miembro activo', 'Fui miembro antes', 'Estoy en el grupo, pero aún no he sido miembro'] },
+      { clave: 'experiencia', texto: '¿Cuánta experiencia tienes en trading?',
+        opciones: ['Estoy empezando de cero', 'Menos de 1 año', 'Entre 1 y 3 años', 'Más de 3 años'] },
+      { clave: 'freno', texto: '¿Qué es lo que más te ha frenado hasta ahora?',
+        opciones: ['El tiempo', 'El dinero para empezar', 'El miedo a perder', 'No saber por dónde empezar', 'Otra cosa'],
+        detalle: { opcion: 'Otra cosa', etiqueta: 'Cuéntanos cuál' } },
+      { clave: 'broker', texto: '¿Operas con algún broker?',
+        opciones: ['Sí', 'Todavía no'],
+        detalle: { opcion: 'Sí', etiqueta: '¿Con cuál?' } },
+      { clave: 'llamada', texto: '¿Qué te gustaría que te contáramos en la llamada?', nota: 'Con tus palabras. Si no se te ocurre nada, puedes enviarlo así.' }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const crear = (etiqueta, props = {}, ...hijos) => {
+      const el = Object.assign(document.createElement(etiqueta), props);
+      el.append(...hijos);
+      return el;
+    };
+    const CFG = LANZAMIENTO_CONFIG;
+    const CLAVE = 'gm-lanzamiento';
+    const nuevoId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+
+    // Solo se recuerda en el navegador que ya se registró, nunca sus datos.
+    const recordar = v => { try { v ? localStorage.setItem(CLAVE, v) : localStorage.removeItem(CLAVE); } catch {} };
+    const recordado = () => { try { return localStorage.getItem(CLAVE); } catch { return null; } };
+
+    let id = nuevoId();
+    let datos = {};
+    let respuestas = {};
+    let paso = 0;
+
+    /* ---------- Lingote ----------
+       Si el celular no puede con el 3D, se muestra una foto del lingote y todo lo demás funciona igual. */
+    let lingote = null, grabado = 'Tu nombre', luz = 0;
+    import('./lingote.js')
+      .then(m => m.crearLingote({ lienzo: $('lienzo'), zona: $('zona'), logoUrl: 'logo.webp' }))
+      .then(l => { lingote = l; l.grabar(grabado); l.luz(luz); $('lienzo').classList.add('lista'); })
+      .catch(e => { console.warn(e); $('zona').append(crear('img', { id: 'respaldo', src: 'lingote.webp', alt: '' })); });
+    let espera;
+    const grabar = nombre => {
+      grabado = nombre || 'Tu nombre';
+      clearTimeout(espera);
+      espera = setTimeout(() => lingote && lingote.grabar(grabado), 60);
+    };
+    // Cada respuesta enciende un poco más la luz sobre el lingote
+    const iluminar = v => { luz = v; if (lingote) lingote.luz(v); };
+
+    // Con el teclado abierto la pantalla se encoge y el lingote sigue a la vista
+    if (window.visualViewport) {
+      const ajustar = () => document.documentElement.style.setProperty('--alto', visualViewport.height + 'px');
+      visualViewport.addEventListener('resize', ajustar); ajustar();
+    }
+
+    /* ---------- Video ---------- */
+    // Se carga al llegar a la pantalla final, para no gastar datos antes
+    function ponerVideo() {
+      if (!CFG.videoUrl || $('marco').firstChild) return;
+      $('marco').append(/\.(mp4|webm)$/.test(CFG.videoUrl)
+        ? crear('video', { src: CFG.videoUrl, controls: true, playsInline: true, preload: 'metadata' })
+        : crear('iframe', { src: CFG.videoUrl, title: 'Video: mira lo que recibes en Limitless Gold', allow: 'autoplay; fullscreen; encrypted-media; picture-in-picture', allowFullscreen: true }));
+      $('video').hidden = false;
+    }
+
+    /* ---------- Envío ---------- */
+    async function guardar(completo) {
+      if (!CFG.registroUrl) return; // modo de prueba
+      const control = new AbortController();
+      const limite = setTimeout(() => control.abort(), 25000);
+      try {
+        // Texto plano: así el navegador no exige permisos que Apps Script no da
+        const r = await fetch(CFG.registroUrl, {
+          method: 'POST', signal: control.signal,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ id, completo, ...datos, ...respuestas })
+        });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.error || 'sin confirmar');
+      } finally { clearTimeout(limite); }
+    }
+
+    async function conBoton(boton, avisoError, accion) {
+      const texto = boton.textContent;
+      boton.disabled = true; boton.textContent = 'Guardando…'; avisoError.hidden = true;
+      try { await accion(); return true; }
+      catch (e) {
+        console.error(e);
+        avisoError.textContent = 'No pudimos guardarlo. Revisa tu conexión y vuelve a intentarlo.';
+        avisoError.hidden = false;
+        return false;
+      } finally { boton.disabled = false; boton.textContent = texto; }
+    }
+
+    const VISTAS = ['inicio', 'quien', 'datos', 'preguntas', 'listo'];
+    const aviso = CFG.registroUrl ? '' : 'Aún no guarda';
+    function mostrar(vista, foco = true) {
+      for (const v of VISTAS) $(v).hidden = v !== vista;
+      const total = PREGUNTAS.length + 2;
+      const n = { quien: 1, datos: 2, preguntas: 3 + paso }[vista];
+      $('avance').textContent = [n && `${n} de ${total}`, aviso].filter(Boolean).join(' · ');
+      iluminar(vista === 'listo' ? 1 : n ? n / (total + 1) : 0);
+      if (vista === 'listo') ponerVideo();
+      scrollTo(0, 0);
+      if (foco) ($(vista).querySelector('input:not([tabindex]), textarea') || $(vista).querySelector('h2, h1')).focus({ preventScroll: true });
+      if (lingote) lingote.encuadrar();
+    }
+
+    $('empezar').addEventListener('click', () => mostrar('quien'));
+
+    /* ---------- Nombre y datos ---------- */
+    // Celular de Colombia sin código: se le pone +57. Los demás, con código de país.
+    function normalizarWhatsapp(v) {
+      const n = v.replace(/[^\d+]/g, '').replace(/^00/, '+');
+      if (/^3\d{9}$/.test(n)) return '+57' + n;
+      if (/^573\d{9}$/.test(n)) return '+' + n;
+      if (/^\+57/.test(n)) return /^\+573\d{9}$/.test(n) ? n : null;
+      return /^\+[1-9]\d{7,14}$/.test(n) ? n : null;
+    }
+
+    function marcar(campo, mensaje) {
+      $(campo).setAttribute('aria-invalid', String(Boolean(mensaje)));
+      $(campo + '-error').textContent = mensaje || '';
+      $(campo + '-error').hidden = !mensaje;
+      return !mensaje;
+    }
+
+    let nombre = '';
+    $('nombre').addEventListener('input', () => grabar($('nombre').value.trim()));
+    $('quien').addEventListener('submit', e => {
+      e.preventDefault();
+      nombre = $('nombre').value.trim().replace(/\s+/g, ' ');
+      if (!marcar('nombre', nombre.length < 2 && 'Escribe tu nombre.')) return $('nombre').focus();
+      grabar(nombre);
+      mostrar('datos');
+      if (lingote) lingote.girar();
+    });
+
+    $('datos').addEventListener('submit', async e => {
+      e.preventDefault();
+      const correo = $('correo').value.trim(), whatsapp = normalizarWhatsapp($('whatsapp').value);
+      const bien = [
+        ['whatsapp', marcar('whatsapp', !whatsapp && 'Revisa el número. Si no es de Colombia, escríbelo con el código de país, como +34.')],
+        ['correo', marcar('correo', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) && 'Revisa el correo, parece incompleto.')],
+        ['permiso', marcar('permiso', !$('permiso').checked && 'Marca la casilla para que podamos escribirte.')]
+      ];
+      const mal = bien.find(([, ok]) => !ok);
+      if (mal) return $(mal[0]).focus();
+      datos = { nombre, whatsapp, correo, permiso: true, sitio: $('sitio').value };
+      if (await conBoton($('datos').querySelector('.boton'), $('datos-fallo'), () => guardar(false))) {
+        paso = 0; pintar(); mostrar('preguntas');
+      }
+    });
+    for (const c of ['nombre', 'whatsapp', 'correo', 'permiso']) $(c).addEventListener('input', () => marcar(c, ''));
+
+    /* ---------- Preguntas ---------- */
+    function pintar() {
+      const p = PREGUNTAS[paso], ultima = paso === PREGUNTAS.length - 1;
+      const claveDetalle = p.clave + '_detalle';
+      const titulo = crear('h2', { textContent: p.texto, tabIndex: -1 });
+      const fallo = crear('p', { className: 'error', hidden: true });
+      fallo.setAttribute('role', 'alert');
+      const piezas = [titulo];
+      if (p.nota) piezas.push(crear('p', { textContent: p.nota }));
+
+      const seguir = () => { paso++; pintar(); mostrar('preguntas'); };
+
+      if (p.opciones) {
+        const caja = crear('div', { className: 'opciones' });
+        const extra = crear('div', { hidden: true });
+        if (p.detalle) {
+          const campo = crear('input', { type: 'text', id: 'detalle', maxLength: 200, value: respuestas[claveDetalle] || '' });
+          campo.addEventListener('input', () => { respuestas[claveDetalle] = campo.value.trim(); });
+          campo.addEventListener('keydown', e => { if (e.key === 'Enter') seguir(); });
+          const boton = crear('button', { type: 'button', className: 'boton', textContent: 'Continuar' });
+          boton.addEventListener('click', seguir);
+          extra.append(crear('label', { className: 'campo', htmlFor: 'detalle', textContent: p.detalle.etiqueta }), campo, boton);
+          extra.hidden = respuestas[p.clave] !== p.detalle.opcion;
+        }
+        for (const o of p.opciones) {
+          const b = crear('button', { type: 'button', className: 'opcion', textContent: o });
+          b.setAttribute('aria-pressed', String(respuestas[p.clave] === o));
+          b.addEventListener('click', () => {
+            respuestas[p.clave] = o;
+            for (const x of caja.children) x.setAttribute('aria-pressed', String(x === b));
+            if (p.detalle && p.detalle.opcion === o) { extra.hidden = false; extra.querySelector('input').focus(); return; }
+            delete respuestas[claveDetalle];
+            seguir();
+          });
+          caja.append(b);
+        }
+        piezas.push(caja, extra);
+      } else {
+        const area = crear('textarea', { id: 'libre', maxLength: 1000, value: respuestas[p.clave] || '' });
+        area.setAttribute('aria-label', p.texto);
+        area.addEventListener('input', () => { respuestas[p.clave] = area.value.trim(); });
+        const boton = crear('button', { type: 'button', className: 'boton', textContent: ultima ? 'Enviar' : 'Continuar' });
+        boton.addEventListener('click', async () => {
+          if (!ultima) return seguir();
+          if (await conBoton(boton, fallo, () => guardar(true))) {
+            if (CFG.registroUrl) recordar('listo');
+            $('listo-titulo').textContent = `${nombre.split(' ')[0]}, ya estás en la lista.`;
+            mostrar('listo');
+            if (lingote) lingote.girar();
+          }
+        });
+        piezas.push(area, boton, fallo);
+      }
+      if (paso > 0) {
+        const atras = crear('button', { type: 'button', className: 'enlace', textContent: 'Volver' });
+        atras.addEventListener('click', () => { paso--; pintar(); mostrar('preguntas'); });
+        piezas.push(atras);
+      }
+      $('preguntas').replaceChildren(...piezas);
+    }
+
+    /* ---------- Cierre ---------- */
+    $('otra').addEventListener('click', () => {
+      recordar(null);
+      id = nuevoId(); datos = {}; respuestas = {}; paso = 0;
+      nombre = ''; $('quien').reset(); $('datos').reset(); grabar(''); $('listo-titulo').textContent = 'Ya estás en la lista.';
+      mostrar('quien');
+    });
+    mostrar(CFG.registroUrl && recordado() === 'listo' ? 'listo' : 'inicio', false);
+  </script>
+</body>
+</html>

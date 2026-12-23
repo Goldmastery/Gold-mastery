@@ -7,6 +7,8 @@ Página de venta de **GOLD MASTERY**, la mentoría privada de trading en oro (XA
 | Archivo | Qué es |
 | --- | --- |
 | `index.html` | La página completa: HTML, estilos (Tailwind) y JavaScript en un solo archivo. |
+| `lanzamiento/index.html` | Página de registro del lanzamiento para el grupo (ver abajo). |
+| `scripts/registro-lanzamiento.gs` | Código que se pega en Google Apps Script para guardar los registros en una hoja. |
 | `data/reviews.json` | Reseñas reales de Whop que muestra la página. Se actualiza solo cada día. |
 | `scripts/fetch-reviews.mjs` | Script que descarga las reseñas de Whop. |
 | `.github/workflows/reviews.yml` | Tarea diaria de GitHub que ejecuta el script y guarda los cambios. |
@@ -49,6 +51,22 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 - Se puede lanzar a mano en GitHub: pestaña **Actions** → *Actualizar reseñas de Whop* → **Run workflow**.
 - Si Whop pide clave, se crea una API key en Whop y se guarda en GitHub como secreto `WHOP_API_KEY` (Settings → Secrets and variables → Actions). La clave nunca llega al navegador.
 - Si el archivo no se puede cargar (por ejemplo, al abrir `index.html` sin servidor), la página muestra unas reseñas de respaldo que están en `index.html`.
+
+## Página de registro del lanzamiento
+
+`lanzamiento/index.html` se publica en **limitlessgoldmastery.com/lanzamiento/**. Es de la comunidad **Limitless Gold**, independiente de la página de venta de Gold Mastery, y no aparece en Google. Cada persona escribe su nombre y lo ve grabado en un lingote en 3D; después deja WhatsApp, correo y autorización, y responde cinco preguntas cortas.
+
+- `lingote.js` dibuja el lingote. Usa three.js 0.170.0 (licencia MIT), guardado en `three.module.min.js`.
+- `lingote.webp` es la foto que se ve si el celular no puede con el 3D, y `vista.jpg` la imagen al compartir el enlace.
+- `logo.webp` es el logo de Limitless Gold sobre fondo transparente; se usa en la cabecera y para el grabado. `icono.png` es el de la pestaña.
+- La tipografía es Geist.
+
+En `LANZAMIENTO_CONFIG`, dentro del archivo:
+
+- `registroUrl`: dirección de Google Apps Script donde se guardan los registros. Los pasos están al principio de `scripts/registro-lanzamiento.gs`. Mientras esté vacía, la página muestra un aviso de vista previa y **no guarda nada**.
+- `videoUrl`: video de Juanfe, alojado en Panda Video. Se ve en la pantalla final, después de las preguntas, y solo se carga al llegar ahí. Para cambiarlo, pega el enlace de inserción del nuevo.
+
+Los registros viven solo en la hoja privada de Google. Este repositorio es público: **nunca subas aquí datos de personas**.
 
 ## Secciones de la página
 
