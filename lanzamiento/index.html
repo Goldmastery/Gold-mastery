@@ -88,6 +88,24 @@
     .marco { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px #3A352F; }
     .marco > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .video p { margin-top: 10px; font-size: 13px; line-height: 1.45; color: #8A8279; }
+    /* Historial: las páginas del PDF en un carrusel; al tocarlas se abren en grande */
+    .historial #zona, .historial #lienzo { display: none; }
+    .historial #pasos { margin-top: 34px; }
+    #carril { display: flex; gap: 14px; margin-inline: -22px; padding: 4px 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 22px; scrollbar-width: none; }
+    #carril::-webkit-scrollbar { display: none; }
+    .hoja { flex: none; width: min(76vw, 400px); aspect-ratio: 1240 / 1754; scroll-snap-align: start; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #3A352F; }
+    .hoja img, #hojas img { display: block; width: 100%; height: auto; }
+    .mandos { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; color: var(--gris); font-variant-numeric: tabular-nums; }
+    .mandos div { display: flex; gap: 10px; }
+    .flecha { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #6B645B; display: grid; place-items: center; }
+    .flecha::before { content: ""; width: 10px; height: 10px; border-top: 2px solid; border-right: 2px solid; transform: translateX(-2px) rotate(45deg); }
+    #previa::before { transform: translateX(2px) rotate(-135deg); }
+    .flecha:disabled { opacity: .35; cursor: default; }
+    #lector { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: #1B1815; color: var(--hueso); }
+    #lector[open] { display: block; overflow: auto; }
+    #lector .barra { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 6px 22px; background: #1B1815; font-weight: 600; }
+    #hojas { display: grid; gap: 14px; max-width: 900px; margin: 0 auto; padding-bottom: 40px; }
+
     .prueba { font-size: 13px; }
     .riesgo { font-size: 13px; line-height: 1.45; color: #8A8279; margin-top: 18px !important; }
 
@@ -101,6 +119,10 @@
       #pasos { grid-area: 2 / 1; align-self: center; max-width: 640px; width: 100%; }
       .paso > * + * { margin-top: 20px; }
       .boton { width: auto; min-width: 240px; }
+      .historial #app { display: block; } .historial #pasos { max-width: none; }
+      .historial h2, .historial #resultados > p { max-width: 760px; }
+      #carril { margin-inline: -5vw; padding-inline: 5vw; scroll-padding-inline: 5vw; gap: 20px; }
+      .hoja { width: min(27vw, 400px); }
       p { font-size: 19px; } .riesgo { font-size: 13px; }
     }
     @media (max-height: 700px) and (max-width: 899px) { h2 { font-size: 27px; } .opcion { min-height: 48px; font-size: 17px; } .paso > * + * { margin-top: 10px; } }
@@ -179,10 +201,28 @@
           <div class="marco" id="marco"></div>
           <p>Resultados individuales, no garantizan ganancias. Operar tiene riesgo.</p>
         </div>
-        <button class="enlace" type="button" id="otra">Registrar a otra persona</button>
+        <button class="boton" type="button" id="ver-resultados">Ver nuestros resultados</button>
+      </section>
+
+      <section class="paso" id="resultados" hidden>
+        <h2 tabindex="-1">Los resultados hablan por nosotros.</h2>
+        <p>375 señales con resultado entre abril y diciembre de 2026. 7 de cada 10 llegaron al menos a TP1. Aquí están una por una, también las que terminaron en pérdida.</p>
+        <div id="carril" role="group" aria-label="Historial de trading XAUUSD"></div>
+        <div class="mandos">
+          <span id="hoja-n" aria-live="polite">Página 1 de 9</span>
+          <div><button class="flecha" type="button" id="previa" aria-label="Página anterior"></button><button class="flecha" type="button" id="proxima" aria-label="Página siguiente"></button></div>
+        </div>
+        <button class="boton" type="button" id="abrir-lector">Leer el historial completo</button>
+        <p class="riesgo">El resultado de cada persona depende de su entrada, su cierre y su gestión del riesgo. Los resultados pasados no garantizan resultados futuros.</p>
+        <div class="mandos"><button class="enlace" type="button" id="al-video">Volver al video</button><button class="enlace" type="button" id="otra">Registrar a otra persona</button></div>
       </section>
     </main>
   </div>
+
+  <dialog id="lector" aria-label="Historial de trading completo">
+    <div class="barra"><span>Historial de trading</span><button class="enlace" type="button" id="cerrar-lector">Cerrar</button></div>
+    <div id="hojas"></div>
+  </dialog>
 
   <script type="module">
     /* Preguntas. Para cambiarlas basta con editar esta lista.
@@ -282,15 +322,18 @@
       } finally { boton.disabled = false; boton.textContent = texto; }
     }
 
-    const VISTAS = ['inicio', 'quien', 'datos', 'preguntas', 'listo'];
+    const VISTAS = ['inicio', 'quien', 'datos', 'preguntas', 'listo', 'resultados'];
     const aviso = CFG.registroUrl ? '' : 'Aún no guarda';
     function mostrar(vista, foco = true) {
       for (const v of VISTAS) $(v).hidden = v !== vista;
       const total = PREGUNTAS.length + 2;
       const n = { quien: 1, datos: 2, preguntas: 3 + paso }[vista];
       $('avance').textContent = [n && `${n} de ${total}`, aviso].filter(Boolean).join(' · ');
-      iluminar(vista === 'listo' ? 1 : n ? n / (total + 1) : 0);
-      if (vista === 'listo') ponerVideo();
+      iluminar(vista === 'listo' || vista === 'resultados' ? 1 : n ? n / (total + 1) : 0);
+      if (vista === 'listo') ponerVideo(); else $('marco').replaceChildren(); // al salir, el video se detiene
+      document.body.classList.toggle('historial', vista === 'resultados');
+      if (vista === 'resultados') ponerHistorial();
+      if (lingote) lingote.pausar(vista === 'resultados');
       scrollTo(0, 0);
       if (foco) ($(vista).querySelector('input:not([tabindex]), textarea') || $(vista).querySelector('h2, h1')).focus({ preventScroll: true });
       if (lingote) lingote.encuadrar();
@@ -403,6 +446,40 @@
       }
       $('preguntas').replaceChildren(...piezas);
     }
+
+    /* ---------- Historial (páginas del PDF) ---------- */
+    const HOJAS = 9;
+    const hoja = n => crear('img', { alt: `Historial de trading, página ${n} de ${HOJAS}`, width: 1240, height: 1754, loading: 'lazy', src: `historial/pagina-${n}.webp` });
+    let hojaActual = 1;
+    function ponerHistorial() {
+      if ($('carril').firstChild) return;
+      for (let n = 1; n <= HOJAS; n++) {
+        const b = crear('button', { type: 'button', className: 'hoja' }, hoja(n));
+        b.addEventListener('click', () => leer(n));
+        $('carril').append(b);
+      }
+      contar();
+    }
+    function contar() {
+      const c = $('carril'), paso = c.children[1].offsetLeft - c.children[0].offsetLeft;
+      const fin = c.scrollLeft + c.clientWidth >= c.scrollWidth - 4;
+      hojaActual = Math.min(HOJAS, Math.round(c.scrollLeft / paso) + 1);
+      $('hoja-n').textContent = `Página ${fin ? HOJAS : hojaActual} de ${HOJAS}`;
+      $('previa').disabled = c.scrollLeft < 4; $('proxima').disabled = fin;
+    }
+    const mover = d => $('carril').scrollBy({ left: d * ($('carril').children[1].offsetLeft - $('carril').children[0].offsetLeft), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    function leer(n) {
+      if (!$('hojas').firstChild) for (let k = 1; k <= HOJAS; k++) $('hojas').append(hoja(k));
+      $('lector').showModal();
+      $('lector').scrollTop = n > 1 ? $('hojas').children[n - 1].offsetTop - 60 : 0;
+    }
+    $('carril').addEventListener('scroll', contar, { passive: true });
+    $('previa').addEventListener('click', () => mover(-1));
+    $('proxima').addEventListener('click', () => mover(1));
+    $('abrir-lector').addEventListener('click', () => leer(1));
+    $('cerrar-lector').addEventListener('click', () => $('lector').close());
+    $('ver-resultados').addEventListener('click', () => mostrar('resultados'));
+    $('al-video').addEventListener('click', () => mostrar('listo'));
 
     /* ---------- Cierre ---------- */
     $('otra').addEventListener('click', () => {

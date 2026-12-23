@@ -1,5 +1,5 @@
 /* Lingote de oro en 3D con el nombre grabado.
-   crearLingote({ lienzo, zona, logoUrl }) devuelve { grabar(nombre), luz(0..1), girar() }.
+   crearLingote({ lienzo, zona, logoUrl }) devuelve { grabar(nombre), luz(0..1), girar(), pausar(si) }.
    "zona" es el hueco de la página donde se coloca el lingote; el lienzo ocupa toda la pantalla. */
 import * as T from './three.module.min.js';
 
@@ -193,6 +193,7 @@ export async function crearLingote({ lienzo, zona, logoUrl }) {
     },
     luz(v) { luzMeta = 0.45 + v * 0.75; pintar(); },
     girar() { if (!quieto) vueltaMeta += Math.PI * 2; },
-    encuadrar() { encuadrar(); pintar(); }
+    encuadrar() { encuadrar(); pintar(); },
+    pausar(si) { if (!quieto) renderer.setAnimationLoop(si ? null : dibujar); } // sin gastar batería cuando no se ve
   };
 }
