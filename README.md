@@ -64,7 +64,7 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 En `LANZAMIENTO_CONFIG`, dentro del archivo:
 
 - `registroUrl`: dirección de Google Apps Script donde se guardan los registros. Los pasos están al principio de `scripts/registro-lanzamiento.gs`. Mientras esté vacía, la página muestra un aviso de vista previa y **no guarda nada**.
-- `videoUrl`: video de Juanfe, vertical y de unos 35 segundos. Lo mejor es un `.mp4` liviano en la carpeta `lanzamiento/`. Aparece en la pantalla final, después de las preguntas: corre en silencio y al tocarlo se abre con sonido. Vacío = no aparece.
+- `videoUrl`: video de Juanfe, alojado en Panda Video. Se ve en la pantalla final, después de las preguntas, y solo se carga al llegar ahí. Para cambiarlo, pega el enlace de inserción del nuevo.
 
 Los registros viven solo en la hoja privada de Google. Este repositorio es público: **nunca subas aquí datos de personas**.
 

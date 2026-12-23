@@ -83,20 +83,11 @@
     .opcion[aria-pressed=true] { border-color: var(--hueso); font-weight: 600; }
     .opcion:focus-visible { outline-offset: -2px; }
 
-    /* Video incrustado: corre en silencio en la pantalla final y al tocarlo se abre con sonido */
-    .ver { display: flex; align-items: center; gap: 18px; width: 100%; text-align: left; }
-    .ver .cuadro { position: relative; flex: none; width: 138px; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #171411; box-shadow: 0 0 0 1px #4A443D; }
-    .ver video, .ver img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .ver i { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: var(--hueso); }
-    .ver i::after { content: ""; position: absolute; left: 16px; top: 12px; border-left: 12px solid #0B0A08; border-block: 8px solid transparent; }
-    .ver b { display: block; font-size: 19px; line-height: 1.15; font-weight: 700; letter-spacing: -.03em; }
-    .ver small { display: block; margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--gris); }
-    dialog { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--hueso); }
-    dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
-    dialog .enlace { justify-self: end; padding: 0 22px; min-height: 56px; }
-    dialog iframe, dialog video { width: 100%; height: 100%; border: 0; }
-    dialog p { padding: 12px 22px 20px; font-size: 13px; text-align: center; }
-
+    /* Video incrustado en la pantalla final (16:9) */
+    .video h3 { margin: 0 0 12px; font-size: 20px; line-height: 1.15; font-weight: 700; letter-spacing: -.03em; }
+    .marco { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px #3A352F; }
+    .marco > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video p { margin-top: 10px; font-size: 13px; line-height: 1.45; color: #8A8279; }
     .prueba { font-size: 13px; }
     .riesgo { font-size: 13px; line-height: 1.45; color: #8A8279; margin-top: 18px !important; }
 
@@ -109,7 +100,6 @@
       #zona { grid-area: 2 / 2; min-height: 460px; margin-right: -2vw; }
       #pasos { grid-area: 2 / 1; align-self: center; max-width: 640px; width: 100%; }
       .paso > * + * { margin-top: 20px; }
-      .ver .cuadro { width: 158px; } .ver b { font-size: 23px; }
       .boton { width: auto; min-width: 240px; }
       p { font-size: 19px; } .riesgo { font-size: 13px; }
     }
@@ -122,13 +112,13 @@
        CONFIGURACIÓN (LO ÚNICO QUE HAY QUE CAMBIAR)
        registroUrl: dirección de Google Apps Script que guarda las respuestas.
                     Vacía = modo de prueba: la página funciona pero no guarda.
-       videoUrl:    video vertical (9:16). Lo mejor es un .mp4 en esta misma carpeta, p. ej. "video.mp4";
-                    también sirve YouTube o Vimeo. Vacío = sin video.
+       videoUrl:    video de la pantalla final, horizontal (16:9). Enlace de inserción ("embed") de Panda,
+                    YouTube o Vimeo, o un archivo .mp4. Vacío = sin video.
   ====================================================================== -->
   <script>
     const LANZAMIENTO_CONFIG = {
       registroUrl: "",
-      videoUrl: ""
+      videoUrl: "https://player-vz-7493f668-53b.tv.pandavideo.com/embed/?v=a50b92d1-4164-43b6-9ce0-ebb54fa160bc"
     };
   </script>
 
@@ -184,20 +174,15 @@
       <section class="paso" id="listo" hidden>
         <h2 tabindex="-1" id="listo-titulo">Ya estás en la lista.</h2>
         <p>Te escribimos por WhatsApp con la fecha de la llamada.</p>
-        <button class="ver" type="button" id="ver-video" hidden>
-          <span class="cuadro" id="cuadro"><i></i></span>
-          <span><b>Mira lo que recibes</b><small id="ver-nota">Juanfe te lo muestra en 35 segundos.</small></span>
-        </button>
+        <div class="video" id="video" hidden>
+          <h3>Mira lo que recibes</h3>
+          <div class="marco" id="marco"></div>
+          <p>Resultados individuales, no garantizan ganancias. Operar tiene riesgo.</p>
+        </div>
         <button class="enlace" type="button" id="otra">Registrar a otra persona</button>
       </section>
     </main>
   </div>
-
-  <dialog id="video" aria-label="Video de Juan Felipe">
-    <button class="enlace" type="button" id="cerrar">Cerrar</button>
-    <div id="marco"></div>
-    <p>Resultados individuales, no garantizan ganancias. Operar tiene riesgo.</p>
-  </dialog>
 
   <script type="module">
     /* Preguntas. Para cambiarlas basta con editar esta lista.
@@ -259,33 +244,13 @@
     }
 
     /* ---------- Video ---------- */
-    let correr = () => {}; // se llama al llegar a la pantalla final, para no gastar datos antes
-    if (CFG.videoUrl) {
-      const yt = CFG.videoUrl.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
-      const vimeo = CFG.videoUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-      const src = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0&playsinline=1&autoplay=1`
-        : vimeo ? `https://player.vimeo.com/video/${vimeo[1]}?autoplay=1` : null;
-      const muestra = src ? null : crear('video', { src: CFG.videoUrl + '#t=0.1', muted: true, loop: true, playsInline: true, preload: 'none' });
-      if (muestra) $('cuadro').prepend(muestra);
-      else if (yt) $('cuadro').prepend(crear('img', { src: `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`, alt: '' }));
-      correr = () => {
-        if (!muestra) return;
-        muestra.preload = 'metadata';
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) muestra.play().catch(() => {});
-      };
-      $('ver-video').hidden = false;
-      $('ver-video').addEventListener('click', () => {
-        if (muestra) muestra.pause();
-        $('marco').replaceChildren(src
-          ? crear('iframe', { src, title: 'Video de Juan Felipe', allow: 'autoplay; fullscreen; encrypted-media; picture-in-picture', allowFullscreen: true })
-          : crear('video', { src: CFG.videoUrl, controls: true, playsInline: true, autoplay: true }));
-        $('video').showModal();
-      });
-      $('cerrar').addEventListener('click', () => $('video').close());
-      $('video').addEventListener('close', () => { $('marco').replaceChildren(); correr(); });
-    } else if (!CFG.registroUrl) { // en la vista previa se marca el lugar del video
-      $('ver-video').hidden = false; $('ver-video').disabled = true;
-      $('ver-nota').textContent = 'Aquí va el video de Juanfe, de 35 segundos.';
+    // Se carga al llegar a la pantalla final, para no gastar datos antes
+    function ponerVideo() {
+      if (!CFG.videoUrl || $('marco').firstChild) return;
+      $('marco').append(/\.(mp4|webm)$/.test(CFG.videoUrl)
+        ? crear('video', { src: CFG.videoUrl, controls: true, playsInline: true, preload: 'metadata' })
+        : crear('iframe', { src: CFG.videoUrl, title: 'Video: mira lo que recibes en Limitless Gold', allow: 'autoplay; fullscreen; encrypted-media; picture-in-picture', allowFullscreen: true }));
+      $('video').hidden = false;
     }
 
     /* ---------- Envío ---------- */
@@ -325,7 +290,7 @@
       const n = { quien: 1, datos: 2, preguntas: 3 + paso }[vista];
       $('avance').textContent = [n && `${n} de ${total}`, aviso].filter(Boolean).join(' · ');
       iluminar(vista === 'listo' ? 1 : n ? n / (total + 1) : 0);
-      if (vista === 'listo') correr();
+      if (vista === 'listo') ponerVideo();
       scrollTo(0, 0);
       if (foco) ($(vista).querySelector('input:not([tabindex]), textarea') || $(vista).querySelector('h2, h1')).focus({ preventScroll: true });
       if (lingote) lingote.encuadrar();
