@@ -151,15 +151,21 @@ export async function crearLingote({ lienzo, zona, logoUrl }) {
   escena.add(lingote);
 
   // Coloca la cámara para que el lingote llene el hueco reservado en la página
+  let encuadre = '';
   function encuadrar() {
     const w = document.documentElement.clientWidth, h = innerHeight, z = zona.getBoundingClientRect();
     if (!z.width || !z.height) return;
+    // Al deslizar, el celular esconde su barra y avisa un cambio de tamaño: si el hueco sigue igual, no se toca nada
+    const nuevo = [w, z.left, z.top + scrollY, z.width, z.height].map(Math.round).join();
+    if (nuevo === encuadre) return;
+    encuadre = nuevo;
     renderer.setSize(w, h);
     camara.aspect = w / h;
     const k = 2 * Math.tan(camara.fov * Math.PI / 360);
     camara.position.z = Math.max(3.55 * h / (k * z.width), 2.5 * h / (k * z.height));
     camara.setViewOffset(w, h, w / 2 - (z.left + z.width / 2), h / 2 - (z.top + scrollY + z.height / 2), w, h);
     camara.updateProjectionMatrix();
+    renderer.render(escena, camara); // cambiar el tamaño borra el lienzo: se vuelve a dibujar de una vez
   }
 
   let luz = 0.45, luzMeta = 0.45, vuelta = 0, vueltaMeta = 0, px = 0, py = 0, sx = 0, sy = 0, antes = 0;
@@ -179,7 +185,7 @@ export async function crearLingote({ lienzo, zona, logoUrl }) {
   const pintar = () => quieto && requestAnimationFrame(dibujar);
 
   addEventListener('pointermove', e => { if (quieto) return; px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-  new ResizeObserver(() => { encuadrar(); renderer.render(escena, camara); }).observe(zona);
+  new ResizeObserver(encuadrar).observe(zona);
   addEventListener('resize', () => { encuadrar(); pintar(); });
   encuadrar();
   if (quieto) pintar(); else renderer.setAnimationLoop(dibujar);

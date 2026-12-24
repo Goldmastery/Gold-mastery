@@ -399,7 +399,9 @@
 
     // Con el teclado abierto la pantalla se encoge y el lingote sigue a la vista
     if (window.visualViewport) {
-      const ajustar = () => document.documentElement.style.setProperty('--alto', visualViewport.height + 'px');
+      // Nunca más de 100svh: si no, al esconderse la barra del navegador la página crece y el lingote salta.
+      // Con zoom de dos dedos tampoco se toca
+      const ajustar = () => { if (visualViewport.scale < 1.05) document.documentElement.style.setProperty('--alto', `min(100svh, ${visualViewport.height}px)`); };
       visualViewport.addEventListener('resize', ajustar); ajustar();
     }
 
