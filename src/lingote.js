@@ -1,7 +1,7 @@
-/* Lingote de oro en 3D con el nombre grabado.
+/* Lingote de oro en 3D con el nombre grabado. La página usa lanzamiento/lingote.min.js: después de cambiar algo aquí, npm run build:lingote
    crearLingote({ lienzo, zona, logoUrl }) devuelve { grabar(nombre), luz(0..1), girar(), pausar(si) }.
    "zona" es el hueco de la página donde se coloca el lingote; el lienzo ocupa toda la pantalla. */
-import * as T from './three.module.min.js';
+import * as T from 'three';
 
 const ANCHO = 3.3, ALTO = 2.06, FONDO = 0.3, RADIO = 0.13, BISEL = 0.055;
 const TX = 1320, TY = 824;                         // textura de la cara
@@ -94,7 +94,7 @@ function grabador() {
       d.fillStyle = '#000'; d.fillRect(0, 0, TX, TY);
       d.strokeStyle = '#fff'; d.lineWidth = 3;
       d.strokeRect(54, 54, TX - 108, TY - 108);
-      if (logo) { // recortes de logo.webp: emblema y letras
+      if (logo) { // recortes de logo-grabado.webp: emblema y letras
         const c = Object.assign(document.createElement('canvas'), { width: logo.naturalWidth, height: logo.naturalHeight }), x = c.getContext('2d');
         x.drawImage(logo, 0, 0);
         x.globalCompositeOperation = 'source-in'; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
