@@ -49,6 +49,13 @@
     header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px 0; }
     header img { display: block; width: 176px; height: auto; }
     header span { font-size: 14px; color: var(--gris); font-variant-numeric: tabular-nums; }
+    /* Barra de progreso: un tramo por paso; el actual se llena al llegar */
+    #progreso { padding-top: 18px; }
+    #progreso p { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    #progreso b { color: var(--hueso); font-weight: 600; }
+    #tramos { display: flex; gap: 5px; margin-top: 10px; }
+    #tramos i { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(#E9B44C, #E9B44C) no-repeat 0 0 / 0 100% #3A352F; transition: background-size .6s cubic-bezier(.2,.7,.2,1); }
+    #tramos i.hecho { background-size: 100% 100%; }
     #zona { flex: 1 1 0; min-height: 150px; }
     .paso > * + * { margin-top: 14px; }
     .paso { animation: entrar .6s cubic-bezier(.2,.7,.2,1); }
@@ -100,18 +107,18 @@
     @keyframes flotar { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(6px); } }
     @keyframes latir { from { transform: scale(1); opacity: .9; } 80%, to { transform: scale(1.7); opacity: 0; } }
     @keyframes caer { 0%, 100% { transform: translate(-50%, -85%) rotate(45deg); } 50% { transform: translate(-50%, -45%) rotate(45deg); } }
-    /* Botón flotante: aparece al llegar a los testimonios. Un brillo lo cruza y la flecha avanza, sin mover el botón */
+    /* Botón flotante: aparece al llegar a los testimonios. Un brillo lo cruza y la flecha baja, sin mover el botón */
     #flotante { position: fixed; z-index: 5; inset: auto 0 0; padding: 34px 22px max(16px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgb(8 7 6 / .92) 45%); pointer-events: none; transition: opacity .35s, transform .45s cubic-bezier(.2,.7,.2,1), visibility .45s; }
     #flotante.fuera { opacity: 0; visibility: hidden; transform: translateY(40px); }
     #flotante .boton { margin-top: 0 !important; pointer-events: auto; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 14px; box-shadow: 0 10px 30px rgb(0 0 0 / .55); }
     #flotante .boton::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 45%; background: linear-gradient(100deg, transparent, rgb(233 180 76 / .6), transparent); animation: brillo 3.2s ease-in-out infinite; }
-    #flotante .boton::after { content: ""; width: 10px; height: 10px; border-top: 2.5px solid; border-right: 2.5px solid; animation: avanzar 1.6s ease-in-out infinite; }
+    #flotante .boton::after { content: ""; width: 10px; height: 10px; border-top: 2.5px solid; border-right: 2.5px solid; transform: translateY(-3px) rotate(135deg); animation: avanzar 1.6s ease-in-out infinite; }
     @keyframes brillo { 0% { transform: translateX(-110%); } 55%, 100% { transform: translateX(330%); } }
-    @keyframes avanzar { 0%, 100% { transform: translateX(-3px) rotate(45deg); } 50% { transform: translateX(5px) rotate(45deg); } }
+    @keyframes avanzar { 0%, 100% { transform: translateY(-5px) rotate(135deg); } 50% { transform: translateY(1px) rotate(135deg); } }
     .con-flotante #app { padding-bottom: 12px; }
-    #testimonios { padding: 28px 22px 124px; }
-    #testimonios > * + * { margin-top: 26px; }
-    #testimonios h2 { scroll-margin-top: 28px; }
+    .tramo { padding: 28px 22px 40px; }
+    .tramo > * + * { margin-top: 26px; }
+    .tramo h2 { scroll-margin-top: 28px; }
     #clips { display: flex; gap: 14px; margin-inline: -22px; padding: 4px 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 22px; scrollbar-width: none; }
     #clips::-webkit-scrollbar { display: none; }
     .clip { flex: none; width: 84%; scroll-snap-align: start; }
@@ -128,8 +135,8 @@
     .captura { display: block; width: 100%; margin-bottom: 12px; border-radius: 8px; overflow: hidden; break-inside: avoid; box-shadow: 0 0 0 1px #3A352F; }
     .captura img { display: block; width: 100%; height: auto; }
     /* Historial: las páginas del PDF en un carrusel; al tocarlas se abren en grande */
-    .historial #zona, .historial #lienzo { display: none; }
-    .historial #pasos { margin-top: 34px; }
+    #resultados { padding-bottom: max(40px, env(safe-area-inset-bottom)); }
+    #resultados > * + * { margin-top: 18px; }
     #carril { display: flex; gap: 14px; margin-inline: -22px; padding: 4px 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 22px; scrollbar-width: none; }
     #carril::-webkit-scrollbar { display: none; }
     .hoja { flex: none; width: min(76vw, 400px); aspect-ratio: 1240 / 1754; scroll-snap-align: start; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #3A352F; }
@@ -151,20 +158,20 @@
 
     @media (min-width: 900px) {
       body { --celda: 72px; }
-      #app { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 6fr); column-gap: 4vw; padding: 0 5vw 6vh; }
+      #app { display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 6fr); column-gap: 4vw; padding: 0 5vw 6vh; }
       h1 { font-size: min(5.1vw, 84px); }
       header { grid-column: 1 / -1; padding-top: 30px; }
       header img { width: 270px; }
-      #zona { grid-area: 2 / 2; min-height: 460px; margin-right: -2vw; }
-      #pasos { grid-area: 2 / 1; align-self: center; max-width: 640px; width: 100%; }
+      #progreso { grid-area: 2 / 1; max-width: 640px; padding-top: 30px; }
+      #zona { grid-area: 2 / 2 / 4; min-height: 460px; margin-right: -2vw; }
+      #pasos { grid-area: 3 / 1; align-self: center; max-width: 640px; width: 100%; }
       .paso > * + * { margin-top: 20px; }
       .boton { width: auto; min-width: 240px; }
-      .historial #app { display: block; } .historial #pasos { max-width: none; }
-      .historial h2, .historial #resultados > p { max-width: 760px; }
+      #resultados > h2, #resultados > p { max-width: 760px; }
       #carril { margin-inline: -5vw; padding-inline: 5vw; scroll-padding-inline: 5vw; gap: 20px; }
       .hoja { width: min(27vw, 400px); }
       #flotante { inset: auto 0 0 auto; padding: 0 5vw 32px 0; background: none; } .con-flotante #app { padding-bottom: 0; }
-      #testimonios { padding: 20px 5vw 130px; } #testimonios > * + * { margin-top: 36px; } #testimonios h2 { scroll-margin-top: 48px; }
+      .tramo { padding: 20px 5vw 60px; } .tramo > * + * { margin-top: 36px; } .tramo h2 { scroll-margin-top: 48px; }
       #clips { gap: 28px; margin-inline: 0; padding-inline: 0; max-width: 1200px; } #clips .clip { flex: 1 1 0; width: auto; max-width: 382px; }
       .grupo h3 { font-size: 30px; } .capturas { columns: 4; column-gap: 18px; } .captura { margin-bottom: 18px; }
       p { font-size: 19px; } .riesgo { font-size: 13px; }
@@ -172,12 +179,13 @@
     @media (max-height: 700px) and (max-width: 899px) { h2 { font-size: 27px; } .opcion { min-height: 48px; font-size: 17px; } .paso > * + * { margin-top: 10px; } }
     /* Celulares de pantalla corta: que "Mira los testimonios" se vea sin bajar */
     @media (max-height: 740px) and (max-width: 899px) {
+      #progreso:not([hidden]) + #zona { min-height: 110px; }
       .con-flotante #zona { min-height: 84px; } .con-flotante #app { padding-bottom: 8px; }
       .con-flotante #listo > * + * { margin-top: 8px; } .con-flotante #listo h2 { font-size: 26px; } .con-flotante #listo > p { font-size: 15px; line-height: 1.35; }
       .con-flotante .video h3 { margin-bottom: 8px; font-size: 18px; } .con-flotante .video p { margin-top: 6px; font-size: 12px; line-height: 1.35; }
       #flotante { padding-top: 20px; } #flotante .boton { min-height: 52px; }
     }
-    @media (prefers-reduced-motion: reduce) { .paso, #flotante .boton::before, #flotante .boton::after, #bajar i, #bajar i::before, #bajar i::after { animation: none; } #lienzo, .opcion { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .paso, #flotante .boton::before, #flotante .boton::after, #bajar i, #bajar i::before, #bajar i::after { animation: none; } #lienzo, .opcion, #tramos i { transition: none; } }
   </style>
 </head>
 <body>
@@ -245,8 +253,12 @@
   <div id="app">
     <header>
       <img src="logo.webp" alt="Limitless Gold" width="1480" height="299" />
-      <span id="avance" aria-live="polite"></span>
+      <span id="avance"></span>
     </header>
+    <div id="progreso" hidden>
+      <p aria-live="polite"><b id="progreso-paso"></b><span id="progreso-falta"></span></p>
+      <div id="tramos" aria-hidden="true"></div>
+    </div>
     <div id="zona"></div>
 
     <main id="pasos">
@@ -293,29 +305,16 @@
         <h2 tabindex="-1" id="listo-titulo">Ya estás en la lista.</h2>
         <p>Te escribimos por WhatsApp con la fecha de la llamada.</p>
         <div class="video" id="video" hidden>
-          <h3>Mira lo que recibes</h3>
+          <h3>Esto es lo que hacemos</h3>
           <div class="marco" id="marco"></div>
           <p>Resultados individuales, no garantizan ganancias. Operar tiene riesgo.</p>
         </div>
         <button type="button" class="enlace" id="bajar" hidden><i aria-hidden="true"></i>Mira los testimonios</button>
       </section>
-
-      <section class="paso" id="resultados" hidden>
-        <h2 tabindex="-1">Los resultados hablan por nosotros.</h2>
-        <p>375 señales con resultado entre abril y diciembre de 2026. 7 de cada 10 llegaron al menos a TP1. Aquí están una por una, también las que terminaron en pérdida.</p>
-        <div id="carril" role="group" aria-label="Historial de trading XAUUSD"></div>
-        <div class="mandos">
-          <span id="hoja-n" aria-live="polite">Página 1 de 9</span>
-          <div><button class="flecha" type="button" id="previa" aria-label="Página anterior"></button><button class="flecha" type="button" id="proxima" aria-label="Página siguiente"></button></div>
-        </div>
-        <button class="boton" type="button" id="abrir-lector">Leer el historial completo</button>
-        <p class="riesgo">El resultado de cada persona depende de su entrada, su cierre y su gestión del riesgo. Los resultados pasados no garantizan resultados futuros.</p>
-        <div class="mandos"><button class="enlace" type="button" id="al-video">Volver al video</button><button class="enlace" type="button" id="otra">Registrar a otra persona</button></div>
-      </section>
     </main>
   </div>
 
-  <section id="testimonios" aria-labelledby="testimonios-titulo" hidden>
+  <section class="tramo" id="testimonios" aria-labelledby="testimonios-titulo" hidden>
     <h2 tabindex="-1" id="testimonios-titulo">Lo dicen los miembros.</h2>
     <div id="clips"></div>
     <div class="grupo" id="mensajes"><h3>Sus mensajes</h3><div class="capturas"></div><button type="button" class="enlace" hidden>Ver más mensajes</button></div>
@@ -323,7 +322,20 @@
     <p class="riesgo">Experiencias y resultados individuales: no son lo habitual ni garantizan ganancias. Operar oro conlleva un riesgo alto y puedes perder tu capital.</p>
   </section>
 
-  <div id="flotante" class="fuera" hidden><button class="boton" type="button" id="ver-resultados">Ver nuestros resultados</button></div>
+  <section class="tramo" id="resultados" aria-labelledby="resultados-titulo" hidden>
+    <h2 tabindex="-1" id="resultados-titulo">Los resultados hablan por nosotros.</h2>
+    <p>375 señales con resultado entre abril y diciembre de 2026. 7 de cada 10 llegaron al menos a TP1. Aquí están una por una, también las que terminaron en pérdida.</p>
+    <div id="carril" role="group" aria-label="Historial de trading XAUUSD"></div>
+    <div class="mandos">
+      <span id="hoja-n" aria-live="polite">Página 1 de 9</span>
+      <div><button class="flecha" type="button" id="previa" aria-label="Página anterior"></button><button class="flecha" type="button" id="proxima" aria-label="Página siguiente"></button></div>
+    </div>
+    <button class="boton" type="button" id="abrir-lector">Leer el historial completo</button>
+    <p class="riesgo">El resultado de cada persona depende de su entrada, su cierre y su gestión del riesgo. Los resultados pasados no garantizan resultados futuros.</p>
+    <div class="mandos"><button class="enlace" type="button" id="al-video">Volver al video</button><button class="enlace" type="button" id="otra">Registrar a otra persona</button></div>
+  </section>
+
+  <div id="flotante" class="fuera" hidden><button class="boton" type="button" id="ver-historial">Ver historial</button></div>
 
   <dialog id="lector" aria-labelledby="lector-titulo">
     <div class="barra"><span id="lector-titulo">Historial de trading</span><button class="enlace" type="button" id="cerrar-lector">Cerrar</button></div>
@@ -372,7 +384,9 @@
     let lingote = null, grabado = 'Tu nombre', luz = 0;
     import('./lingote.js')
       .then(m => m.crearLingote({ lienzo: $('lienzo'), zona: $('zona'), logoUrl: 'logo.webp' }))
-      .then(l => { lingote = l; l.grabar(grabado); l.luz(luz); $('lienzo').classList.add('lista'); })
+      .then(l => { lingote = l; l.grabar(grabado); l.luz(luz); $('lienzo').classList.add('lista');
+        // Más abajo no se ve: se pausa para no gastar batería
+        if (window.IntersectionObserver) new IntersectionObserver(([e]) => l.pausar(!e.isIntersecting), { rootMargin: '200px' }).observe($('zona')); })
       .catch(e => { console.warn(e); $('zona').append(crear('img', { id: 'respaldo', src: 'lingote.webp', alt: '' })); });
     let espera;
     const grabar = nombre => {
@@ -396,7 +410,7 @@
     // Se carga al llegar a la pantalla final, para no gastar datos antes
     function ponerVideo() {
       if (!CFG.videoUrl || $('marco').firstChild) return;
-      $('marco').append(reproductor(CFG.videoUrl, 'Video: mira lo que recibes en Limitless Gold'));
+      $('marco').append(reproductor(CFG.videoUrl, 'Video: esto es lo que hacemos en Limitless Gold'));
       $('video').hidden = false;
     }
 
@@ -447,13 +461,20 @@
       caja.hidden = !capturas.length;
       caja.querySelector('.enlace').hidden = lista.children.length >= capturas.length;
     }
-    // "Ver nuestros resultados" sale cuando los testimonios ya ocupan media pantalla, y se guarda al volver arriba
-    if (hayTestimonios && window.IntersectionObserver)
-      new IntersectionObserver(([e]) => $('flotante').classList.toggle('fuera', !e.isIntersecting), { rootMargin: '0px 0px -50% 0px' }).observe($('testimonios'));
-    else $('flotante').classList.remove('fuera');
+    const bajarA = destino => destino.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // "Ver historial" sale cuando los testimonios ya ocupan media pantalla, y se guarda al volver arriba o al llegar al historial
+    const enVista = { testimonios: !hayTestimonios, resultados: false };
+    if (window.IntersectionObserver) {
+      const vigia = new IntersectionObserver(entradas => {
+        for (const e of entradas) enVista[e.target.id] = e.isIntersecting;
+        $('flotante').classList.toggle('fuera', !enVista.testimonios || enVista.resultados);
+      }, { rootMargin: '0px 0px -50% 0px' });
+      if (hayTestimonios) vigia.observe($('testimonios'));
+      vigia.observe($('resultados'));
+    } else $('flotante').classList.remove('fuera');
     if (hayTestimonios) {
       $('bajar').hidden = false;
-      $('bajar').addEventListener('click', () => $('testimonios-titulo').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+      $('bajar').addEventListener('click', () => bajarA($('testimonios-titulo')));
       for (const g of GRUPOS) g.caja.querySelector('.enlace').addEventListener('click', () => ponerCapturas(g, Infinity));
     }
 
@@ -486,22 +507,31 @@
       } finally { boton.disabled = false; boton.textContent = texto; }
     }
 
-    const VISTAS = ['inicio', 'quien', 'datos', 'preguntas', 'listo', 'resultados'];
+    const VISTAS = ['inicio', 'quien', 'datos', 'preguntas', 'listo'];
     const aviso = CFG.registroUrl ? '' : 'Aún no guarda';
+    function progreso(n, total) {
+      $('progreso').hidden = !n;
+      if (!$('tramos').firstChild) $('tramos').append(...Array.from({ length: total }, () => crear('i')));
+      $('progreso').offsetWidth; // para que el primer tramo también se vea llenarse
+      [...$('tramos').children].forEach((t, k) => t.classList.toggle('hecho', k < n));
+      if (!n) return;
+      $('progreso-paso').textContent = `Paso ${n} de ${total}`;
+      $('progreso-falta').textContent = n === total ? 'Último paso' : n === total - 1 ? 'Ya casi terminas' : `Te faltan ${total - n}`;
+    }
     function mostrar(vista, foco = true) {
       for (const v of VISTAS) $(v).hidden = v !== vista;
       const total = PREGUNTAS.length + 2;
       const n = { quien: 1, datos: 2, preguntas: 3 + paso }[vista];
-      $('avance').textContent = [n && `${n} de ${total}`, aviso].filter(Boolean).join(' · ');
-      iluminar(vista === 'listo' || vista === 'resultados' ? 1 : n ? n / (total + 1) : 0);
+      $('avance').textContent = aviso;
+      progreso(n, total);
+      iluminar(vista === 'listo' ? 1 : n ? n / (total + 1) : 0);
       if (vista === 'listo') ponerVideo(); else $('marco').replaceChildren(); // al salir, el video se detiene
       $('flotante').hidden = vista !== 'listo';
       document.body.classList.toggle('con-flotante', vista === 'listo');
       $('testimonios').hidden = !(hayTestimonios && vista === 'listo');
       if (hayTestimonios) { if (vista === 'listo') { ponerPortadas(); GRUPOS.forEach(g => ponerCapturas(g, PRIMERAS)); } else $('clips').replaceChildren(); }
-      document.body.classList.toggle('historial', vista === 'resultados');
-      if (vista === 'resultados') ponerHistorial();
-      if (lingote) lingote.pausar(vista === 'resultados');
+      $('resultados').hidden = vista !== 'listo';
+      if (vista === 'listo') ponerHistorial();
       scrollTo(0, 0);
       if (foco) ($(vista).querySelector('input:not([tabindex]), textarea') || $(vista).querySelector('h2, h1')).focus({ preventScroll: true });
       if (lingote) lingote.encuadrar();
@@ -649,8 +679,8 @@
     $('proxima').addEventListener('click', () => mover(1));
     $('abrir-lector').addEventListener('click', () => leer(1));
     $('cerrar-lector').addEventListener('click', () => $('lector').close());
-    $('ver-resultados').addEventListener('click', () => mostrar('resultados'));
-    $('al-video').addEventListener('click', () => mostrar('listo'));
+    $('ver-historial').addEventListener('click', () => bajarA($('resultados-titulo')));
+    $('al-video').addEventListener('click', () => bajarA($('app')));
 
     /* ---------- Cierre ---------- */
     $('otra').addEventListener('click', () => {
