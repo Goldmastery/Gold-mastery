@@ -59,7 +59,7 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 - `lingote.js` dibuja el lingote. Usa three.js 0.170.0 (licencia MIT), guardado en `three.module.min.js`.
 - `lingote.webp` es la foto que se ve si el celular no puede con el 3D, y `vista.jpg` la imagen al compartir el enlace.
 - `logo.webp` es el logo de Limitless Gold sobre fondo transparente; se usa en la cabecera y para el grabado. `icono.png` es el de la pestaña.
-- `historial/` tiene las páginas del PDF «Historial de trading» como imágenes, porque los celulares no muestran un PDF incrustado. Se ven en la pantalla de resultados, después del video. Para actualizarlo hay que exportar de nuevo las páginas y revisar las cifras del texto.
+- `historial/` tiene las páginas del PDF «Historial de trading» como imágenes, porque los celulares no muestran un PDF incrustado. Se ven al final de la pantalla del video, debajo de los testimonios; el botón flotante «Ver historial» baja hasta ahí. Para actualizarlo hay que exportar de nuevo las páginas y revisar las cifras del texto.
 - La tipografía es Geist.
 
 En `LANZAMIENTO_CONFIG`, dentro del archivo:
