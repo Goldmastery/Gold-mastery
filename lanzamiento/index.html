@@ -169,7 +169,11 @@
       registroUrl: "https://script.google.com/macros/s/AKfycbzeoyDirIzTCqX5VhX5HeFy0-1-Fmz-P10LOtO57DXGOfGkM_RHBrKvH-dqBPg-wCkO/exec",
       videoUrl: "https://player-vz-7493f668-53b.tv.pandavideo.com/embed/?v=a50b92d1-4164-43b6-9ce0-ebb54fa160bc",
       testimonios: {
-        videos: [],
+        videos: [
+          { url: "https://player-vz-7493f668-53b.tv.pandavideo.com/embed/?v=8c42a678-dffa-4786-b572-02bec71afdfd", portada: "https://cdn.pandavideo.com/vz-7493f668-53b/8c42a678-dffa-4786-b572-02bec71afdfd/thumbnail.jpg", vertical: true },
+          { url: "https://player-vz-7493f668-53b.tv.pandavideo.com/embed/?v=26668b80-e125-479f-a661-010d944f039b", portada: "https://cdn.pandavideo.com/vz-7493f668-53b/26668b80-e125-479f-a661-010d944f039b/thumbnail.jpg", vertical: true },
+          { url: "https://player-vz-7493f668-53b.tv.pandavideo.com/embed/?v=a9a515fc-b90e-4178-92b4-5600f251ef03", portada: "https://cdn.pandavideo.com/vz-7493f668-53b/a9a515fc-b90e-4178-92b4-5600f251ef03/thumbnail.jpg", vertical: true }
+        ],
         capturas: []
       }
     };
@@ -349,8 +353,17 @@
         boton.addEventListener('click', () => {
           const n = CLIPS.indexOf(c);
           ponerPortadas(); // uno a la vez
-          $('marco').replaceChildren(); ponerVideo(); // y se detiene el de arriba
-          $('clips').children[n].firstChild.replaceChildren(reproductor(c.url, titulo, true));
+          const arriba = $('marco').firstChild; // y se pausa el de arriba
+          if (arriba) arriba.contentWindow ? arriba.contentWindow.postMessage({ type: 'pause' }, '*') : arriba.pause();
+          const video = reproductor(c.url, titulo, true);
+          $('clips').children[n].firstChild.replaceChildren(video);
+          // Panda no arranca solo: avisa cuando está listo y entonces se le pide
+          if (video.contentWindow) addEventListener('message', function listo(e) {
+            if (!video.isConnected) return removeEventListener('message', listo);
+            if (e.source !== video.contentWindow || e.data?.message !== 'panda_ready') return;
+            removeEventListener('message', listo);
+            video.contentWindow.postMessage({ type: 'play' }, '*');
+          });
         });
         marco.append(boton);
         const clip = crear('div', { className: c.vertical ? 'clip vertical' : 'clip' }, marco);
