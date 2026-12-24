@@ -66,7 +66,7 @@ En `LANZAMIENTO_CONFIG`, dentro del archivo:
 
 - `registroUrl`: dirección de Google Apps Script donde se guardan los registros. Los pasos están al principio de `scripts/registro-lanzamiento.gs`. Mientras esté vacía, la página muestra un aviso de vista previa y **no guarda nada**.
 - `videoUrl`: video de Juanfe, alojado en Panda Video. Se ve en la pantalla final, después de las preguntas, y solo se carga al llegar ahí. Para cambiarlo, pega el enlace de inserción del nuevo.
-- `testimonios`: videos (`url`, `portada`, `nombre`, `vertical`) y capturas (`[archivo, ancho, alto]`) que se ven al bajar en la pantalla del video. Mientras las dos listas estén vacías, la sección no aparece. El repositorio es público: antes de subir una captura, tapa teléfonos, apellidos y fotos, y publica solo lo que la persona autorizó.
+- `testimonios`: videos (`url`, `portada`, `nombre`, `vertical`) y capturas (`[archivo, ancho, alto]`, en `resenas/`) separadas en `mensajes` y `resultados`, que se ven al bajar en la pantalla del video. Mientras las listas estén vacías, la sección no aparece. El repositorio es público: antes de subir una captura, tapa teléfonos, apellidos, fotos de perfil y números de cuenta, y publica solo lo que la persona autorizó.
 
 Los registros viven solo en la hoja privada de Google. Este repositorio es público: **nunca subas aquí datos de personas**.
 

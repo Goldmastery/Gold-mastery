@@ -104,8 +104,9 @@
     .portada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .portada::before { content: ""; position: absolute; z-index: 1; width: 68px; height: 68px; border-radius: 50%; background: var(--hueso); }
     .portada::after { content: ""; position: relative; z-index: 2; margin-left: 6px; border: solid transparent; border-width: 12px 0 12px 20px; border-left-color: #0B0A08; }
-    #mas-capturas { color: var(--hueso); font-size: 17px; font-weight: 600; }
-    #capturas { columns: 2; column-gap: 12px; }
+    .grupo > .enlace { color: var(--hueso); font-size: 17px; font-weight: 600; }
+    .grupo { padding-top: 14px; } .grupo h3 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: -.03em; } .grupo > p { margin-top: 8px; font-size: 16px; }
+    .capturas { margin-top: 18px; columns: 2; column-gap: 12px; }
     .captura { display: block; width: 100%; margin-bottom: 12px; border-radius: 8px; overflow: hidden; break-inside: avoid; box-shadow: 0 0 0 1px #3A352F; }
     .captura img { display: block; width: 100%; height: auto; }
     /* Historial: las páginas del PDF en un carrusel; al tocarlas se abren en grande */
@@ -146,7 +147,7 @@
       .hoja { width: min(27vw, 400px); }
       #testimonios { padding: 40px 5vw 80px; } #testimonios > * + * { margin-top: 36px; } #testimonios h2 { scroll-margin-top: 48px; }
       #clips { gap: 28px; margin-inline: 0; padding-inline: 0; max-width: 1200px; } #clips .clip { flex: 1 1 0; width: auto; max-width: 382px; }
-      #capturas { columns: 4; column-gap: 18px; } .captura { margin-bottom: 18px; }
+      .grupo h3 { font-size: 30px; } .capturas { columns: 4; column-gap: 18px; } .captura { margin-bottom: 18px; }
       p { font-size: 19px; } .riesgo { font-size: 13px; }
     }
     @media (max-height: 700px) and (max-width: 899px) { h2 { font-size: 27px; } .opcion { min-height: 48px; font-size: 17px; } .paso > * + * { margin-top: 10px; } }
@@ -160,9 +161,10 @@
                     Vacía = modo de prueba: la página funciona pero no guarda.
        videoUrl:    video de la pantalla final, horizontal (16:9). Enlace de inserción ("embed") de Panda,
                     YouTube o Vimeo, o un archivo .mp4. Vacío = sin video.
-       testimonios: debajo del video. Con las dos listas vacías, la sección no aparece.
+       testimonios: debajo del video. Con las listas vacías, la sección no aparece.
          videos:   { url, portada, nombre, vertical: true si es de celular }. Se cargan al tocarlos.
-         capturas: [archivo, ancho, alto], en el orden en que se ven. Sin teléfonos ni datos privados a la vista.
+         mensajes y resultados: capturas [archivo, ancho, alto], en el orden en que se ven.
+         Antes de subir una captura, tapa teléfonos, apellidos, fotos de perfil y números de cuenta.
   ====================================================================== -->
   <script>
     const LANZAMIENTO_CONFIG = {
@@ -174,7 +176,40 @@
           { url: "https://player-vz-7493f668-53b.tv.pandavideo.com/embed/?v=26668b80-e125-479f-a661-010d944f039b", portada: "https://cdn.pandavideo.com/vz-7493f668-53b/26668b80-e125-479f-a661-010d944f039b/thumbnail.jpg", vertical: true },
           { url: "https://player-vz-7493f668-53b.tv.pandavideo.com/embed/?v=a9a515fc-b90e-4178-92b4-5600f251ef03", portada: "https://cdn.pandavideo.com/vz-7493f668-53b/a9a515fc-b90e-4178-92b4-5600f251ef03/thumbnail.jpg", vertical: true }
         ],
-        capturas: []
+        mensajes: [
+          ["resenas/mensaje-01.webp", 860, 917],
+          ["resenas/mensaje-02.webp", 860, 938],
+          ["resenas/mensaje-03.webp", 860, 829],
+          ["resenas/mensaje-04.webp", 751, 1262],
+          ["resenas/mensaje-05.webp", 860, 1277],
+          ["resenas/mensaje-06.webp", 860, 708],
+          ["resenas/mensaje-07.webp", 860, 734],
+          ["resenas/mensaje-08.webp", 860, 620],
+          ["resenas/mensaje-09.webp", 860, 483],
+          ["resenas/mensaje-10.webp", 860, 728],
+          ["resenas/mensaje-11.webp", 860, 828],
+          ["resenas/mensaje-12.webp", 860, 545],
+          ["resenas/mensaje-13.webp", 860, 541],
+          ["resenas/mensaje-14.webp", 860, 353],
+          ["resenas/mensaje-15.webp", 860, 505]
+        ],
+        resultados: [
+          ["resenas/resultado-01.webp", 769, 1582],
+          ["resenas/resultado-02.webp", 727, 1095],
+          ["resenas/resultado-03.webp", 860, 838],
+          ["resenas/resultado-04.webp", 825, 1262],
+          ["resenas/resultado-05.webp", 860, 847],
+          ["resenas/resultado-06.webp", 775, 862],
+          ["resenas/resultado-07.webp", 860, 514],
+          ["resenas/resultado-08.webp", 860, 509],
+          ["resenas/resultado-09.webp", 860, 828],
+          ["resenas/resultado-10.webp", 860, 591],
+          ["resenas/resultado-11.webp", 860, 504],
+          ["resenas/resultado-12.webp", 860, 674],
+          ["resenas/resultado-13.webp", 860, 430],
+          ["resenas/resultado-14.webp", 860, 501],
+          ["resenas/resultado-15.webp", 860, 284]
+        ]
       }
     };
   </script>
@@ -258,9 +293,9 @@
   <section id="testimonios" aria-labelledby="testimonios-titulo" hidden>
     <h2 tabindex="-1" id="testimonios-titulo">Lo dicen los miembros.</h2>
     <div id="clips"></div>
-    <div id="capturas"></div>
-    <button type="button" class="enlace" id="mas-capturas" hidden>Ver más reseñas</button>
-    <p class="riesgo">Experiencias individuales, no garantizan ganancias. Operar tiene riesgo.</p>
+    <div class="grupo" id="mensajes"><h3>Sus mensajes</h3><div class="capturas"></div><button type="button" class="enlace" hidden>Ver más mensajes</button></div>
+    <div class="grupo" id="resultados-miembros"><h3>Sus resultados</h3><p>Operaciones y retiros que compartieron en la comunidad. Tapamos sus datos personales.</p><div class="capturas"></div><button type="button" class="enlace" hidden>Ver más resultados</button></div>
+    <p class="riesgo">Experiencias y resultados individuales: no son lo habitual ni garantizan ganancias. Operar oro conlleva un riesgo alto y puedes perder tu capital.</p>
   </section>
 
   <dialog id="lector" aria-labelledby="lector-titulo">
@@ -339,10 +374,13 @@
     }
 
     /* ---------- Testimonios ---------- */
-    const { videos: CLIPS, capturas: CAPTURAS } = CFG.testimonios;
-    const hayTestimonios = CLIPS.length + CAPTURAS.length > 0;
-    const PRIMERAS = 12; // las demás salen con "Ver más reseñas"
-    const captura = ([src, width, height], n) => crear('img', { alt: `Reseña de un miembro, captura ${n + 1}`, width, height, loading: 'lazy', src });
+    const { videos: CLIPS, mensajes, resultados } = CFG.testimonios;
+    const GRUPOS = [
+      { caja: $('mensajes'), titulo: 'Mensajes de los miembros', capturas: mensajes },
+      { caja: $('resultados-miembros'), titulo: 'Resultados de los miembros', capturas: resultados }
+    ];
+    const hayTestimonios = CLIPS.length + mensajes.length + resultados.length > 0;
+    const PRIMERAS = 8; // por grupo; las demás salen con "Ver más"
     function ponerPortadas() { // también detiene el video que esté sonando
       $('clips').replaceChildren(...CLIPS.map(c => {
         const titulo = c.nombre ? `Testimonio de ${c.nombre}` : 'Testimonio de un miembro';
@@ -371,19 +409,22 @@
         return clip;
       }));
     }
-    function ponerCapturas(hasta) {
-      for (let n = $('capturas').children.length; n < Math.min(hasta, CAPTURAS.length); n++) {
-        const b = crear('button', { type: 'button', className: 'captura' }, captura(CAPTURAS[n], n));
-        b.addEventListener('click', () => leer(n + 1, 'Reseñas', CAPTURAS.map(captura), true));
-        $('capturas').append(b);
+    function ponerCapturas({ caja, titulo, capturas }, hasta) {
+      const captura = ([src, width, height], n) => crear('img', { alt: `${titulo}, captura ${n + 1} de ${capturas.length}`, width, height, loading: 'lazy', src });
+      const lista = caja.querySelector('.capturas');
+      for (let n = lista.children.length; n < Math.min(hasta, capturas.length); n++) {
+        const b = crear('button', { type: 'button', className: 'captura' }, captura(capturas[n], n));
+        b.addEventListener('click', () => leer(n + 1, titulo, capturas.map(captura), true));
+        lista.append(b);
       }
-      $('mas-capturas').hidden = $('capturas').children.length >= CAPTURAS.length;
+      caja.hidden = !capturas.length;
+      caja.querySelector('.enlace').hidden = lista.children.length >= capturas.length;
     }
     if (hayTestimonios) {
       $('bajar').hidden = false;
       $('testimonios').append($('ver-resultados')); // el botón pasa al final del recorrido
       $('bajar').addEventListener('click', () => $('testimonios-titulo').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
-      $('mas-capturas').addEventListener('click', () => ponerCapturas(Infinity));
+      for (const g of GRUPOS) g.caja.querySelector('.enlace').addEventListener('click', () => ponerCapturas(g, Infinity));
     }
 
     /* ---------- Envío ---------- */
@@ -425,7 +466,7 @@
       iluminar(vista === 'listo' || vista === 'resultados' ? 1 : n ? n / (total + 1) : 0);
       if (vista === 'listo') ponerVideo(); else $('marco').replaceChildren(); // al salir, el video se detiene
       $('testimonios').hidden = !(hayTestimonios && vista === 'listo');
-      if (hayTestimonios) { if (vista === 'listo') { ponerPortadas(); ponerCapturas(PRIMERAS); } else $('clips').replaceChildren(); }
+      if (hayTestimonios) { if (vista === 'listo') { ponerPortadas(); GRUPOS.forEach(g => ponerCapturas(g, PRIMERAS)); } else $('clips').replaceChildren(); }
       document.body.classList.toggle('historial', vista === 'resultados');
       if (vista === 'resultados') ponerHistorial();
       if (lingote) lingote.pausar(vista === 'resultados');
