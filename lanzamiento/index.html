@@ -89,9 +89,19 @@
     .marco > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .video p { margin-top: 10px; font-size: 13px; line-height: 1.45; color: #8A8279; }
     /* Testimonios: sección a todo el ancho, debajo de la primera pantalla */
-    #bajar { display: flex; align-items: center; gap: 12px; color: var(--hueso); font-weight: 600; font-size: 17px; }
-    #bajar::after { content: ""; width: 9px; height: 9px; border-right: 2px solid; border-bottom: 2px solid; transform: translateY(-3px) rotate(45deg); }
-    #testimonios { padding: 56px 22px max(48px, env(safe-area-inset-bottom)); }
+    /* "Mira los testimonios": la flecha cae y un aro late alrededor, para que se note que hay más abajo */
+    #bajar { display: flex; align-items: center; gap: 14px; min-height: 52px; color: var(--hueso); font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
+    #bajar i { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #E9B44C; animation: flotar 1.8s ease-in-out infinite; }
+    #bajar i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #E9B44C; animation: latir 1.8s ease-out infinite; }
+    #bajar i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; border-right: 2.5px solid #0B0A08; border-bottom: 2.5px solid #0B0A08; transform: translate(-50%, -70%) rotate(45deg); animation: caer 1.8s ease-in-out infinite; }
+    @keyframes flotar { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(6px); } }
+    @keyframes latir { from { transform: scale(1); opacity: .9; } 80%, to { transform: scale(1.7); opacity: 0; } }
+    @keyframes caer { 0%, 100% { transform: translate(-50%, -85%) rotate(45deg); } 50% { transform: translate(-50%, -45%) rotate(45deg); } }
+    /* Botón flotante de la pantalla del video */
+    #flotante { position: fixed; z-index: 5; inset: auto 0 0; padding: 34px 22px max(16px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgb(8 7 6 / .92) 45%); pointer-events: none; }
+    #flotante .boton { margin-top: 0 !important; pointer-events: auto; box-shadow: 0 10px 30px rgb(0 0 0 / .55); }
+    .con-flotante #app { padding-bottom: 104px; }
+    #testimonios { padding: 40px 22px 124px; }
     #testimonios > * + * { margin-top: 26px; }
     #testimonios h2 { scroll-margin-top: 28px; }
     #clips { display: flex; gap: 14px; margin-inline: -22px; padding: 4px 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 22px; scrollbar-width: none; }
@@ -145,13 +155,21 @@
       .historial h2, .historial #resultados > p { max-width: 760px; }
       #carril { margin-inline: -5vw; padding-inline: 5vw; scroll-padding-inline: 5vw; gap: 20px; }
       .hoja { width: min(27vw, 400px); }
-      #testimonios { padding: 40px 5vw 80px; } #testimonios > * + * { margin-top: 36px; } #testimonios h2 { scroll-margin-top: 48px; }
+      #flotante { inset: auto 0 0 auto; padding: 0 5vw 32px 0; background: none; } .con-flotante #app { padding-bottom: 6vh; }
+      #testimonios { padding: 40px 5vw 130px; } #testimonios > * + * { margin-top: 36px; } #testimonios h2 { scroll-margin-top: 48px; }
       #clips { gap: 28px; margin-inline: 0; padding-inline: 0; max-width: 1200px; } #clips .clip { flex: 1 1 0; width: auto; max-width: 382px; }
       .grupo h3 { font-size: 30px; } .capturas { columns: 4; column-gap: 18px; } .captura { margin-bottom: 18px; }
       p { font-size: 19px; } .riesgo { font-size: 13px; }
     }
     @media (max-height: 700px) and (max-width: 899px) { h2 { font-size: 27px; } .opcion { min-height: 48px; font-size: 17px; } .paso > * + * { margin-top: 10px; } }
-    @media (prefers-reduced-motion: reduce) { .paso { animation: none; } #lienzo, .opcion { transition: none; } }
+    /* Celulares de pantalla corta: que "Mira los testimonios" se vea sin bajar */
+    @media (max-height: 740px) and (max-width: 899px) {
+      .con-flotante #zona { min-height: 84px; } .con-flotante #app { padding-bottom: 88px; }
+      .con-flotante #listo > * + * { margin-top: 8px; } .con-flotante #listo h2 { font-size: 26px; } .con-flotante #listo > p { font-size: 15px; line-height: 1.35; }
+      .con-flotante .video h3 { margin-bottom: 8px; font-size: 18px; } .con-flotante .video p { margin-top: 6px; font-size: 12px; line-height: 1.35; }
+      #flotante { padding-top: 20px; } #flotante .boton { min-height: 52px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .paso, #bajar i, #bajar i::before, #bajar i::after { animation: none; } #lienzo, .opcion { transition: none; } }
   </style>
 </head>
 <body>
@@ -271,8 +289,7 @@
           <div class="marco" id="marco"></div>
           <p>Resultados individuales, no garantizan ganancias. Operar tiene riesgo.</p>
         </div>
-        <button type="button" class="enlace" id="bajar" hidden>Mira los testimonios</button>
-        <button class="boton" type="button" id="ver-resultados">Ver nuestros resultados</button>
+        <button type="button" class="enlace" id="bajar" hidden><i aria-hidden="true"></i>Mira los testimonios</button>
       </section>
 
       <section class="paso" id="resultados" hidden>
@@ -297,6 +314,8 @@
     <div class="grupo" id="resultados-miembros"><h3>Sus resultados</h3><p>Operaciones y retiros que compartieron en la comunidad. Tapamos sus datos personales.</p><div class="capturas"></div><button type="button" class="enlace" hidden>Ver más resultados</button></div>
     <p class="riesgo">Experiencias y resultados individuales: no son lo habitual ni garantizan ganancias. Operar oro conlleva un riesgo alto y puedes perder tu capital.</p>
   </section>
+
+  <div id="flotante" hidden><button class="boton" type="button" id="ver-resultados">Ver nuestros resultados</button></div>
 
   <dialog id="lector" aria-labelledby="lector-titulo">
     <div class="barra"><span id="lector-titulo">Historial de trading</span><button class="enlace" type="button" id="cerrar-lector">Cerrar</button></div>
@@ -422,7 +441,6 @@
     }
     if (hayTestimonios) {
       $('bajar').hidden = false;
-      $('testimonios').append($('ver-resultados')); // el botón pasa al final del recorrido
       $('bajar').addEventListener('click', () => $('testimonios-titulo').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
       for (const g of GRUPOS) g.caja.querySelector('.enlace').addEventListener('click', () => ponerCapturas(g, Infinity));
     }
@@ -465,6 +483,8 @@
       $('avance').textContent = [n && `${n} de ${total}`, aviso].filter(Boolean).join(' · ');
       iluminar(vista === 'listo' || vista === 'resultados' ? 1 : n ? n / (total + 1) : 0);
       if (vista === 'listo') ponerVideo(); else $('marco').replaceChildren(); // al salir, el video se detiene
+      $('flotante').hidden = vista !== 'listo';
+      document.body.classList.toggle('con-flotante', vista === 'listo');
       $('testimonios').hidden = !(hayTestimonios && vista === 'listo');
       if (hayTestimonios) { if (vista === 'listo') { ponerPortadas(); GRUPOS.forEach(g => ponerCapturas(g, PRIMERAS)); } else $('clips').replaceChildren(); }
       document.body.classList.toggle('historial', vista === 'resultados');
