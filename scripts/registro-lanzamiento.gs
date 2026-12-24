@@ -1,5 +1,5 @@
 /**
- * Guarda en una hoja de Google los registros de limitlessgoldmastery.com/lanzamiento/
+ * Guarda en una hoja de Google los registros de limitlessgoldmastery.com/acceso-gratis/
  *
  * Este archivo se pega en Google, no se ejecuta en GitHub:
  *  1. Crea una hoja de cálculo nueva en Google Sheets.
@@ -7,7 +7,7 @@
  *  3. Implementar > Nueva implementación > tipo "Aplicación web".
  *     Ejecutar como: Yo. Quién tiene acceso: Cualquier persona.
  *  4. Autoriza y copia la dirección que termina en /exec.
- *  5. Esa dirección va en registroUrl, dentro de lanzamiento/index.html.
+ *  5. Esa dirección va en registroUrl, dentro de acceso-gratis/index.html.
  *
  * La hoja sigue siendo privada: esta dirección solo permite escribir, nunca leer.
  */

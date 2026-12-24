@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build:css": "tailwindcss -c tailwind.config.js -i src/tailwind.css -o assets/styles.css --minify",
-    "build:lingote": "esbuild src/lingote.js --bundle --minify --format=esm --target=es2020 --outfile=lanzamiento/lingote.min.js"
+    "build:lingote": "esbuild src/lingote.js --bundle --minify --format=esm --target=es2020 --outfile=acceso-gratis/lingote.min.js"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
