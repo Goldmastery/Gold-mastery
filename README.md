@@ -7,7 +7,7 @@ Página de venta de **GOLD MASTERY**, la mentoría privada de trading en oro (XA
 | Archivo | Qué es |
 | --- | --- |
 | `index.html` | La página completa: HTML, estilos (Tailwind) y JavaScript en un solo archivo. |
-| `lanzamiento/index.html` | Página de registro del lanzamiento para el grupo (ver abajo). |
+| `acceso-gratis/index.html` | Página de registro del lanzamiento para el grupo (ver abajo). |
 | `scripts/registro-lanzamiento.gs` | Código que se pega en Google Apps Script para guardar los registros en una hoja. |
 | `data/reviews.json` | Reseñas reales de Whop que muestra la página. Se actualiza solo cada día. |
 | `scripts/fetch-reviews.mjs` | Script que descarga las reseñas de Whop. |
@@ -54,7 +54,7 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 
 ## Página de registro del lanzamiento
 
-`lanzamiento/index.html` se publica en **limitlessgoldmastery.com/lanzamiento/**. Es de la comunidad **Limitless Gold**, independiente de la página de venta de Gold Mastery, y no aparece en Google. Cada persona escribe su nombre y lo ve grabado en un lingote en 3D; después deja WhatsApp, correo y autorización, y responde cinco preguntas cortas.
+`acceso-gratis/index.html` se publica en **limitlessgoldmastery.com/acceso-gratis/**. `lanzamiento/index.html` solo lleva a esa dirección a quien tenga el enlace anterior. Es de la comunidad **Limitless Gold**, independiente de la página de venta de Gold Mastery, y no aparece en Google. Cada persona escribe su nombre y lo ve grabado en un lingote en 3D; después deja WhatsApp, correo y autorización, y responde cinco preguntas cortas.
 
 - `lingote.min.js` dibuja el lingote en 3D. Se genera con `npm run build:lingote` a partir de `src/lingote.js` y trae solo la parte necesaria de three.js 0.170.0 (licencia MIT).
 - `lingote.webp` es la foto que se ve mientras llega el 3D, o siempre si el celular no puede con él, y `vista.jpg` la imagen al compartir el enlace.

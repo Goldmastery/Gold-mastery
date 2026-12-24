@@ -1,4 +1,4 @@
-/* Lingote de oro en 3D con el nombre grabado. La página usa lanzamiento/lingote.min.js: después de cambiar algo aquí, npm run build:lingote
+/* Lingote de oro en 3D con el nombre grabado. La página usa acceso-gratis/lingote.min.js: después de cambiar algo aquí, npm run build:lingote
    crearLingote({ lienzo, zona, logoUrl }) devuelve { grabar(nombre), luz(0..1), girar(), pausar(si) }.
    "zona" es el hueco de la página donde se coloca el lingote; el lienzo ocupa toda la pantalla. */
 import * as T from 'three';
