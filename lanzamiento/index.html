@@ -16,15 +16,21 @@
   <meta property="og:image" content="https://limitlessgoldmastery.com/lanzamiento/vista.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet" />
-  <link rel="modulepreload" href="three.module.min.js" />
+  <!-- Primero el texto y la foto del lingote; el 3D llega después -->
+  <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="modulepreload" href="lingote.min.js" fetchpriority="low" />
 
   <style>
+    @font-face { font-family: Geist; font-weight: 100 900; font-display: swap; src: url(geist.woff2) format("woff2"); }
+    @font-face { font-family: Geist; font-weight: 100 900; font-display: swap; src: url(geist-ext.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF; }
     :root { --negro: #080706; --hueso: #F3EFE8; --gris: #A39C92; --linea: #2E2A26; --error: #FF9C8A; --alto: 100svh; color-scheme: dark; }
     * { box-sizing: border-box; min-width: 0; }
     [hidden] { display: none !important; }
+    /* No copiar: sin selección de texto ni menú para guardar imágenes. Los campos sí permiten escribir y pegar */
+    body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+    img { pointer-events: none; -webkit-user-drag: none; }
+    @media print { html { display: none; } }
     html, body { margin: 0; min-height: 100%; }
     /* Cuadrícula sutil de fondo, quieta mientras se desliza el contenido: --celda es el tamaño y --trama la intensidad */
     html { background: var(--negro); }
@@ -40,12 +46,14 @@
     h2:focus { outline: none; }
     p { color: var(--gris); text-wrap: pretty; }
 
-    #lienzo { position: absolute; top: 0; left: 0; max-width: 100%; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+    #lienzo { position: absolute; top: 0; left: 0; max-width: 100%; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
     #lienzo.lista { opacity: 1; }
-    #respaldo { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: lighten; }
+    /* Foto del lingote: se ve de inmediato y se retira cuando el 3D está listo. Si no hay 3D, se queda */
+    #respaldo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: scale(1.16); transition: opacity .5s ease .3s; }
+    #lienzo.lista ~ #app #respaldo { opacity: 0; }
 
     /* Una sola pantalla: arriba el lingote, abajo lo que toca hacer */
-    #app { position: relative; min-height: var(--alto); display: flex; flex-direction: column; padding: 0 max(22px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
+    #app { position: relative; overflow-x: clip; min-height: var(--alto); display: flex; flex-direction: column; padding: 0 max(22px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
     header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px 0; }
     header img { display: block; width: 176px; height: auto; }
     header span { font-size: 14px; color: var(--gris); font-variant-numeric: tabular-nums; }
@@ -56,7 +64,7 @@
     #tramos { display: flex; gap: 5px; margin-top: 10px; }
     #tramos i { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(#E9B44C, #E9B44C) no-repeat 0 0 / 0 100% #3A352F; transition: background-size .6s cubic-bezier(.2,.7,.2,1); }
     #tramos i.hecho { background-size: 100% 100%; }
-    #zona { flex: 1 1 0; min-height: 150px; }
+    #zona { position: relative; flex: 1 1 0; min-height: 150px; }
     .paso > * + * { margin-top: 14px; }
     .paso { animation: entrar .6s cubic-bezier(.2,.7,.2,1); }
     @keyframes entrar { from { opacity: 0; transform: translateY(14px); } }
@@ -252,14 +260,14 @@
 
   <div id="app">
     <header>
-      <img src="logo.webp" alt="Limitless Gold" width="1480" height="299" />
+      <img src="logo-cabecera.webp" alt="Limitless Gold" width="540" height="109" />
       <span id="avance"></span>
     </header>
     <div id="progreso" hidden>
       <p aria-live="polite"><b id="progreso-paso"></b><span id="progreso-falta"></span></p>
       <div id="tramos" aria-hidden="true"></div>
     </div>
-    <div id="zona"></div>
+    <div id="zona"><img id="respaldo" src="lingote.webp" alt="" fetchpriority="high" /></div>
 
     <main id="pasos">
       <section class="paso" id="inicio">
@@ -379,15 +387,22 @@
     let respuestas = {};
     let paso = 0;
 
+    /* ---------- No copiar ----------
+       Frena la copia normal; no puede impedir capturas de pantalla. Los campos quedan libres. */
+    const esCampo = e => e.target instanceof Element && e.target.closest('input, textarea');
+    for (const t of ['copy', 'cut', 'contextmenu', 'dragstart', 'selectstart']) document.addEventListener(t, e => { if (!esCampo(e)) e.preventDefault(); });
+    document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && !e.altKey && ['s', 'p', 'u'].includes(e.key.toLowerCase())) e.preventDefault(); });
+
     /* ---------- Lingote ----------
        Si el celular no puede con el 3D, se muestra una foto del lingote y todo lo demás funciona igual. */
     let lingote = null, grabado = 'Tu nombre', luz = 0;
-    import('./lingote.js')
-      .then(m => m.crearLingote({ lienzo: $('lienzo'), zona: $('zona'), logoUrl: 'logo.webp' }))
+    import('./lingote.min.js')
+      .then(m => m.crearLingote({ lienzo: $('lienzo'), zona: $('zona'), logoUrl: 'logo-grabado.webp' }))
       .then(l => { lingote = l; l.grabar(grabado); l.luz(luz); $('lienzo').classList.add('lista');
+        setTimeout(() => $('respaldo').remove(), 1000);
         // Más abajo no se ve: se pausa para no gastar batería
         if (window.IntersectionObserver) new IntersectionObserver(([e]) => l.pausar(!e.isIntersecting), { rootMargin: '200px' }).observe($('zona')); })
-      .catch(e => { console.warn(e); $('zona').append(crear('img', { id: 'respaldo', src: 'lingote.webp', alt: '' })); });
+      .catch(e => console.warn(e)); // queda la foto
     let espera;
     const grabar = nombre => {
       grabado = nombre || 'Tu nombre';
@@ -452,11 +467,18 @@
         return clip;
       }));
     }
+    // En la página se ve la copia liviana de la carpeta mini/; en grande, la original. Si falta la liviana, usa la original
+    const mini = img => {
+      const grande = img.getAttribute('src');
+      img.onerror = () => { img.onerror = null; img.src = grande; };
+      img.src = grande.replace(/[^/]+$/, 'mini/$&');
+      return img;
+    };
     function ponerCapturas({ caja, titulo, capturas }, hasta) {
       const captura = ([src, width, height], n) => crear('img', { alt: `${titulo}, captura ${n + 1} de ${capturas.length}`, width, height, loading: 'lazy', src });
       const lista = caja.querySelector('.capturas');
       for (let n = lista.children.length; n < Math.min(hasta, capturas.length); n++) {
-        const b = crear('button', { type: 'button', className: 'captura' }, captura(capturas[n], n));
+        const b = crear('button', { type: 'button', className: 'captura' }, mini(captura(capturas[n], n)));
         b.addEventListener('click', () => leer(n + 1, titulo, capturas.map(captura), true));
         lista.append(b);
       }
@@ -654,7 +676,7 @@
     function ponerHistorial() {
       if ($('carril').firstChild) return;
       for (let n = 1; n <= HOJAS; n++) {
-        const b = crear('button', { type: 'button', className: 'hoja' }, hoja(n));
+        const b = crear('button', { type: 'button', className: 'hoja' }, mini(hoja(n)));
         b.addEventListener('click', () => leer(n));
         $('carril').append(b);
       }

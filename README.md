@@ -56,11 +56,13 @@ Las reseñas, la nota media y el número de reseñas salen de las reseñas reale
 
 `lanzamiento/index.html` se publica en **limitlessgoldmastery.com/lanzamiento/**. Es de la comunidad **Limitless Gold**, independiente de la página de venta de Gold Mastery, y no aparece en Google. Cada persona escribe su nombre y lo ve grabado en un lingote en 3D; después deja WhatsApp, correo y autorización, y responde cinco preguntas cortas.
 
-- `lingote.js` dibuja el lingote. Usa three.js 0.170.0 (licencia MIT), guardado en `three.module.min.js`.
-- `lingote.webp` es la foto que se ve si el celular no puede con el 3D, y `vista.jpg` la imagen al compartir el enlace.
-- `logo.webp` es el logo de Limitless Gold sobre fondo transparente; se usa en la cabecera y para el grabado. `icono.png` es el de la pestaña.
+- `lingote.min.js` dibuja el lingote en 3D. Se genera con `npm run build:lingote` a partir de `src/lingote.js` y trae solo la parte necesaria de three.js 0.170.0 (licencia MIT).
+- `lingote.webp` es la foto que se ve mientras llega el 3D, o siempre si el celular no puede con él, y `vista.jpg` la imagen al compartir el enlace.
+- `logo-cabecera.webp` y `logo-grabado.webp` son copias livianas del logo de Limitless Gold, para la cabecera y para el grabado. El original es `src/logo-lanzamiento.webp`. `icono.png` es el de la pestaña.
 - `historial/` tiene las páginas del PDF «Historial de trading» como imágenes, porque los celulares no muestran un PDF incrustado. Se ven al final de la pantalla del video, debajo de los testimonios; el botón flotante «Ver historial» baja hasta ahí. Para actualizarlo hay que exportar de nuevo las páginas y revisar las cifras del texto.
-- La tipografía es Geist.
+- `resenas/mini/` (560 px de ancho) e `historial/mini/` (800 px) tienen copias livianas con el mismo nombre: son las que se ven en la página, y la grande se abre al tocarlas. Si falta la liviana, se usa la grande.
+- La tipografía es Geist (licencia SIL OFL 1.1), guardada en `geist.woff2` y `geist-ext.woff2`.
+- La página no deja seleccionar ni copiar textos, ni guardar imágenes con el menú; los campos del formulario sí funcionan normal. Eso frena la copia común, no las capturas de pantalla, y las imágenes siguen siendo públicas en este repositorio.
 
 En `LANZAMIENTO_CONFIG`, dentro del archivo:
 
