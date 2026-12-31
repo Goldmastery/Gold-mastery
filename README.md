@@ -8,6 +8,7 @@ Página de venta de **GOLD MASTERY**, la mentoría privada de trading en oro (XA
 | --- | --- |
 | `index.html` | La página completa: HTML, estilos (Tailwind) y JavaScript en un solo archivo. |
 | `acceso-gratis/index.html` | Página de registro del lanzamiento para el grupo (ver abajo). |
+| `placas/index.html` | Muro 3D con las placas de los inscritos, solo primeros nombres, para grabar pantalla. No aparece en Google. |
 | `scripts/registro-lanzamiento.gs` | Código que se pega en Google Apps Script para guardar los registros en una hoja. |
 | `data/reviews.json` | Reseñas reales de Whop que muestra la página. Se actualiza solo cada día. |
 | `scripts/fetch-reviews.mjs` | Script que descarga las reseñas de Whop. |
